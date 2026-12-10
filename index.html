@@ -1905,7 +1905,10 @@ function startQuizForLevel(id){
   const L = ALL_LEVELS.find(x=>x.id===id);
   if(!L) return;
   if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
-  const qs = L.pool();
+  let qs = L.pool();
+  /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
+  const prev = S.levels[L.id];
+  if(!L.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
   startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
 }
 
