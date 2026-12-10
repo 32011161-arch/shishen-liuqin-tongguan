@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1014">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="十神六亲通关录">
+<title>十神六亲 · 通关录</title>
+<meta name="description" content="第六课《十神六亲》闯关小游戏：12 关 36 个知识点，从「生我者印」到六亲人情谱，答对即点亮，通关领结业证书。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="十神六亲 · 通关录">
+<meta property="og:description" content="12 关 36 个知识点，把《十神六亲》这一章装进心里——通关可领书院结业证书。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c0392b'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23ffeccd' font-family='serif'%3E十%3C/text%3E%3C/svg%3E">
+<style>
+/* ========== 基础 ========== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;touch-action:manipulation}
+html{background:#0b1014;-webkit-text-size-adjust:100%}
+body{overflow-wrap:break-word;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  color:#ece3cf;background:#0b1014;min-height:100vh;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom));
+}
+:root{
+  --gold:#d8ab55; --gold-l:#f2d99b; --red:#c0392b; --red-l:#e0604f;
+  --jade:#4f9d8a; --indigo:#5b86c9; --paper:#f8f2e4; --paper2:#efe4cd;
+  --ink:#101720; --line:rgba(216,171,85,.22);
+}
+h1,h2,h3,h4,.serif{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(900px 520px at 12% -8%,rgba(192,57,43,.18),transparent 60%),
+   radial-gradient(760px 520px at 96% 4%,rgba(91,134,201,.14),transparent 62%),
+   radial-gradient(900px 700px at 50% 108%,rgba(79,157,138,.12),transparent 60%),
+   linear-gradient(180deg,#0b1014,#0d1319 40%,#0a0f13);
+}
+.bg:after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:26px 26px}
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none}
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ========== 顶栏 ========== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-top));margin:0 -14px 12px;
+  background:linear-gradient(180deg,rgba(9,13,17,.96),rgba(9,13,17,.72) 70%,rgba(9,13,17,0));
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.seal{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(155deg,#d0453a,#8b2116);color:#ffeccd;
+  font:700 19px/1 "Songti SC",serif;
+  box-shadow:inset 0 0 0 1px rgba(255,225,170,.42),0 6px 16px rgba(192,57,43,.42)}
+.brand>div{min-width:0}
+.brand b{display:block;font:700 16px/1.15 "Songti SC",serif;letter-spacing:.1em;color:#f6ecd7;white-space:nowrap}
+.brand i{display:block;font-style:normal;font-size:9px;letter-spacing:.32em;color:var(--gold);opacity:.9;margin-top:2px}
+.tops{display:flex;align-items:center;gap:7px;flex:none}
+.pill{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:52px;padding:4px 9px;border-radius:11px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+.pill em{font-style:normal;font:700 13px/1.1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--gold-l)}
+.pill small{font-size:9px;letter-spacing:.16em;color:#8d8676;margin-top:1px}
+.iconbtn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:16px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cfc6b2;transition:.18s}
+.iconbtn:active{transform:scale(.93);background:rgba(255,255,255,.12)}
+
+/* ========== 屏幕 ========== */
+.screen{display:none;animation:in .34s cubic-bezier(.2,.8,.3,1)}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ========== 首页 ========== */
+.hero{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+  padding:18px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(192,57,43,.16),rgba(216,171,85,.07) 45%,rgba(79,157,138,.1));
+  border:1px solid rgba(216,171,85,.3)}
+.hero:before{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(216,171,85,.28),transparent 68%)}
+.gauge{position:relative;width:104px;height:104px;flex:none}
+.gauge svg{transform:rotate(-90deg);width:100%;height:100%}
+.gauge .trk{fill:none;stroke:rgba(255,255,255,.1);stroke-width:8}
+.gauge .arc{fill:none;stroke:url(#gg);stroke-width:8;stroke-linecap:round;
+  filter:drop-shadow(0 0 7px rgba(216,171,85,.75));transition:stroke-dasharray .9s cubic-bezier(.2,.8,.3,1)}
+.gauge .gt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge .gt b{font:700 25px/1 ui-monospace,Menlo,monospace;color:#fff3d8;
+  text-shadow:0 0 16px rgba(216,171,85,.6)}
+.gauge .gt small{display:block;font-size:9.5px;letter-spacing:.2em;color:#b9ad95;margin-top:4px}
+.hs h2{margin:0 0 6px;font-size:19px;letter-spacing:.06em;color:#f8eddb}
+.hs p{margin:0;font-size:12.5px;line-height:1.7;color:#a9a08d}
+.quick{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:.05em;
+  transition:.18s;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn.primary{background:linear-gradient(155deg,#d0453a,#96271b);color:#ffeed6;
+  box-shadow:0 8px 20px -8px rgba(208,69,58,.9),inset 0 1px 0 rgba(255,255,255,.24)}
+.btn.gold{background:linear-gradient(155deg,#e3bb6a,#b98b34);color:#2a1c06;
+  box-shadow:0 8px 20px -8px rgba(216,171,85,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:#d9d0ba}
+.btn.ghost:active{background:rgba(255,255,255,.12)}
+.btn.block{width:100%;justify-content:center}
+.btn[disabled]{opacity:.42;pointer-events:none}
+.badge-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:#c0392b;color:#fff;font:700 10.5px/1 ui-monospace,monospace}
+
+/* 地图 */
+.maphd{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 8px}
+.maphd h3{margin:0;font-size:15px;letter-spacing:.14em;color:#e7dcc4}
+.maphd span{font-size:11px;color:#8d8676}
+.map{position:relative;padding:6px 0 6px}
+#mapSvg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+#mapNodes{position:relative;z-index:1;display:flex;flex-direction:column;gap:13px}
+.mrow{display:flex}
+.mrow.r{justify-content:flex-end}
+.node{position:relative;display:flex;align-items:center;gap:11px;width:100%;max-width:305px;
+  padding:11px 13px;border-radius:15px;text-align:left;
+  background:linear-gradient(150deg,#1a232c,#11171d);
+  border:1px solid rgba(216,171,85,.2);box-shadow:0 12px 26px -16px #000;transition:.2s}
+.node:active{transform:scale(.985)}
+.node .nno{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  font:700 15px/1 "Songti SC",serif;background:rgba(255,255,255,.06);color:#d8cbb0;
+  border:1px solid rgba(255,255,255,.08)}
+.node .ntx{flex:1;min-width:0}
+.node .ntx b{display:block;font:600 14px/1.3 "Songti SC",serif;letter-spacing:.06em;color:#eee4cf}
+.node .ntx i{display:block;font-style:normal;font-size:10.5px;color:#857d6c;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .nst{flex:none;font-size:11px;color:#4a4438;letter-spacing:1px}
+.node.done{border-color:rgba(216,171,85,.55);background:linear-gradient(150deg,rgba(48,38,20,.96),rgba(23,28,26,.96))}
+.node.done .nno{background:linear-gradient(155deg,#e3bb6a,#ad8130);color:#2a1c06;border-color:transparent}
+.node.done .nst{color:var(--gold)}
+.node.cur{border-color:var(--red-l);box-shadow:0 0 0 1px rgba(224,96,79,.4),0 0 26px -6px rgba(208,69,58,.7)}
+.node.cur .nno{background:linear-gradient(155deg,#d0453a,#8b2116);color:#ffeed6;border-color:transparent;
+  animation:pulse 2.1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(208,69,58,.55)}50%{box-shadow:0 0 0 9px rgba(208,69,58,0)}}
+.node.lock{opacity:.55;filter:saturate(.35)}
+.node.lock .ntx b{color:#a29a88}
+.node.boss{background:linear-gradient(150deg,rgba(84,24,18,.96),rgba(30,18,20,.96));
+  border-color:rgba(224,96,79,.45)}
+.node.boss .nno{background:linear-gradient(155deg,#f0c46a,#a8791f);color:#2a1c06}
+.node.boss .ntx b{color:#ffcfa8}
+
+/* 迷你统计 */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 8px}
+.mini div{padding:12px 10px;border-radius:14px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  border:1px solid rgba(255,255,255,.07)}
+.mini b{display:block;font:700 17px/1.2 ui-monospace,Menlo,monospace;color:var(--gold-l)}
+.mini span{font-size:10px;letter-spacing:.14em;color:#8d8676}
+
+/* ========== 答题 ========== */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qbar{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;border-radius:4px;
+  background:linear-gradient(90deg,#d0453a,#e3bb6a);transition:width .4s cubic-bezier(.2,.8,.3,1)}
+.combo{font:700 12px/1 ui-monospace,monospace;color:#ffb26b;white-space:nowrap}
+.combo.hot{animation:kick .35s}
+@keyframes kick{0%{transform:scale(1)}40%{transform:scale(1.32)}100%{transform:scale(1)}}
+.timer{font:700 13px/1 ui-monospace,monospace;color:#cfc6b2;min-width:46px;text-align:right}
+.timer.warn{color:#ff6b5a;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:.35}}
+
+.qcard{position:relative;background:linear-gradient(180deg,#fbf6ea,#f0e6d1);color:#241a10;
+  border-radius:20px;padding:20px 18px;border:1px solid #e6d6b0;
+  box-shadow:0 26px 50px -26px #000,inset 0 1px 0 rgba(255,255,255,.7)}
+.qcard:before{content:"";position:absolute;inset:5px;border-radius:15px;border:1px solid rgba(160,130,80,.22);pointer-events:none}
+.qtag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:.14em;
+  color:#8a6a2e;background:#f0e0bb;border-radius:20px;padding:4px 10px;margin-bottom:12px}
+.qtype{font-size:10.5px;color:#a08a60;float:right;margin-top:4px}
+.qtext{font:600 18px/1.62 "Songti SC","STSong",serif;letter-spacing:.02em;margin:0 0 6px}
+.qsub{font-size:12.5px;color:#7c6a4e;line-height:1.7;margin:6px 0 0}
+.qbig{font:700 34px/1.2 "Songti SC",serif;color:#a02a1e;text-align:center;margin:10px 0 2px;letter-spacing:.06em}
+.qbig small{display:block;font:400 11px/1 sans-serif;color:#a08a60;letter-spacing:.2em;margin-top:6px}
+
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  padding:13px 14px;border-radius:13px;background:#fffdf6;border:1.5px solid #e3d5b3;
+  transition:.16s;color:#2c2114;font-size:14.5px;line-height:1.55;
+  box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.opt .k{width:23px;height:23px;flex:none;border-radius:7px;display:grid;place-items:center;
+  background:#f1e5c8;color:#8a6a2e;font:700 11.5px/1 ui-monospace,monospace;margin-top:1px}
+.opt:active{transform:scale(.988)}
+.opt.sel{border-color:#c0392b;background:#fff4ee;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.opt.sel .k{background:#c0392b;color:#fff}
+.opt.ok{border-color:#2f9e6e;background:#eefaf2;box-shadow:0 0 0 3px rgba(47,158,110,.16)}
+.opt.ok .k{background:#2f9e6e;color:#fff}
+.opt.no{border-color:#c0392b;background:#fdeeeb;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.opt.no .k{background:#c0392b;color:#fff}
+.opt[disabled]{pointer-events:none}
+.opt.dim{opacity:.62}
+.opts.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.opts.grid .opt{justify-content:center;padding:12px 4px}
+.opts.grid .opt .k{display:none}
+.opts.grid .opt span:not(.k){font:700 16px/1.2 "Songti SC",serif}
+
+/* 判断题 */
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.jbtn{padding:20px;border-radius:15px;font:700 18px/1 "Songti SC",serif;letter-spacing:.16em;
+  background:#fffdf6;border:1.5px solid #e3d5b3;color:#2c2114;transition:.16s}
+.jbtn:active{transform:scale(.97)}
+.jbtn.sel{background:#fff4ee;border-color:#c0392b;color:#a02a1e;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.jbtn.ok{background:#eefaf2;border-color:#2f9e6e;color:#1f7a52}
+.jbtn.no{background:#fdeeeb;border-color:#c0392b;color:#a02a1e}
+
+/* 连线 */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mitem{padding:11px 12px;border-radius:11px;background:#fffdf6;border:1.5px solid #e3d5b3;
+  font:600 14px/1.4 "Songti SC",serif;color:#2c2114;transition:.16s;text-align:left;position:relative}
+.mitem:active{transform:scale(.97)}
+.mitem.sel{border-color:#c0392b;background:#fff4ee;box-shadow:0 0 0 3px rgba(192,57,43,.13)}
+.mitem.linked{border-color:#2f9e6e;background:#eefaf2;color:#1f7a52}
+.mitem.linked:after{content:"✓";position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font-size:12px;color:#2f9e6e}
+.mitem.bad{border-color:#c0392b;background:#fdeeeb;color:#a02a1e;animation:shake .34s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-4px)}}
+.mhint{font-size:11.5px;color:#8a7a5c;margin-top:12px;text-align:center}
+
+/* 分类 */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;margin-top:14px;
+  border-radius:13px;background:#f6ecd7;border:1.5px dashed #d8c49a}
+.chip{padding:7px 13px;border-radius:20px;background:#fffdf6;border:1.5px solid #dcc9a2;
+  font:600 13.5px/1 "Songti SC",serif;color:#2c2114;transition:.16s;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.chip:active{transform:scale(.95)}
+.chip.sel{border-color:#c0392b;background:#fff2ea;box-shadow:0 0 0 3px rgba(192,57,43,.15);transform:scale(1.04)}
+.chip.placed{background:#fff;opacity:.95}
+.chip.ok{border-color:#2f9e6e;background:#eefaf2;color:#1f7a52}
+.chip.no{border-color:#c0392b;background:#fdeeeb;color:#a02a1e}
+.bins{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.bin{padding:10px;border-radius:13px;background:#fffdf6;border:1.5px solid #e3d5b3;min-height:76px;transition:.16s}
+.bin .bh{font:700 13px/1 "Songti SC",serif;color:#8a6a2e;margin-bottom:7px;letter-spacing:.1em}
+.bin .bl{display:flex;flex-wrap:wrap;gap:5px}
+.bin.over{border-color:#c0392b;background:#fff4ee;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.bin.ok{border-color:#2f9e6e;background:#f2fbf6}
+.bin.no{border-color:#c0392b;background:#fdf0ee}
+
+/* 反馈 */
+.fb{margin-top:13px;padding:13px 15px;border-radius:13px;font-size:13px;line-height:1.75;
+  display:none;animation:in .3s}
+.fb.show{display:block}
+.fb.good{background:rgba(47,158,110,.14);border:1px solid rgba(47,158,110,.42);color:#a9e8c6}
+.fb.bad{background:rgba(192,57,43,.14);border:1px solid rgba(192,57,43,.45);color:#ffc4b8}
+.fb b{display:block;font-size:14px;margin-bottom:4px;letter-spacing:.06em}
+.fb .exp{color:#d8cfba}
+.fb.bad .exp{color:#e8c8c0}
+
+.qfoot{display:flex;align-items:center;gap:12px;margin-top:16px;padding-bottom:10px}
+.qmeta{flex:1;font-size:11.5px;color:#8d8676;line-height:1.5}
+.qmeta b{color:var(--gold);font-weight:600}
+
+/* ========== 结算 ========== */
+.res{text-align:center;padding:26px 18px 20px;border-radius:22px;max-width:460px;margin:0 auto;
+  background:linear-gradient(170deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(216,171,85,.06));
+  border:1px solid rgba(216,171,85,.34);box-shadow:0 26px 60px -30px #000}
+.res .em{font-size:52px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 6px 18px rgba(216,171,85,.5))}
+.res h2{margin:0 0 8px;font-size:24px;letter-spacing:.1em;color:#f8eddb}
+.res-sub{font-size:13px;color:#a9a08d;line-height:1.7}
+.stars{font-size:30px;letter-spacing:8px;color:var(--gold);margin:14px 0 4px;
+  text-shadow:0 0 22px rgba(216,171,85,.65)}
+.stars .off{color:#3a3a35;text-shadow:none}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 6px}
+.rgrid div{padding:11px 6px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.rgrid b{display:block;font:700 18px/1.1 ui-monospace,monospace;color:var(--gold-l)}
+.rgrid span{font-size:10px;letter-spacing:.14em;color:#8d8676}
+.resacts{display:flex;gap:10px;margin-top:18px}
+.resacts .btn{flex:1;justify-content:center}
+.wline{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:11px;
+  background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.28);margin-top:8px;font-size:12.5px;line-height:1.6;color:#e6c9c0}
+.wline i{font-style:normal;color:#ff8b78;flex:none}
+
+/* ========== 列表/图鉴/报告 ========== */
+.secttl{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 10px}
+.secttl h3{margin:0;font-size:15px;letter-spacing:.14em;color:#e7dcc4}
+.secttl span{font-size:11.5px;color:#8d8676}
+.list{display:flex;flex-direction:column;gap:9px}
+.li{padding:13px 15px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.014));
+  border:1px solid rgba(255,255,255,.08)}
+.li h4{margin:0 0 5px;font-size:13.5px;color:#eee4cf;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+.li p{margin:0;font-size:12.5px;line-height:1.75;color:#a9a08d}
+.li .tag{font-size:9.5px;padding:2px 7px;border-radius:20px;background:rgba(216,171,85,.16);
+  color:var(--gold);border:1px solid rgba(216,171,85,.28);flex:none}
+.empty{text-align:center;padding:44px 20px;color:#7d776a;font-size:13px;line-height:1.9}
+.empty .em{font-size:38px;display:block;margin-bottom:10px;opacity:.6}
+
+.dexgrid{display:grid;gap:9px}
+.dex{border-radius:15px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09)}
+.dex summary{padding:13px 15px;display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none}
+.dex summary::-webkit-details-marker{display:none}
+.dex summary .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;
+  background:rgba(216,171,85,.15);color:var(--gold);font:700 14px/1 "Songti SC",serif}
+.dex summary b{flex:1;font:600 13.5px/1.3 "Songti SC",serif;color:#eee4cf;letter-spacing:.05em}
+.dex summary .ar{color:#6d6656;font-size:11px;transition:.2s}
+.dex[open] summary .ar{transform:rotate(90deg)}
+.dex .body{padding:0 15px 15px;font-size:12.5px;line-height:1.85;color:#b3aa96}
+.dex .body strong{color:#f0d6a2;font-weight:600}
+.dex .body em{font-style:normal;color:#8fd5bf}
+.dex .row{display:flex;gap:8px;padding:6px 0;border-top:1px dashed rgba(255,255,255,.08)}
+.dex .row:first-child{border-top:0}
+.dex .row i{font-style:normal;flex:none;color:#8d8676;width:52px;font-size:11.5px;padding-top:2px}
+
+.bar{margin-bottom:13px}
+.bar .bh{display:flex;justify-content:space-between;font-size:12px;color:#c3b9a3;margin-bottom:5px}
+.bar .bh b{font-family:ui-monospace,monospace;color:var(--gold-l);font-size:11.5px}
+.bar .bt{height:7px;border-radius:4px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar .bf{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.2,.8,.3,1);
+  background:linear-gradient(90deg,#c0392b,#e3bb6a)}
+.bar.full .bf{background:linear-gradient(90deg,#2f9e6e,#8fd5bf)}
+
+/* ========== 工具页 ========== */
+.toolbox{border-radius:16px;padding:15px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09);margin-bottom:12px}
+.toolbox h4{margin:0 0 10px;font-size:13px;letter-spacing:.1em;color:#e7dcc4;display:flex;gap:7px;align-items:center}
+.toolbox h4 s{width:3px;height:13px;background:var(--gold);border-radius:2px;display:block}
+.pickrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.pk{padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);color:#cfc6b2;font:600 13px/1 "Songti SC",serif;transition:.15s}
+.pk:active{transform:scale(.94)}
+.pk.on{background:linear-gradient(155deg,#d0453a,#96271b);color:#ffeed6;border-color:transparent;
+  box-shadow:0 6px 14px -8px #d0453a}
+.pk.yy-y.on{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06}
+.lbl{font-size:11px;color:#8d8676;letter-spacing:.14em;margin:10px 0 6px}
+.result-panel{margin-top:12px;padding:14px;border-radius:13px;text-align:center;
+  background:rgba(216,171,85,.09);border:1px solid rgba(216,171,85,.28)}
+.result-panel .big{font:700 28px/1.2 "Songti SC",serif;color:#f6d98f;letter-spacing:.1em}
+.result-panel .sub{font-size:11.5px;color:#a99a7c;margin-top:6px;line-height:1.7}
+table.grid{width:100%;border-collapse:collapse;font-size:11px;font-family:ui-monospace,Menlo,monospace}
+table.grid th,table.grid td{border:1px solid rgba(255,255,255,.1);padding:5px 2px;text-align:center;color:#cfc6b2}
+table.grid th{background:rgba(216,171,85,.12);color:var(--gold);font-weight:600}
+table.grid td.hl{background:rgba(192,57,43,.3);color:#ffd9c9;font-weight:700}
+table.grid th.hl{background:rgba(192,57,43,.42);color:#ffe2d4}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+
+/* ========== 底部导航 ========== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(8,12,15,.99),rgba(8,12,15,.86));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(216,171,85,.16)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 2px;border-radius:11px;color:#6f6a5d;font-size:9.5px;letter-spacing:.1em;transition:.18s}
+.tabbar button i{font-style:normal;font-size:17px;line-height:1;display:grid;place-items:center;opacity:.75}
+.tabbar button i svg{width:20px;height:20px}
+.iconbtn svg{width:18px;height:18px}
+.iconbtn .mu{display:none}
+.iconbtn.off .wv{display:none}
+.iconbtn.off .mu{display:block;stroke:#7d776a}
+.tabbar button.on{color:var(--gold);background:rgba(216,171,85,.09)}
+.tabbar button.on i{filter:none;opacity:1}
+
+/* ========== toast / modal ========== */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:90;
+  padding:11px 20px;border-radius:14px;font-size:13px;color:#fff3dc;letter-spacing:.04em;
+  background:rgba(24,18,12,.96);border:1px solid rgba(216,171,85,.5);
+  box-shadow:0 14px 34px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.28s;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:20px;
+  background:rgba(4,7,9,.78);backdrop-filter:blur(6px)}
+.modal.on{display:grid}
+.modal .box{width:100%;max-width:400px;border-radius:20px;padding:22px;text-align:center;
+  background:linear-gradient(170deg,#1b232b,#12181e);border:1px solid var(--line);
+  box-shadow:0 30px 70px -20px #000;animation:in .3s}
+.modal .box .em{font-size:40px;margin-bottom:8px}
+.modal .box h3{margin:0 0 8px;font-size:18px;letter-spacing:.08em;color:#f8eddb}
+.modal .box p{margin:0 0 16px;font-size:13px;line-height:1.75;color:#a9a08d}
+.modal .box .acts{display:flex;gap:9px}
+.modal .box .acts .btn{flex:1;justify-content:center}
+input.txt{width:100%;padding:11px 13px;border-radius:11px;font-size:14px;color:#f4e9d3;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);outline:none;margin-bottom:14px}
+input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.14)}
+
+/* ========== 证书 ========== */
+.cert{position:relative;padding:26px 20px;border-radius:8px;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(200,160,90,.14),transparent 46%),
+    radial-gradient(circle at 80% 90%,rgba(150,60,50,.12),transparent 46%),
+    linear-gradient(160deg,#fbf5e6,#f1e5c9);
+  color:#2b1d10;border:1px solid #d9c298;box-shadow:0 26px 60px -24px #000}
+.cert:before,.cert:after{content:"";position:absolute;border:1.5px solid rgba(160,120,60,.42);pointer-events:none}
+.cert:before{inset:8px;border-radius:4px}
+.cert:after{inset:12px;border-radius:2px;border-style:dashed;border-color:rgba(160,120,60,.26)}
+.cert .ch{font:700 11px/1 sans-serif;letter-spacing:.5em;color:#a2823f;margin-bottom:14px}
+.cert h2{margin:0;font:700 30px/1.2 "Songti SC","STSong",serif;letter-spacing:.24em;color:#8f2318;
+  text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.cert .nm{margin:18px 0 4px;font:700 22px/1.4 "Songti SC",serif;color:#2b1d10;letter-spacing:.14em;
+  border-bottom:1.5px solid rgba(160,120,60,.35);display:inline-block;padding:0 26px 6px}
+.cert .txt{margin:16px 0 0;font-size:12.5px;line-height:2;color:#5c472e;text-align:left;padding:0 10px}
+.cert .txt em{font-style:normal;color:#8f2318;font-weight:600}
+.cert .seal-box{position:relative;margin-top:18px;display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;padding-right:6px}
+.cert .seal2{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none;
+  border:2.5px solid #b33a2b;color:#b33a2b;font:700 15px/1.25 "Songti SC",serif;letter-spacing:.04em;
+  transform:rotate(-9deg);opacity:.9;
+  box-shadow:inset 0 0 0 3px rgba(179,58,43,.18)}
+.cert .date{font-size:11px;color:#7c6142;letter-spacing:.1em;text-align:right;line-height:1.8}
+
+@media (max-width:520px){
+  .modal{align-items:flex-start;padding-top:14vh}
+  .modal .box{max-height:74vh;overflow:auto}
+}
+@media (max-width:400px){
+  .qtext{font-size:16.5px}
+  .hero{grid-template-columns:1fr;gap:12px}
+  .gauge{margin:0 auto}
+  .hero .hs{text-align:center}
+  .quick{justify-content:center}
+  .mini b{font-size:15px}
+}
+@media (min-width:700px){
+  .opts.grid{grid-template-columns:repeat(5,1fr)}
+  .bins{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="fx"></canvas>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">十</span>
+      <div><b>十神六亲</b><i>通关录</i></div>
+    </div>
+    <div class="tops">
+      <div class="pill"><em id="topMastery">0%</em><small>掌握</small></div>
+      <div class="pill"><em id="topXp">0</em><small>修为</small></div>
+      <button class="iconbtn" id="btnSound" title="音效" aria-label="音效开关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="wv" d="M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="mu" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+  <!-- ============ 首页 ============ -->
+  <section class="screen on" id="scHome">
+    <div class="hero">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2d99b"/><stop offset=".55" stop-color="#e3bb6a"/><stop offset="1" stop-color="#c0392b"/>
+          </linearGradient></defs>
+          <circle class="trk" cx="60" cy="60" r="50"/>
+          <circle class="arc" id="gaugeArc" cx="60" cy="60" r="50" stroke-dasharray="0 314"/>
+        </svg>
+        <div class="gt"><b id="mPct">0%</b><small>掌握度</small></div>
+      </div>
+      <div class="hs">
+        <h2>十神六亲 · 十二关</h2>
+        <p id="heroHint">依次过十一关，再闯总考，把整章装进心里。</p>
+        <div class="quick">
+          <button class="btn primary" id="btnContinue">继续闯关 →</button>
+          <button class="btn ghost" id="btnReview2">今日复习 <span class="badge-n" id="dueN">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="maphd"><h3>闯 关 图</h3><span id="mapProg">0 / 12</span></div>
+    <div class="map">
+      <svg id="mapSvg"></svg>
+      <div id="mapNodes"></div>
+    </div>
+
+    <div class="mini" id="miniStats"></div>
+    <div style="margin:14px 0 26px;display:flex;gap:9px">
+      <button class="btn ghost" style="flex:1;justify-content:center" id="btnTool2">十神推算器</button>
+      <button class="btn ghost" style="flex:1;justify-content:center" id="btnCert2">我的结业</button>
+    </div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="screen" id="scQuiz">
+    <div class="qtop">
+      <button class="iconbtn" id="qBack">←</button>
+      <div class="qbar"><i id="qFill"></i></div>
+      <div class="combo" id="combo">🔥0</div>
+      <div class="timer" id="timer">--</div>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="qfoot">
+      <div class="qmeta" id="qmeta"></div>
+      <button class="btn primary" id="qNext" disabled>确 认</button>
+    </div>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <section class="screen" id="scResult">
+    <div class="res">
+      <div class="em" id="resEmoji">🎉</div>
+      <h2 id="resTitle">通关</h2>
+      <div class="stars" id="resStars"></div>
+      <div class="res-sub" id="resSub"></div>
+      <div class="rgrid" id="resGrid"></div>
+      <div id="resWrong"></div>
+      <div class="resacts">
+        <button class="btn ghost" id="resAgain">再来一次</button>
+        <button class="btn primary" id="resNext">进入下一关</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:9px" id="resHome">返回闯关图</button>
+    </div>
+  </section>
+
+  <!-- ============ 复习 ============ -->
+  <section class="screen" id="scReview">
+    <div class="secttl"><h3>复 习 堂</h3><span id="revCount"></span></div>
+    <div id="reviewList"></div>
+  </section>
+
+  <!-- ============ 图鉴 ============ -->
+  <section class="screen" id="scDex">
+    <div class="secttl"><h3>知 识 图 鉴</h3><span>点开每一卷 · 温故知新</span></div>
+    <div class="dexgrid" id="dexList"></div>
+  </section>
+
+  <!-- ============ 报告 ============ -->
+  <section class="screen" id="scReport">
+    <div class="secttl"><h3>修 学 报 告</h3><span id="repDate"></span></div>
+    <div id="reportBody"></div>
+  </section>
+
+  <!-- ============ 工具 ============ -->
+  <section class="screen" id="scTool">
+    <div class="secttl"><h3>器 具 阁</h3><span>推算 · 查表 · 温习</span></div>
+    <div id="toolBody"></div>
+  </section>
+
+  <!-- ============ 证书 ============ -->
+  <section class="screen" id="scCert">
+    <div class="secttl"><h3>结 业 证 书</h3><span>通过总考后生成</span></div>
+    <div id="certBody"></div>
+  </section>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></i>闯关</button>
+  <button data-tab="review"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5V9H15"/></svg></i>复习</button>
+  <button data-tab="dex"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H20v15.4H6.2A2.2 2.2 0 0 0 4 20.6z"/><path d="M4 20.6A2.2 2.2 0 0 0 6.2 21H20"/><path d="M8 7.5h8"/></svg></i>图鉴</button>
+  <button data-tab="report"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20h16"/><path d="M6.5 20V11.5M12 20V4.5M17.5 20v-6"/></svg></i>报告</button>
+  <button data-tab="tool"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.1 5.3-5.3 2.1 2.1-5.3z"/></svg></i>器具</button>
+</nav>
+
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+/* ==================================================================
+   十神六亲 · 通关录  —— 数据层
+   ================================================================== */
+'use strict';
+
+/* ---------- 干支基础 ---------- */
+const GANS = [
+  {g:'甲',wx:'木',yy:1},{g:'乙',wx:'木',yy:0},
+  {g:'丙',wx:'火',yy:1},{g:'丁',wx:'火',yy:0},
+  {g:'戊',wx:'土',yy:1},{g:'己',wx:'土',yy:0},
+  {g:'庚',wx:'金',yy:1},{g:'辛',wx:'金',yy:0},
+  {g:'壬',wx:'水',yy:1},{g:'癸',wx:'水',yy:0}
+];
+const ZHI_RAW = [
+  ['子','水','癸'],['丑','土','己'],['寅','木','甲'],['卯','木','乙'],
+  ['辰','土','戊'],['巳','火','丙'],['午','火','丁'],['未','土','己'],
+  ['申','金','庚'],['酉','金','辛'],['戌','土','戊'],['亥','水','壬']
+];
+const GMAP = {}; GANS.forEach(x=>GMAP[x.g]=x);
+const ZMAP = {};
+ZHI_RAW.forEach(z=>{ const ben = GMAP[z[2]]; ZMAP[z[0]] = {z:z[0],wx:z[1],ben:z[2],yy:ben.yy}; });
+const ZHIS = ZHI_RAW.map(z=>ZMAP[z[0]]);
+const WX_LIST = ['木','火','土','金','水'];
+const SHENG = {木:'火',火:'土',土:'金',金:'水',水:'木'};
+const KE    = {木:'土',土:'水',水:'火',火:'金',金:'木'};
+const SHENG_BY = {}; WX_LIST.forEach(w=>SHENG_BY[SHENG[w]]=w);   // 生我者
+const KE_BY    = {}; WX_LIST.forEach(w=>KE_BY[KE[w]]=w);         // 克我者
+
+/* ---------- 十神判定 ---------- */
+const SS_ORDER = ['比肩','劫财','食神','伤官','偏财','正财','七杀','正官','偏印','正印'];
+const SS_FULL = '正印 偏印 正官 七杀 正财 偏财 食神 伤官 比肩 劫财'.split(' ');
+const SS_CAT = {
+  '正印':'印','偏印':'印','枭神':'印',
+  '食神':'食伤','伤官':'食伤',
+  '正财':'财','偏财':'财',
+  '正官':'官杀','七杀':'官杀','偏官':'官杀',
+  '比肩':'比劫','劫财':'比劫'
+};
+const CAT_META = {
+  '印':  {name:'印星',  key:'生我者', en:'印',  color:'#c0392b'},
+  '食伤':{name:'食伤星',key:'我生者', en:'食伤',color:'#c8951f'},
+  '财':  {name:'财星',  key:'我克者', en:'财',  color:'#a8791f'},
+  '官杀':{name:'官杀星',key:'克我者', en:'官杀',color:'#3f6fa8'},
+  '比劫':{name:'比劫星',key:'同我者', en:'比劫',color:'#3d8a70'}
+};
+/* 十神简称（去偏正） */
+const SS_BASE = {'比肩':'比肩','劫财':'劫财','食神':'食神','伤官':'伤官',
+  '偏财':'偏财','正财':'正财','七杀':'七杀','正官':'正官','偏印':'偏印','正印':'正印'};
+const SS_ALIAS = {'七杀':'偏官 / 煞','偏印':'枭神（遇食神）','食神':'爵星·寿星·食禄·破敌星'};
+
+function tenGod(dayGan, targetGan){
+  const d = GMAP[dayGan], t = GMAP[targetGan];
+  if(!d || !t) return '';
+  const same = d.yy === t.yy;
+  if(d.wx === t.wx)  return same ? '比肩' : '劫财';
+  if(SHENG[d.wx] === t.wx) return same ? '食神' : '伤官';
+  if(KE[d.wx]    === t.wx) return same ? '偏财' : '正财';
+  if(KE[t.wx]    === d.wx) return same ? '七杀' : '正官';
+  if(SHENG[t.wx] === d.wx) return same ? '偏印' : '正印';
+  return '';
+}
+function tenGodZhi(dayGan, zhi){ return tenGod(dayGan, ZMAP[zhi].ben); }
+/* 关系描述：生我/我生/我克/克我/同我 */
+function relation(dayGan, targetGan){
+  const d = GMAP[dayGan], t = GMAP[targetGan];
+  if(d.wx === t.wx) return '同我';
+  if(SHENG[t.wx] === d.wx) return '生我';
+  if(SHENG[d.wx] === t.wx) return '我生';
+  if(KE[d.wx] === t.wx) return '我克';
+  if(KE[t.wx] === d.wx) return '克我';
+  return '';
+}
+
+/* ---------- 标签（掌握度单元） ---------- */
+const TAGS = {
+  'base.def':   {g:'立基', n:'十神与六亲的定义'},
+  'base.system':{g:'立基', n:'客观系统 / 主观系统'},
+  'base.gong':  {g:'立基', n:'宫位与星位'},
+  'base.ten':   {g:'立基', n:'十神名录与别名'},
+
+  'wx.sheng':   {g:'五行', n:'五行生克次序'},
+  'wx.map':     {g:'五行', n:'生我/我生/我克/克我/同我'},
+  'wx.yy':      {g:'五行', n:'阴阳同异定正偏'},
+
+  'yin.f':      {g:'印星', n:'印的构成'},
+  'yin.c':      {g:'印星', n:'正印与偏印'},
+  'yin.fn':     {g:'印星', n:'印的三大功能'},
+  'yin.img':    {g:'印星', n:'印的物像'},
+  'yin.r':      {g:'印星', n:'印的六亲'},
+
+  'shi.f':      {g:'食伤', n:'食伤的构成'},
+  'shi.c':      {g:'食伤', n:'食神与伤官'},
+  'shi.fn':     {g:'食伤', n:'食伤的三大功能'},
+  'shi.img':    {g:'食伤', n:'食伤的物像'},
+  'shi.r':      {g:'食伤', n:'食伤的六亲'},
+
+  'cai.f':      {g:'财星', n:'财的构成'},
+  'cai.c':      {g:'财星', n:'正财与偏财'},
+  'cai.fn':     {g:'财星', n:'财的三大功能'},
+  'cai.img':    {g:'财星', n:'财的物像'},
+  'cai.r':      {g:'财星', n:'财的六亲'},
+
+  'guan.f':     {g:'官杀', n:'官杀的构成'},
+  'guan.c':     {g:'官杀', n:'正官与七杀'},
+  'guan.fn':    {g:'官杀', n:'官杀的三大功能'},
+  'guan.img':   {g:'官杀', n:'官杀的物像'},
+  'guan.r':     {g:'官杀', n:'官杀的六亲'},
+
+  'bi.f':       {g:'比劫', n:'比劫的构成'},
+  'bi.c':       {g:'比劫', n:'比肩与劫财'},
+  'bi.fn':      {g:'比劫', n:'比劫的四大功能'},
+  'bi.img':     {g:'比劫', n:'比劫的物像'},
+  'bi.r':       {g:'比劫', n:'比劫的六亲'},
+
+  'calc.gan':   {g:'推算', n:'日元 × 天干 → 十神'},
+  'calc.zhi':   {g:'推算', n:'日元 × 地支 → 十神'},
+  'lq.map':     {g:'六亲', n:'男命 / 女命六亲谱'},
+  'img.class':  {g:'物像', n:'物像归位'}
+};
+const TAG_KEYS = Object.keys(TAGS);
+const TAG_GROUPS = [];
+TAG_KEYS.forEach(k=>{ if(!TAG_GROUPS.includes(TAGS[k].g)) TAG_GROUPS.push(TAGS[k].g); });
+
+/* ---------- 知识图鉴 ---------- */
+const DEX = [
+  {ic:'一', title:'总纲 · 从太极到十神', rows:[
+    ['层次','<strong>太极 → 阴阳 → 五行 → 十神六亲</strong>。一层比一层贴近人生。'],
+    ['两套系统','<strong>阴阳五行</strong>是世界本身，属<em>客观系统</em>；<strong>十神六亲</strong>是"我看到的世界"，属<em>主观系统，从我出发</em>。'],
+    ['定位','十神六亲是一套独立的体系，但建立在五行的基础上；是<em>第一人称世界与第三人称世界的链接</em>。'],
+    ['本质','把五行的生克关系，与生活中的人际关系联系起来的<strong>一种方法论</strong>。'],
+    ['用途','五行本意从客观出发，是基础；十神六亲是延伸的含义。学明相位，立德业，在不同时间场合扮演好不同角色。'],
+    ['反常识','十神六亲虽从"我"出发，但总结课要求——<em>应该用第三人称视界来看世界</em>：先看清自己的位置，才谈得上扮演好角色。']
+  ]},
+  {ic:'二', title:'十神名录 · 十个概念', rows:[
+    ['定义','以<strong>日元</strong>和其他天干、地支的<strong>生克关系</strong>而定义出的十个概念。'],
+    ['五组','正官 / 偏官（煞·七杀）｜正印 / 偏印（枭神）｜正财 / 偏财｜食神 / 伤官｜比肩 / 劫财'],
+    ['六亲','用十神来表达人与人之间的关系。'],
+    ['判定总诀','先看<strong>五行生克</strong>定五类，再看<strong>阴阳同异</strong>分正偏：<em>同性为偏（或比肩），异性为正（或劫财一类）。</em>'],
+    ['易错','偏印<em>遇食神时</em>才称枭神；偏官<em>有制</em>称偏官、<em>无制</em>称七杀。']
+  ]},
+  {ic:'三', title:'宫位与星位 · 两种状态', rows:[
+    ['宫位','个人时间局对角色的需求，相当于一张<strong>岗位描述表</strong>，论<em>事件</em>。以六亲为主，十神是六亲的基础；以爱做基石；讲感情、求善、不讲道理、不求真，站在整体角度看问题。'],
+    ['星位','社会认同下的<strong>普遍性角色定义</strong>，论<em>人</em>。'],
+    ['要点','两种状态<em>随时可切换</em>——同一个人，在此处是"母亲"，在彼处是"领导"。'],
+    ['用法','宫位看"这件事他该做什么"，星位看"这个人本身是什么样"。']
+  ]},
+  {ic:'四', title:'印星 · 生我者', rows:[
+    ['构成','<strong>生我者</strong>为印。阴生阳、阳生阴为<strong>正印</strong>；阴生阴、阳生阳为<strong>偏印</strong>（遇食神时又称<em>枭神</em>）。'],
+    ['特点','养育、保护、教育、给我安全感。'],
+    ['三大功能','① 助我　② 化解、克我的东西（化煞）　③ 抑制食神或伤官'],
+    ['物像·精神','爱、包容、呵护、安全感、学问、知识'],
+    ['物像·物质','房子、车子、衣服、文凭、证书、公章'],
+    ['物像·人物','妈妈、贵人、老师、长辈领导'],
+    ['六亲','男命母亲＝正印；女命母亲＝偏印。正印多代表母亲、长辈。'],
+    ['修习','如何与印相处，就决定你和贵人的关系；越抵抗偏印，越消化不了它。偏印对你好，从头到尾都给你。<em>印好的人，受得起，给得出。</em>']
+  ]},
+  {ic:'五', title:'食伤星 · 我生者', rows:[
+    ['构成','<strong>我生者</strong>为食伤。阴生阳、阳生阴为<strong>伤官</strong>；阴生阴、阳生阳为<strong>食神</strong>（又称爵星、寿星、食禄、破敌星）。'],
+    ['细化','食神是<em>思想</em>，伤官代表<em>技术</em>；食伤代表一个人说出来的话和想法。'],
+    ['三大功能','① 表达思想、目标、理想　② 生财　③ 克制官杀'],
+    ['物像·人物','孩子、员工、部下、学生'],
+    ['物像·精神','抒发、宣泄压力烦恼、自我展示、吃喝玩乐'],
+    ['物像·物质','作品、产品、思想、排泄物（汗/便）'],
+    ['六亲','男命食神＝岳父母，女命食神＝女儿；男命伤官＝奶奶，女命伤官＝儿子。']
+  ]},
+  {ic:'六', title:'财星 · 我克者', rows:[
+    ['构成','<strong>我克者</strong>为财。阳克阳、阴克阴为<strong>偏财</strong>（同性相克，无情）；阳克阴、阴克阳为<strong>正财</strong>（阴阳相克，有情）。'],
+    ['三大功能','① 养命之源、实现理想追求　② 财生官煞　③ 财化食伤'],
+    ['生财二法','用才挣财（食伤生财）；用财生财（投资挣钱）。'],
+    ['物像·正财','工资、利息、固定资产——表示稳定'],
+    ['物像·偏财','奖金、炒股收益、分红——表示不稳定'],
+    ['物像·精神','欲望、目标、才华、理想、学习成绩、（愿景、结果、时间）'],
+    ['六亲','男命偏财＝父亲，正财＝妻子；女命偏财＝婆婆，正财＝父亲。']
+  ]},
+  {ic:'七', title:'官杀星 · 克我者', rows:[
+    ['构成','<strong>克我者</strong>为官煞。阳克阳、阴克阴为<strong>偏官</strong>（煞·七杀，同性相克·无情）；阴克阳、阳克阴为<strong>正官</strong>（阴阳相克·有情）。'],
+    ['本质','一种消耗自己、限制对方的力量；代表压力、挑战、困难，同时代表责任、义务和权利。主要作用是<em>"管制"</em>。'],
+    ['七杀之名','由日干数到第七位便是克我的，故称七煞/七杀。<strong>有制谓偏官（特殊的荣誉），无制谓七杀（深陷麻烦）。</strong>'],
+    ['三大功能','① 制比劫　② 生印　③ 化财'],
+    ['物像·人物','客户、领导、项目、上司、老板'],
+    ['物像·精神','阳：责任、荣誉、地位、权力、名声；阴：压力、挑战、困难、麻烦'],
+    ['物像·制度','法律、制度、政府、监狱、法院'],
+    ['六亲','男命偏官＝儿子，正官＝女儿；女命偏官＝情人，正官＝丈夫。']
+  ]},
+  {ic:'八', title:'比劫星 · 同我者', rows:[
+    ['构成','<strong>同我者</strong>为比劫。五行与我同类且阴阳同属性者为<strong>比肩</strong>；阴阳不同属性者为<strong>劫财</strong>。'],
+    ['象意','阳顺阴逆：比肩同方向、肩并肩、一致性；劫财是差异性。'],
+    ['四大功能','① 互相扶持、对抗困难（比劫扛煞）　② 交流思想、吃喝玩乐（比劫生食伤）<br>③ 分享劳动成果（比劫分财）　④ 一起学习、一起享受来自母亲的爱（比劫分印）'],
+    ['物像·人物','兄弟姐妹、合作伙伴、朋友/战友、同事/同行、同伙/同乡、闺密股东、竞争对手'],
+    ['物像·阴','充满竞争、产生矛盾'],
+    ['物像·阳','有朋友、优势互补、承担压力、克服困难'],
+    ['六亲','比肩＝同性的兄弟姐妹；劫财＝异性的兄弟姐妹。']
+  ]},
+  {ic:'九', title:'六亲对照 · 男命 / 女命', rows:[
+    ['男命','父亲＝偏财｜母亲＝正印｜妻子＝正财｜儿子＝偏官（七杀）｜女儿＝正官｜兄弟＝比肩｜姐妹＝劫财'],
+    ['女命','父亲＝正财｜母亲＝偏印｜丈夫＝正官｜儿子＝伤官｜女儿＝食神｜兄弟＝劫财｜姐妹＝比肩'],
+    ['口诀','<strong>生我为母，我克为父妻，我生为子女（女命），克我为夫官。</strong>只是男女阴阳一换，正偏便对调。'],
+    ['配图','男命：偏财父、正印母、正财妻、偏官子、正官女、比肩兄弟、劫财姐妹。<br>女命：正财父、偏印母、正官夫、伤官子、食神女、劫财兄弟、比肩姐妹。']
+  ]},
+  {ic:'十', title:'总案 · 天时 · 地利 · 人和', rows:[
+    ['天时的我','一种<strong>规律</strong>（天注定，时间局无法选择）。'],
+    ['地利的我','一种<strong>选择</strong>（不仅指出生地，也可根据时间局来调整适合自己路线的区域）。'],
+    ['人和的我','一种<strong>修养</strong>。'],
+    ['强处','要展示自信、努力、坚持的特性——<em>做主角，多担当</em>。'],
+    ['弱处','要学会自省、忍让、谦恭特性——<em>做配角，多协作</em>。'],
+    ['视角','用第三人称视界来看世界；一个人强/弱的地方，都要看得见。']
+  ]}
+];
+
+/* ==================================================================
+   题库
+   ================================================================== */
+const Q = o => o;
+
+/* ---------- 第一关：立基问道 ---------- */
+const L1 = [
+Q({t:'single',tag:'base.def',q:'「十神」是根据什么定义出来的十个概念？',
+  opts:[
+    '日元与其他天干、地支之间的生克关系',
+    '出生的年月日时四个时间点',
+    '祖先的姓氏与家族排行',
+    '居住方位与房屋朝向'],
+  ans:0,
+  exp:'课件原话：十神是指以日元和其他天干、地支的生克关系而定义出的十个概念。注意主角是「日元」，不是年柱或月柱。'}),
+
+Q({t:'single',tag:'base.def',q:'「六亲」在十神体系中指的是什么？',
+  opts:[
+    '用十神来表达人与人之间的关系',
+    '六种固定的亲属称谓',
+    '六个地支里藏着的天干',
+    '六种不同的算命方法'],
+  ans:0,
+  exp:'六亲＝用十神来表达人与人之间的关系。先有十神（符号），再落到六亲（关系），不是反过来。'}),
+
+Q({t:'single',tag:'base.def',q:'十神六亲本质上是什么？',
+  opts:[
+    '把五行的生克关系，与生活中的人际关系联系起来的一种方法论',
+    '一套脱离五行、独立运作的占卜术',
+    '一种统计人口性格的问卷',
+    '五行的另一种写法，内容完全相同'],
+  ans:0,
+  exp:'十神六亲本质上是五行的生克关系与生活中的人际关系联系起来的一种方法论。它是独立体系，但建立在五行基础上。'}),
+
+Q({t:'judge',tag:'base.system',q:'「阴阳五行」是世界本身；「十神六亲」是从本我出发、我所看到的世界。',
+  ans:true,
+  exp:'课件原话：十神六亲是从本我出发的，我看到的世界；阴阳五行是世界本身。一个是客观系统，一个是主观系统。'}),
+
+Q({t:'single',tag:'base.system',q:'从「太极→阴阳→五行→十神六亲」的推演来看，十神六亲属于哪一类？',
+  opts:['主观系统，从我出发','客观系统，与人不相干','天文历法系统','纯粹的符号游戏'],
+  ans:0,
+  exp:'五行是客观系统，十神六亲是主观系统、从我出发。同一件事，客观看五行，主观看关系。'}),
+
+Q({t:'single',tag:'base.system',q:'课件说十神六亲是哪种世界之间的「链接」？',
+  opts:['第一人称世界与第三人称世界','过去世界与未来世界','男人世界与女人世界','东方世界与西方世界'],
+  ans:0,
+  exp:'十神六亲是第一人称世界和第三人称世界的链接——你从"我"出发建立符号，再借它看清"他者与整体"。'}),
+
+Q({t:'single',tag:'base.system',q:'课件在总结时主张，看待自己与世界应该用哪一种视角？',
+  opts:['第三人称视界','纯第一人称视界','第二人称视界','不用任何视界'],
+  ans:0,
+  exp:'应该用第三人称视界来看世界。十神六亲虽然「从我出发」建立，但修为的方向恰恰是跳出来看自己——所谓学明相位。'}),
+
+Q({t:'single',tag:'base.system',q:'「十神六亲让我们学明相位，立德业」——这句话的意思是？',
+  opts:[
+    '懂得自己在不同时间场合该扮演的角色，并经营好自己的德业',
+    '记住十神的排列顺序',
+    '学会推算未来哪一年发财',
+    '把十个名词的笔画全部背下来'],
+  ans:0,
+  exp:'学明相位，立德业：在不同的时间场合，扮演好不同的角色、与不同的十神关系互动好。这是这套体系的用途，不是算吉凶。'}),
+
+Q({t:'multi',tag:'base.gong',q:'关于「宫位」，下列说法正确的是？（多选）',
+  opts:[
+    '个人时间局对角色的需求，相当于一张岗位描述表',
+    '论事件',
+    '以六亲为主，十神是六亲的基础',
+    '社会认同下的普遍性角色定义',
+    '以爱做基石，讲感情、求善、不讲道理、不求真'],
+  ans:[0,1,2,4],
+  exp:'宫位＝岗位描述表、论事件、以六亲为主、以爱做基石（讲感情不求真）。"社会认同下的普遍性角色定义"是星位的定义。'}),
+
+Q({t:'single',tag:'base.gong',q:'「星位」主要论什么？',
+  opts:['社会认同下的普遍性角色定义，论人','岗位职责说明，论事件','一个人的寿元长短','一个人的财富数量'],
+  ans:0,
+  exp:'星位：社会认同下的普遍性角色定义（论人）；宫位：个人时间局对角色的需求（论事件）。'}),
+
+Q({t:'judge',tag:'base.gong',q:'宫位和星位这两种状态是固定不变的，一旦确定就不能相互切换。',
+  ans:false,
+  exp:'课件特别提醒：两种状态随时可切换。工作中他是你的"领导"（宫位/星位），回到家他可能是"父亲"。'}),
+
+Q({t:'multi',tag:'base.ten',q:'下列哪些属于十神的名目？（多选）',
+  opts:['正官','枭神','偏财','文昌','伤官','比肩'],
+  ans:[0,1,2,4,5],
+  exp:'十神：正官／偏官（煞·七杀）、正印／偏印（枭神）、正财／偏财、食神／伤官、比肩／劫财。"文昌"是神煞，不属十神。'}),
+
+Q({t:'single',tag:'base.ten',q:'「偏官」又被称为什么？',
+  opts:['七杀（七煞）','枭神','爵星','破敌星'],
+  ans:0,
+  exp:'偏官＝煞＝七杀。由日干数到第七位便是克我的，故名七煞/七杀。'}),
+
+Q({t:'single',tag:'base.ten',q:'「偏印」在什么情况下又称「枭神」？',
+  opts:['遇见食神时','遇见正官时','遇见正财时','遇见比肩时'],
+  ans:0,
+  exp:'偏印之构成，是五行生我而阴阳与我同性者；在遇见食神时又称枭神。因为印会"夺食"。'}),
+
+Q({t:'single',tag:'base.ten',q:'十神一共是十个，下面哪一组的两两配对是正确的？',
+  opts:[
+    '正官／七杀　正印／偏印　正财／偏财　食神／伤官　比肩／劫财',
+    '正官／正印　偏财／食神　七杀／比肩　伤官／劫财　枭神／正财',
+    '天干／地支　日柱／月柱　年柱／时柱　大运／流年　正财／偏财',
+    '生我／我生　我克／克我　同我／异我　正印／劫财　食神／枭神'],
+  ans:0,
+  exp:'五组十神：官杀一对、印一对、财一对、食伤一对、比劫一对。共十位。'}),
+
+Q({t:'single',tag:'base.ten',q:'「食神」的别名里，下列哪一个不在课件之列？',
+  opts:['桃花','爵星','寿星','破敌星'],
+  ans:0,
+  exp:'食神又称爵星、寿星、食禄、破敌星。"桃花"属神煞，不是食神别名。'})
+];
+
+/* ---------- 第二关：五行生克轮 ---------- */
+const L2 = [
+Q({t:'single',tag:'wx.map',q:'「生我者」在十神里被称为？',
+  opts:['印','食伤','财','官杀','比劫'],ans:0,
+  exp:'生我者＝印。它像母亲一样给我养分，所以要"养育、保护、教育、给安全感"。'}),
+Q({t:'single',tag:'wx.map',q:'「我生者」在十神里被称为？',
+  opts:['食伤','印','财','官杀','比劫'],ans:0,
+  exp:'我生者＝食伤。我生出去的东西：思想、作品、孩子、员工。'}),
+Q({t:'single',tag:'wx.map',q:'「我克者」在十神里被称为？',
+  opts:['财','印','食伤','官杀','比劫'],ans:0,
+  exp:'我克者＝财。财是我能支配、能拿下的东西；克得住才拿得到。'}),
+Q({t:'single',tag:'wx.map',q:'「克我者」在十神里被称为？',
+  opts:['官杀','印','食伤','财','比劫'],ans:0,
+  exp:'克我者＝官杀。它约束我、消耗我，也给我责任、地位与规矩。'}),
+Q({t:'single',tag:'wx.map',q:'「同我者」在十神里被称为？',
+  opts:['比劫','印','食伤','财','官杀'],ans:0,
+  exp:'同我者＝比劫。并肩而立的兄弟、同行、伙伴与竞争者。'}),
+
+Q({t:'single',tag:'wx.sheng',q:'五行相生，以下哪一组完全正确？',
+  opts:['木生火·火生土·土生金·金生水·水生木','木生土·火生金·土生水·金生木·水生火',
+        '木生水·火生木·土生火·金生土·水生金','木生金·火生水·土生木·金生火·水生土'],
+  ans:0,
+  exp:'相生是一个圆：木→火→土→金→水→木，周而复始。'}),
+Q({t:'single',tag:'wx.sheng',q:'五行相克，以下哪一组完全正确？',
+  opts:['木克土·土克水·水克火·火克金·金克木','木克水·土克火·水克金·火克木·金克土',
+        '木克金·土克木·水克土·火克水·金克火','木克火·土克金·水克木·火克土·金克水'],
+  ans:0,
+  exp:'相克是隔着一位打：木克土、土克水、水克火、火克金、金克木。'}),
+Q({t:'single',tag:'wx.sheng',q:'日元为「丙火」，那么「土」对日元是什么关系？',
+  opts:['我生（食伤）','生我（印）','我克（财）','克我（官杀）','同我（比劫）'],ans:0,
+  exp:'火生土，所以土是丙火所生之物＝食伤。'}),
+Q({t:'single',tag:'wx.sheng',q:'日元为「庚金」，那么「火」对日元是什么关系？',
+  opts:['克我（官杀）','生我（印）','我生（食伤）','我克（财）','同我（比劫）'],ans:0,
+  exp:'火克金，火克庚金＝克我者＝官杀。'}),
+Q({t:'single',tag:'wx.sheng',q:'日元为「癸水」，那么「金」对日元是什么关系？',
+  opts:['生我（印）','我生（食伤）','我克（财）','克我（官杀）','同我（比劫）'],ans:0,
+  exp:'金生水，金生癸水＝生我者＝印。'}),
+
+Q({t:'single',tag:'wx.yy',q:'同样的五行关系，为什么还要再分「正」与「偏」？',
+  opts:['看阴阳同异：异性为"正"，同性为"偏"','看生克方向是顺还是逆',
+        '看天干是单数还是双数','看它出现在年柱还是月柱'],
+  ans:0,
+  exp:'先定五类（生我/我生/我克/克我/同我），再定阴阳：异性为正，同性为偏。这是全部十神的总开关。'}),
+Q({t:'single',tag:'wx.yy',q:'「正官」为什么叫"正"？',
+  opts:['克我的五行与我阴阳相异，属阴阳相克，为"有情"','它的官位比较正','因为它一定能当官','因为它是第一个出现的十神'],
+  ans:0,
+  exp:'课件：阴阳相克为有情＝正官；同性相克为无情＝偏官。财同理：阴阳相克为正财（有情），同性相克为偏财（无情）。'}),
+Q({t:'single',tag:'wx.yy',q:'日元「甲木」见「庚金」，庚对甲是什么十神？',
+  opts:['七杀（偏官）','正官','偏财','正印'],ans:0,
+  exp:'金克木＝克我；甲阳、庚阳＝同性→为"偏"→偏官，即七杀。若见辛金（阴），异性→正官。'}),
+Q({t:'single',tag:'wx.yy',q:'日元「乙木」见「丙火」，丙对乙是什么十神？',
+  opts:['伤官','食神','正财','七杀'],ans:0,
+  exp:'木生火＝我生（食伤）；乙阴、丙阳＝异性→为"正"一类，食伤中之异性者为伤官。若见丁火（同性）则为食神。'}),
+
+Q({t:'match',tag:'wx.map',q:'把左边的五行关系，连到右边对应的十神大类。',
+  pairs:[['生我者','印星'],['我生者','食伤星'],['我克者','财星'],['克我者','官杀星'],['同我者','比劫星']],
+  exp:'口诀：生我为印、我生为食伤、我克为财、克我为官杀、同我为比劫。这五句话必须先张口就来。'}),
+
+Q({t:'judge',tag:'wx.map',q:'「生我者」是比劫，「我生者」是印。',
+  ans:false,
+  exp:'反了。生我者为印（母亲生我），我生者为食伤（我生出去的孩子与作品）。方向一错，满盘皆错。'})
+];
+
+/* ---------- 第三关：印星 ---------- */
+const L3 = [
+Q({t:'single',tag:'yin.f',q:'印星在五行关系上的定义是？',
+  opts:['生我者','我生者','我克者','克我者','同我者'],ans:0,
+  exp:'生我者称之为印。它像水滋养木那样，从外面给我养分。'}),
+
+Q({t:'single',tag:'yin.f',q:'日元为「丁火」，见天干「甲」，甲对丁是什么十神？',
+  opts:['正印','偏印','伤官','正官'],ans:0,
+  exp:'木生火＝生我，为印；丁为阴、甲为阳，异性为正印。（若见乙木同性，则为偏印）'}),
+Q({t:'single',tag:'yin.c',q:'「正印」的构成条件是？',
+  opts:['生我，且与我阴阳相异（阴生阳、阳生阴）','生我，且与我阴阳相同','我生，且阴阳相异','同我，且阴阳相同'],
+  ans:0,
+  exp:'正印：生我且与我为异性者。偏印：生我且与我为同性者。'}),
+Q({t:'single',tag:'yin.c',q:'「偏印」在什么条件下被称为「枭神」？',
+  opts:['当它遇见食神时','当它出现在年柱时','当它遇见正财时','当它重复出现两次时'],
+  ans:0,
+  exp:'偏印之构成是五行生我而阴阳与我同性；在遇见食神时又称枭神——因为印会制约食神（枭神夺食）。'}),
+Q({t:'multi',tag:'yin.fn',q:'印星的三大功能包括？（多选）',
+  opts:['助我','化解、克制那些来克我的东西','抑制食神或伤官','生财','制比劫'],
+  ans:[0,1,2],
+  exp:'印的三大功能：① 助我 ② 化解、克我的东西（化煞生身）③ 抑制食神或伤官。生财是食伤的活，制比劫是官杀的活。'}),
+
+Q({t:'single',tag:'yin.fn',q:'下列哪一项<strong>不属于</strong>印星的三大功能？',
+  opts:['生财','助我','化解、克制那些来克我的东西','抑制食神或伤官'],ans:0,
+  exp:'生财是食伤的功能。印只做三件事：助我、化煞、制食伤——护住我，不让我被耗。'}),
+Q({t:'multi',tag:'yin.img',q:'印的「物像·人物」包括哪些？（多选）',
+  opts:['妈妈','贵人','老师','客户','长辈领导'],
+  ans:[0,1,2,4],
+  exp:'印的人物：妈妈、贵人、老师、长辈领导——凡是"给我养分、护着我"的角色都归印。"客户"归官杀。'}),
+Q({t:'single',tag:'yin.img',q:'下面哪一组属于印的「物像·物质」？',
+  opts:['房子、车子、文凭、证书、公章','作品、产品、思想','工资、利息、固定资产','客户、项目、领导'],
+  ans:0,
+  exp:'印的物质：房子、车子、衣服、文凭、证书、公章——都是"给我安全感、证明我被认可"的东西。'}),
+Q({t:'single',tag:'yin.img',q:'下面哪一组属于印的「物像·精神」？',
+  opts:['爱、包容、呵护、安全感、学问、知识','欲望、目标、才华、理想','压力、挑战、困难、麻烦','竞争、矛盾、吃喝玩乐'],
+  ans:0,
+  exp:'印的精神：爱、包容、呵护、安全感、学问、知识。被爱与被教，是一件事的两面。'}),
+Q({t:'single',tag:'yin.r',q:'按六亲关系，男命的「正印」多代表？',
+  opts:['母亲','父亲','妻子','儿子'],ans:0,
+  exp:'生我为母：男命母亲＝正印（阴阳相异为正）。女命母亲则为偏印。'}),
+Q({t:'judge',tag:'yin.r',q:'课件六亲关系图中，女命的母亲对应「偏印」。',
+  ans:true,
+  exp:'对。按"生我为母，同性为偏、异性为正"推：女命母亲与日主同性，故为偏印。课件正文另有"无论男女正印多代表母亲"的宽泛说法，考试做题以六亲图为准，理解上记住"异性为正、同性为偏"这条硬规则。'}),
+Q({t:'single',tag:'yin.r',q:'关于偏印，课件的说法是？',
+  opts:['你越抵抗它，越消化不了它；它对你好，就从头到尾都给你','它一定带来灾祸','它只代表后妈','遇到它就应当立刻切断关系'],
+  ans:0,
+  exp:'如何对待偏印，决定了我们消化这个印的能力——你越抵抗，越得不到。偏印对你好，从头到尾都给你；对你不好，从头到尾都不给你。'}),
+Q({t:'single',tag:'yin.r',q:'「印好的人，受得起，给得出」是什么意思？',
+  opts:['能安然接受别人的好，也能把这份好给出去，形成循环','印多的人一定有钱','印好就是学历高','印好就可以不劳而获'],
+  ans:0,
+  exp:'先不谈感受，先谈"受得"。受得起（敢被爱、敢被教），给得出（愿意传递），印的能量才循环起来。'})
+];
+
+/* ---------- 第四关：食伤星 ---------- */
+const L4 = [
+Q({t:'single',tag:'shi.f',q:'食伤星在五行关系上的定义是？',
+  opts:['我生者','生我者','我克者','克我者','同我者'],ans:0,
+  exp:'我生的称为食神或伤官——我生出去的，是我的表达与产出。'}),
+
+Q({t:'single',tag:'shi.f',q:'日元为「壬水」，见天干「甲」，甲对壬是什么十神？',
+  opts:['食神','伤官','偏印','七杀'],ans:0,
+  exp:'水生木＝我生，为食伤；壬为阳、甲为阳，同性为食神。（若见乙木异性，则为伤官）'}),
+Q({t:'single',tag:'shi.c',q:'「食神」的构成条件是？',
+  opts:['我生，且与我阴阳相同','我生，且与我阴阳相异','生我，且阴阳相同','同我，且阴阳相异'],
+  ans:0,
+  exp:'食神：我所生且阴阳与我同性者。伤官：我所生且阴阳与我异性者。'}),
+Q({t:'single',tag:'shi.c',q:'关于食神与伤官的区别，课件的说法是？',
+  opts:['食神偏于思想，伤官偏于技术；食伤代表一个人说出来的话和想法','食神是男的，伤官是女的',
+        '食神管钱，伤官管权','二者完全没有区别'],
+  ans:0,
+  exp:'食伤代表一个人说出来的话和想法：食神是思想，伤官代表技术。'}),
+Q({t:'multi',tag:'shi.fn',q:'食伤星的三大功能是？（多选）',
+  opts:['表达思想、目标、理想','生财','克制官杀','生印','助我'],
+  ans:[0,1,2],
+  exp:'食伤：表达（思想/目标/理想）、生财、克制官杀。生印是官杀的活；助我是印的活。'}),
+Q({t:'multi',tag:'shi.img',q:'食伤的「物像·人物」包括？（多选）',
+  opts:['孩子','员工','部下','学生','领导'],
+  ans:[0,1,2,3],
+  exp:'食伤的人物：孩子、员工、部下、学生——都是我"教养、带领、输出"的对象。领导归官杀。'}),
+Q({t:'single',tag:'shi.img',q:'下面哪一组属于食伤的「物像·物质」？',
+  opts:['作品、产品、思想、排泄物','房子、车子、文凭','工资、利息、固定资产','法律、制度、公章'],
+  ans:0,
+  exp:'食伤的物质：作品、产品、思想、排泄物（汗/便）——凡是从我身上"排出去、产出来"的都算。'}),
+Q({t:'single',tag:'shi.img',q:'「吃喝玩乐」与「宣泄压力烦恼」应归入哪一类物像？',
+  opts:['食伤','印','官杀','比劫'],ans:0,
+  exp:'食伤代表抒发、宣泄压力烦恼、自我展示，也代表吃喝玩乐。压力本身归官杀，化解压力的动作归食伤。'}),
+Q({t:'single',tag:'shi.r',q:'男命的「食神」多代表？',
+  opts:['岳父母','儿子','女儿','妻子'],ans:0,
+  exp:'男命食神代表岳父母；女命食神代表女儿。'}),
+Q({t:'single',tag:'shi.r',q:'女命的「伤官」多代表？',
+  opts:['儿子','女儿','丈夫','父亲'],ans:0,
+  exp:'女命伤官代表儿子；男命伤官代表奶奶。'}),
+Q({t:'judge',tag:'shi.fn',q:'食伤可以克制官杀。',
+  ans:true,
+  exp:'对。食伤三大功能之一就是克制官杀——民间说的"伤官见官"，正是食伤去冲撞官星（规矩）的张力所在。'})
+];
+
+/* ---------- 第五关：财星 ---------- */
+const L5 = [
+Q({t:'single',tag:'cai.f',q:'财星在五行关系上的定义是？',
+  opts:['我克者','生我者','我生者','克我者','同我者'],ans:0,
+  exp:'我克的称为财。能被我支配、被我拿下的，才是我的财。'}),
+
+Q({t:'judge',tag:'cai.f',q:'财星与日元是「我克」的关系——克得住，才拿得到。',
+  ans:true,
+  exp:'对。我克者为财：能支配、能掌控的才是财；克不住的，只是看得见拿不着。'}),
+Q({t:'single',tag:'cai.c',q:'「正财」的构成条件是？',
+  opts:['我克，且与我阴阳相异','我克，且与我阴阳相同','我生，且与我阴阳相同','克我，且与我阴阳相异'],
+  ans:0,
+  exp:'正财：我所克且阴阳与我为异性者（有情）；偏财：我所克且阴阳与我同性者（无情）。'}),
+
+Q({t:'single',tag:'cai.c',q:'日元为「丙火」，见天干「庚」，庚对丙是什么十神？',
+  opts:['偏财','正财','七杀','食神'],ans:0,
+  exp:'火克金＝我克，为财；丙为阳、庚为阳，同性相克为偏财（无情）。若见辛金异性，则为正财（有情）。'}),
+Q({t:'multi',tag:'cai.fn',q:'财星的三大功能是？（多选）',
+  opts:['养命之源、实现理想追求','财生官煞','财化食伤','财生印','制比劫'],
+  ans:[0,1,2],
+  exp:'财：① 养命之源、实现理想追求 ② 财生官煞 ③ 财化食伤。生印是官杀的活，制比劫也是官杀的活。'}),
+Q({t:'multi',tag:'cai.fn',q:'课件说生财的方法有两种，是哪两种？（多选）',
+  opts:['用才挣财（例如食伤生财）','用财生财（例如投资挣钱）','靠印生财','靠比劫分财'],
+  ans:[0,1],
+  exp:'一是用才挣财（食伤生财），二是用财生财（投资挣钱）。前者靠本事，后者靠资本。'}),
+Q({t:'single',tag:'cai.img',q:'「工资、利息、固定资产」应归入？',
+  opts:['正财——表示稳定','偏财——表示不稳定','印——表示安全感','官杀——表示地位'],
+  ans:0,
+  exp:'正财＝工资、利息、固定资产，表示稳定；偏财＝奖金、炒股收益、分红，表示不稳定。'}),
+Q({t:'single',tag:'cai.img',q:'「奖金、炒股收益、分红」应归入？',
+  opts:['偏财——表示不稳定','正财——表示稳定','食伤——表示才华','比劫——表示竞争'],
+  ans:0,
+  exp:'偏财：奖金、炒股收益、分红——来得快、去得也快，表示不稳定。'}),
+Q({t:'multi',tag:'cai.img',q:'财的「物像·精神」包括哪些？（多选）',
+  opts:['欲望','目标','才华','理想','学习成绩'],
+  ans:[0,1,2,3,4],
+  exp:'财的精神：欲望、目标、才华、理想、学习成绩——凡是我"想拿到、想考到"的结果，都归财。课件另举：愿景、结果、时间。'}),
+Q({t:'single',tag:'cai.r',q:'男命的「正财」多代表？',
+  opts:['妻子','母亲','女儿','姐妹'],ans:0,
+  exp:'我克的为妻：男命正财代表妻子（异性为正）。女命正财则代表父亲。'}),
+Q({t:'single',tag:'cai.r',q:'男命的「偏财」多代表？',
+  opts:['父亲','母亲','妻子','儿子'],ans:0,
+  exp:'男命偏财代表父亲；女命偏财代表婆婆。'}),
+Q({t:'single',tag:'cai.r',q:'女命的「正财」多代表？',
+  opts:['父亲','丈夫','儿子','母亲'],ans:0,
+  exp:'女命正财代表父亲；女命的正官才代表丈夫。'}),
+Q({t:'judge',tag:'cai.img',q:'「时间」在课件里也被列为财的物像。',
+  ans:true,
+  exp:'对。财代表金钱、工资、奖金、分红，也代表理想/愿景/目标/欲望/结果、时间、才华/成绩——凡是"我要争取的资源"都是财。'})
+];
+
+/* ---------- 第六关：官杀星 ---------- */
+const L6 = [
+Q({t:'single',tag:'guan.f',q:'官杀星在五行关系上的定义是？',
+  opts:['克我者','生我者','我生者','我克者','同我者'],ans:0,
+  exp:'克我的为官煞星，是一种消耗自己、限制对方的力量。'}),
+Q({t:'single',tag:'guan.c',q:'「正官」的构成条件是？',
+  opts:['克我，且与我阴阳相异（阴克阳、阳克阴）','克我，且与我阴阳相同','我克，且与我阴阳相异','生我，且与我阴阳相同'],
+  ans:0,
+  exp:'正官：克我且与我异性者；偏官（七杀）：克我且与我同性者。阴阳相克有情，同性相克无情。'}),
+Q({t:'single',tag:'guan.c',q:'「有制谓偏官，无制谓七杀」中的「制」指什么？',
+  opts:['有没有力量去制约它，使它从麻烦变成荣誉','有没有官位','有没有父母','有没有钱'],
+  ans:0,
+  exp:'当成功解决困难时称为偏官，也叫特殊的荣誉；当深陷麻烦时称为煞/七杀。故有制谓偏官，无制谓七杀。'}),
+Q({t:'single',tag:'guan.c',q:'为什么偏官又叫「七杀」？',
+  opts:['由日干数到第七位，便是克我的那位','因为要杀七次','因为它在七柱中出现','因为七是吉数'],
+  ans:0,
+  exp:'由日干数到第七位，便是克我的，故也叫七煞或七杀。'}),
+Q({t:'multi',tag:'guan.fn',q:'官杀的三大功能是？（多选）',
+  opts:['制比劫','生印','化财','生财','助我'],
+  ans:[0,1,2],
+  exp:'官杀：① 制比劫 ② 生印 ③ 化财。注意方向——官杀克比劫、生印、泄财（化财）。'}),
+
+Q({t:'single',tag:'guan.fn',q:'下列哪一项<strong>不属于</strong>官杀的功能？',
+  opts:['生食伤','制比劫','生印','化财'],ans:0,
+  exp:'官杀不生食伤——恰恰相反，是食伤克制官杀。官杀只做三件事：制比劫、生印、化财。'}),
+Q({t:'multi',tag:'guan.img',q:'官杀的「物像·人物」包括？（多选）',
+  opts:['客户','领导','项目','学生','同事'],
+  ans:[0,1,2],
+  exp:'官杀的人物：客户、领导、项目、上司、老板。学生归食伤，同事/同行归比劫。'}),
+Q({t:'single',tag:'guan.img',q:'「压力、挑战、困难、麻烦」属于官杀的哪一面？',
+  opts:['阴的一面','阳的一面','物质的一面','食伤的一面'],ans:0,
+  exp:'官杀之阴：压力、挑战、困难、麻烦；官杀之阳：责任、荣誉、地位、权力、名声。同一颗星，两面并存。'}),
+Q({t:'single',tag:'guan.img',q:'「责任、荣誉、地位、权力」属于官杀的哪一面？',
+  opts:['阳的一面','阴的一面','财的一面','印的一面'],ans:0,
+  exp:'官杀之阳：责任、荣誉、地位、权力。官星给人的不只是压力，还有资格与名分。'}),
+Q({t:'single',tag:'guan.img',q:'「法律、制度、政府、监狱、法院」属于？',
+  opts:['官杀的物像','印的物像','财的物像','比劫的物像'],ans:0,
+  exp:'官杀代表法律、制度，也代表政府、监狱、法院——公共秩序的强制面。'}),
+Q({t:'single',tag:'guan.r',q:'女命的「正官」多代表？',
+  opts:['丈夫','父亲','儿子','情人'],ans:0,
+  exp:'女命正官代表丈夫；偏官（七杀）代表情人。男命则正官为女儿、偏官为儿子。'}),
+Q({t:'single',tag:'guan.r',q:'男命的「偏官（七杀）」多代表？',
+  opts:['儿子','女儿','妻子','父亲'],ans:0,
+  exp:'男命偏官＝儿子，正官＝女儿。'}),
+Q({t:'judge',tag:'guan.f',q:'官杀的主要作用是"管制"，它只带来压力，没有好处。',
+  ans:false,
+  exp:'错。官杀是一种消耗自己、限制对方的力量，代表压力、挑战、困难，同时也代表责任、义务和权利——它的作用正是"管制"，而管制里有秩序，也有荣誉。'})
+];
+
+/* ---------- 第七关：比劫星 ---------- */
+const L7 = [
+Q({t:'single',tag:'bi.f',q:'比劫星在五行关系上的定义是？',
+  opts:['同我者','生我者','我生者','我克者','克我者'],ans:0,
+  exp:'比我劫我者，是与我同类的五行：同属一行，故曰"同我"。'}),
+Q({t:'single',tag:'bi.c',q:'「比肩」的构成条件是？',
+  opts:['五行与我同类，且阴阳同属性','五行与我同类，且阴阳不同属性','生我且阴阳相同','我克且阴阳相异'],
+  ans:0,
+  exp:'比肩：同类且同性；劫财：同类而异性。'}),
+Q({t:'single',tag:'bi.c',q:'课件的说法「阳顺阴逆：比肩同方向，肩并肩，一致性，劫财差异性」，是在讲？',
+  opts:['比肩与劫财的性格与行为差异','天干的排列顺序','大运的顺逆排法','五行的相生方向'],
+  ans:0,
+  exp:'比肩与我同频、并肩同行；劫财与我同五行却异性，是"差异性的同类"——既合作又竞争。'}),
+Q({t:'multi',tag:'bi.fn',q:'比劫的四大功能包括？（多选）',
+  opts:['互相扶持、对抗困难（比劫扛煞）','交流思想、吃喝玩乐（比劫生食伤）',
+        '分享劳动成果（比劫分财）','一起学习、享受母爱（比劫分印）','生官杀'],
+  ans:[0,1,2,3],
+  exp:'比劫四能：扛煞、生食伤、分财、分印。它不是去克别人的，而是"分担"与"分享"。'}),
+Q({t:'multi',tag:'bi.img',q:'比劫的「物像·人物」包括？（多选）',
+  opts:['兄弟姐妹','合作伙伴','闺密股东','竞争对手','老师'],
+  ans:[0,1,2,3],
+  exp:'比劫的人物：兄弟姐妹、合作伙伴、朋友/战友、同事/同行、同伙/同乡、闺密股东、竞争对手。"老师"归印。'}),
+Q({t:'single',tag:'bi.img',q:'比劫「阴」的一面指？',
+  opts:['充满竞争、产生矛盾','有朋友、优势互补','养育与保护','表达与展示'],
+  ans:0,
+  exp:'比劫之阴：充满竞争、产生矛盾；比劫之阳：有朋友、优势互补、承担压力、克服困难。'}),
+Q({t:'single',tag:'bi.r',q:'「比肩」代表的六亲是？',
+  opts:['同性的兄弟姐妹','异性的兄弟姐妹','父母','子女'],ans:0,
+  exp:'比肩＝同性的兄弟姐妹；劫财＝异性的兄弟姐妹。一阴一阳，一同一异。'}),
+
+Q({t:'single',tag:'bi.r',q:'「劫财」代表的六亲是？',
+  opts:['异性的兄弟姐妹','同性的兄弟姐妹','父母','子女'],ans:0,
+  exp:'劫财＝异性的兄弟姐妹；比肩＝同性的兄弟姐妹。'}),
+Q({t:'judge',tag:'bi.fn',q:'比劫可以"分财"——朋友多了，劳动成果会被分走。',
+  ans:true,
+  exp:'对。比劫分财是四大功能之一：合作能做大蛋糕，但成果也要共享。所谓"比劫夺财"，说的就是这个风险面。'}),
+Q({t:'judge',tag:'bi.f',q:'比劫与日元是相克关系。',
+  ans:false,
+  exp:'错。比劫与日元五行同类，是"同我"而非相克。若说相克，是官杀克比劫。'}),
+Q({t:'single',tag:'bi.c',q:'日元「甲木」，见「乙木」，乙对甲是什么十神？',
+  opts:['劫财','比肩','食神','偏印'],ans:0,
+  exp:'同类（木）而阴阳不同（甲阳乙阴）→劫财。若见甲木则为比肩。'})
+];
+
+/* ---------- 动态题生成器 ---------- */
+function rnd(n){ return Math.floor(Math.random()*n); }
+function randOf(a){ return a[rnd(a.length)]; }
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=rnd(i+1); const t=b[i];b[i]=b[j];b[j]=t; } return b; }
+function choiceSet(correct, pool, k){
+  const others = shuffle(pool.filter(x=>x!==correct)).slice(0, k-1);
+  const opts = shuffle([correct].concat(others));
+  return { opts, ans: opts.indexOf(correct) };
+}
+
+/* 天干：日元 × 目标干 -> 十神 */
+function genCalcGan(n){
+  const out=[], seen={};
+  let guard=0;
+  while(out.length<n && guard++<400){
+    const d=randOf(GANS), t=randOf(GANS);
+    const key=d.g+'|'+t.g;
+    if(seen[key]) continue;
+    seen[key]=1;
+    if(out.length % 4 === 3){
+      /* 反向题：给定日元与十神，问是哪一干 */
+      const ans=tenGod(d.g,t.g);
+      const {opts,ans:i}=choiceSet(t.g, GANS.map(x=>x.g), 4);
+      out.push(Q({t:'single',tag:'calc.gan',grid:true,cols:4,
+        q:'日元为「'+d.g+'」，下列哪一个天干是它的「'+ans+'」？',
+        opts, ans:i,
+        exp:''+d.g+'（'+d.wx+'·'+(d.yy?'阳':'阴')+'）见'+t.g+'（'+t.wx+'·'+(t.yy?'阳':'阴')+'）：五行关系为「'+relation(d.g,t.g)+'」，阴阳'+(d.yy===t.yy?'同性':'异性')+'，故为'+ans+'。'}));
+    }else{
+      const ans=tenGod(d.g,t.g);
+      const {opts,ans:i}=choiceSet(ans, SS_FULL, 5);
+      out.push(Q({t:'single',tag:'calc.gan',grid:true,cols:5,
+        q:'日元为「'+d.g+(d.yy?'阳':'阴')+d.wx+'」，见天干「'+t.g+'」，此干是什么十神？',
+        opts, ans:i,
+        exp:'速算：'+t.g+'属'+t.wx+'，'+relation(d.g,t.g)+'；'+d.g+'与'+t.g+'阴阳'+(d.yy===t.yy?'相同':'相异')+'→ '+(d.yy===t.yy?'取"偏/同类"一路':'取"正/异类"一路')+'，得「'+ans+'」。'}));
+    }
+  }
+  return out;
+}
+
+/* 地支：日元 × 地支（按本气）*/
+function genCalcZhi(n){
+  const out=[], seen={};
+  let guard=0;
+  while(out.length<n && guard++<400){
+    const d=randOf(GANS), z=randOf(ZHIS);
+    const key=d.g+'|'+z.z;
+    if(seen[key]) continue;
+    seen[key]=1;
+    const ans=tenGodZhi(d.g,z.z);
+    const {opts,ans:i}=choiceSet(ans, SS_FULL, 5);
+    out.push(Q({t:'single',tag:'calc.zhi',grid:true,cols:5,
+      q:'日元为「'+d.g+'」，地支见「'+z.z+'」，主气论何十神？',
+      opts, ans:i,
+      exp:z.z+'的本气藏干为「'+z.ben+'」（'+z.wx+'·'+(z.yy?'阳':'阴')+'）。'+d.g+'见'+z.ben+'为'+relation(d.g,z.ben)+'，阴阳'+(GMAP[d.g].yy===z.yy?'同性':'异性')+'，故为'+ans+'。地支十神以本气为主取象。'}));
+  }
+  return out;
+}
+
+/* ---------- 第八、九关（动态） ---------- */
+function poolCalcGan(){ return genCalcGan(12); }
+function poolCalcZhi(){ return genCalcZhi(12); }
+
+/* ---------- 第十关：六亲谱 ---------- */
+const L10 = [
+Q({t:'single',tag:'lq.map',q:'男命的「正财」多代表？',
+  opts:['妻子','父亲','女儿','母亲'],ans:0,
+  exp:'我克的为妻：男命正财＝妻子。'}),
+Q({t:'single',tag:'lq.map',q:'女命的「正官」多代表？',
+  opts:['丈夫','父亲','儿子','情人'],ans:0,
+  exp:'克我的为官：女命正官＝丈夫，偏官（七杀）＝情人。'}),
+Q({t:'single',tag:'lq.map',q:'男命的「正官」多代表？',
+  opts:['女儿','儿子','妻子','父亲'],ans:0,
+  exp:'男命正官＝女儿，偏官＝儿子。'}),
+Q({t:'single',tag:'lq.map',q:'女命的「伤官」多代表？',
+  opts:['儿子','女儿','丈夫','母亲'],ans:0,
+  exp:'女命伤官＝儿子，食神＝女儿。男命则偏官＝儿子，正官＝女儿。'}),
+Q({t:'single',tag:'lq.map',q:'男命的「偏财」多代表？',
+  opts:['父亲','妻子','岳父母','祖母'],ans:0,
+  exp:'男命偏财＝父亲；女命偏财＝婆婆。'}),
+Q({t:'single',tag:'lq.map',q:'女命的「食神」多代表？',
+  opts:['女儿','儿子','岳父母','丈夫'],ans:0,
+  exp:'女命食神＝女儿；男命食神＝岳父母。'}),
+Q({t:'single',tag:'lq.map',q:'男命的「七杀（偏官）」多代表？',
+  opts:['儿子','女儿','父亲','兄弟'],ans:0,
+  exp:'男命偏官＝儿子；女命偏官＝情人。'}),
+Q({t:'single',tag:'lq.map',q:'「比肩」代表的六亲是？',
+  opts:['同性的兄弟姐妹','异性的兄弟姐妹','父亲母亲','子女'],ans:0,
+  exp:'比肩＝同性兄弟姐妹；劫财＝异性兄弟姐妹。'}),
+Q({t:'single',tag:'lq.map',q:'为什么同一个「正官」，男命指女儿、女命却指丈夫？',
+  opts:['六亲是按男女两性在家庭中的角色与阴阳同异推出来的，同一个十神在不同性别下指代不同的人',
+        '因为男女的八字排法完全相反','因为正官本身有两种含义','因为男命女命的五行属性不同'],
+  ans:0,
+  exp:'六亲的推导只有两条：一是五行生克定"关系类别"，二是阴阳同异与他人性别定"具体是谁"。所以同一个十神，男命女命各有所指。'}),
+Q({t:'match',tag:'lq.map',q:'把男命的六亲，连到它对应的十神。',
+  pairs:[['父亲','偏财'],['母亲','正印'],['妻子','正财'],['儿子','偏官·七杀'],['女儿','正官']],
+  exp:'男命：偏财父、正印母、正财妻、偏官子、正官女。'}),
+Q({t:'judge',tag:'lq.map',q:'按六亲关系图，「母亲」与「父亲」在男命里分别是正印、偏财。',
+  ans:true,
+  exp:'对。生我为母（异性为正印），我克为父（同性为偏财）。'}),
+Q({t:'judge',tag:'lq.map',q:'在同一张六亲图里，男命和女命的「兄弟姐妹」对应关系完全一样。',
+  ans:false,
+  exp:'错。男命：兄弟＝比肩、姐妹＝劫财；女命：兄弟＝劫财、姐妹＝比肩。阴一换，正偏就对调。'}),
+Q({t:'single',tag:'lq.map',q:'女命的「正财」多代表？',
+  opts:['父亲','丈夫','婆婆','母亲'],ans:0,
+  exp:'女命正财＝父亲；女命偏财＝婆婆。'}),
+Q({t:'single',tag:'lq.map',q:'甲日男命，年干见「辛」（正官），最贴切的人物指代是？',
+  opts:['女儿','妻子','父亲','儿子'],ans:0,
+  exp:'甲木日元，辛金克甲且阴阳相异→正官。男命正官＝女儿。'}),
+Q({t:'single',tag:'lq.map',q:'甲日女命，月干见「己」（正财），最贴切的人物指代是？',
+  opts:['父亲','丈夫','儿子','婆婆'],ans:0,
+  exp:'甲木克己土且阴阳相异→正财。女命正财＝父亲。'})
+];
+
+/* ---------- 第十一关：物像归位 ---------- */
+const CATS5 = ['印','食伤','财','官杀','比劫'];
+function cl(q, items, exp){
+  return Q({t:'classify',tag:'img.class',q, cats:CATS5, items, exp});
+}
+const L11 = [
+  cl('把下列词条，归入它所对应的十神大类。',
+    [['文凭','印'],['作品','食伤'],['奖金','财'],['客户','官杀'],['股东','比劫'],
+     ['妈妈','印'],['学生','食伤'],['工资','财'],['项目','官杀'],['老师','印'],
+     ['竞争对手','比劫'],['产品','食伤']],
+    '印＝给我养分与认可（文凭、妈妈、老师）；食伤＝我产出的（作品、产品、学生）；财＝我能支配的资源（工资、奖金）；官杀＝压制我、给我规矩的（客户、项目）；比劫＝与我并肩同类的（股东、竞争对手）。'),
+  cl('再来一轮，这次留意"人物"与"精神"的归属。',
+    [['公章','印'],['利息','财'],['压力','官杀'],['合作伙伴','比劫'],['知识','印'],
+     ['孩子','食伤'],['分红','财'],['权力','官杀'],['兄弟姐妹','比劫'],['证书','印']],
+    '公章、证书、知识→印；利息、分红→财；压力、权力→官杀；合作伙伴、兄弟姐妹→比劫；孩子→食伤。'),
+  cl('最后一轮：注意"看着像负面的"也各有归属。',
+    [['贵人','印'],['排泄物','食伤'],['固定资产','财'],['法律','官杀'],['同乡','比劫'],
+     ['长辈领导','印'],['宣泄压力','食伤'],['考试成绩','财'],['职位','官杀'],['闺密','比劫']],
+    '贵人、长辈领导→印；排泄物、宣泄压力→食伤；固定资产、考试成绩→财；法律、职位→官杀；同乡、闺密→比劫。'),
+  Q({t:'single',tag:'img.class',q:'「排泄物（汗/便）」属于哪一类物像？',
+    opts:['食伤','印','财','官杀'],ans:0,
+    exp:'食伤是"从我身上排出去、产出去"的东西：作品、产品、思想、排泄物。'}),
+  Q({t:'single',tag:'img.class',q:'「闺密股东」属于哪一类物像？',
+    opts:['比劫','印','财','食伤'],ans:0,
+    exp:'比劫：兄弟姐妹、合作伙伴、闺密、股东、竞争对手——同舟亦同争。'}),
+  Q({t:'single',tag:'img.class',q:'「客户」属于哪一类物像？',
+    opts:['官杀','财','食伤','印'],ans:0,
+    exp:'官杀的人物：客户、领导、项目、上司、老板。客户是"给我压力也给我名分"的一方。'}),
+  Q({t:'single',tag:'img.class',q:'「考试成绩」属于哪一类物像？',
+    opts:['财','印','官杀','食伤'],ans:0,
+    exp:'财的精神：欲望、目标、才华、理想、学习成绩——我"想拿到"的结果都归财。学历、文凭则归印（被授予的资格）。'}),
+  Q({t:'single',tag:'img.class',q:'「车子、房子」在课件中同时出现在印与财的物像里，为什么？',
+  opts:['印看它是"安全感与拥有凭证"，财看它是"我能支配的资产"，同一物可多象','课件写错了',
+        '房子属印、车子属财，从不重叠','只有男命才这样看'],
+  ans:0,
+  exp:'物像是多义的：房子作为"被庇护、有归属"是印，作为"资产、可支配"是财。所以看物像要先看这一题问的是哪一层。'}),
+  Q({t:'match',tag:'img.class',q:'把物像连到它最能代表的十神。',
+    pairs:[['房子·文凭','印'],['作品·学生','食伤'],['工资·目标','财'],['客户·法律','官杀'],['战友·同行','比劫']],
+    exp:'贴身的安全感归印，产出归食伤，可支配的资源归财，约束与名分归官杀，并肩者归比劫。'})
+];
+
+/* ---------- 关卡定义 ---------- */
+function tagsOf(list){ const s=[]; list.forEach(q=>{ if(q.tag && s.indexOf(q.tag)<0) s.push(q.tag); }); return s; }
+
+const LEVELS = [
+  {id:'L1', no:'壹', name:'立基问道', sub:'十神定义 · 客观主观 · 宫位星位', pool:()=>L1},
+  {id:'L2', no:'贰', name:'五行生克轮', sub:'生我我生 · 我克克我 · 阴阳定正偏', pool:()=>L2},
+  {id:'L3', no:'叁', name:'印星·靠山', sub:'生我者 · 养育保护 · 贵人母亲', pool:()=>L3},
+  {id:'L4', no:'肆', name:'食伤·表达', sub:'我生者 · 思想技术 · 作品孩子', pool:()=>L4},
+  {id:'L5', no:'伍', name:'财星·养命', sub:'我克者 · 正偏财 · 妻子父亲', pool:()=>L5},
+  {id:'L6', no:'陆', name:'官杀·规矩', sub:'克我者 · 七杀正官 · 权力压力', pool:()=>L6},
+  {id:'L7', no:'柒', name:'比劫·同行', sub:'同我者 · 比肩劫财 · 兄弟竞争', pool:()=>L7},
+  {id:'L8', no:'捌', name:'推算台', sub:'日元 × 天干 → 十神（随机二十题）', pool:()=>poolCalcGan()},
+  {id:'L9', no:'玖', name:'地支藏干', sub:'日元 × 地支 → 十神（按本气）', pool:()=>poolCalcZhi()},
+  {id:'L10',no:'拾', name:'六亲人情谱', sub:'男命女命 · 父母妻儿 · 兄弟姐妹', pool:()=>L10},
+  {id:'L11',no:'拾壹',name:'物像归位', sub:'印 · 食伤 · 财 · 官杀 · 比劫', pool:()=>L11}
+];
+LEVELS.forEach(L=>{ L.tagList = tagsOf(L.pool()); });
+
+/* ---------- 第十二关：总考 ---------- */
+function buildBoss(){
+  const take=(arr,n)=>shuffle(arr).slice(0,n);
+  let list = []
+    .concat(take(L1,4), take(L2,4), take(L3,3), take(L4,3), take(L5,3),
+            take(L6,3), take(L7,2), take(L10,3), take(L11.filter(q=>q.t!=='classify'),2),
+            genCalcGan(4), genCalcZhi(3));
+  const seen={}, out=[];
+  list.forEach(q=>{
+    const k=q.q.slice(0,22);
+    if(seen[k]) return; seen[k]=1; out.push(q);
+  });
+  return shuffle(out).slice(0,28);
+}
+const BOSS = {id:'L12', no:'终', name:'总考·通关', sub:'全章混考 28 题 · 限时八分钟 · 过线九成', boss:true, limitSec:480, pool:()=>buildBoss()};
+BOSS.tagList = TAG_KEYS.slice();
+const ALL_LEVELS = LEVELS.concat([BOSS]);
+
+/* ==================================================================
+   应用层
+   ================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const SAVE_KEY = 'ssxs_tongguan_v1';
+const DAY = 86400000;
+
+function defaultState(){
+  return { v:1, xp:0, tags:{}, wrong:[], levels:{}, sound:true,
+           plays:0, bestCombo:0, cert:null, createdAt:Date.now() };
+}
+let S = defaultState();
+function load(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(raw){ const o = JSON.parse(raw); S = Object.assign(defaultState(), o); }
+  }catch(e){ /* 忽略：file:// 下可能不可用 */ }
+}
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
+}
+
+/* ---------- 小工具 ---------- */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+let toastTimer = null;
+function toast(msg, ms){
+  const t = $('#toast'); t.innerHTML = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('on'), ms||1800);
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec/60), s = sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+
+/* ---------- 音效（WebAudio 合成，无外部文件） ---------- */
+let AC = null;
+function ac(){
+  if(!AC){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ AC = null; } }
+  return AC;
+}
+function tone(freq, dur, type, vol, delay){
+  if(!S.sound) return;
+  const c = ac(); if(!c) return;
+  try{
+    const t0 = c.currentTime + (delay||0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.05, t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0+dur+0.02);
+  }catch(e){}
+}
+const SFX = {
+  tap(){ tone(520,0.06,'triangle',0.035); },
+  ok(){ tone(660,0.10,'sine',0.055); tone(880,0.13,'sine',0.05,0.07); },
+  no(){ tone(180,0.20,'sawtooth',0.045); tone(130,0.22,'sawtooth',0.04,0.05); },
+  win(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.20,'sine',0.05,i*0.09)); },
+  lose(){ [330,262].forEach((f,i)=>tone(f,0.28,'triangle',0.05,i*0.16)); },
+  level(){ [392,523,659].forEach((f,i)=>tone(f,0.16,'triangle',0.05,i*0.08)); }
+};
+
+/* ---------- 纸屑特效 ---------- */
+const FX = $('#fx');
+const fctx = FX.getContext('2d');
+let fparts = [], fxRun = false;
+function fxSize(){ FX.width = innerWidth*devicePixelRatio; FX.height = innerHeight*devicePixelRatio;
+  FX.style.width = innerWidth+'px'; FX.style.height = innerHeight+'px';
+  fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+fxSize(); addEventListener('resize', fxSize);
+const FCOLOR = ['#d8ab55','#c0392b','#e3bb6a','#4f9d8a','#f2d99b','#e0604f'];
+function burst(x, y, n){
+  for(let i=0;i<(n||26);i++){
+    const a = Math.random()*Math.PI*2, sp = 2+Math.random()*7;
+    fparts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,
+      g:0.14+Math.random()*0.1,life:1,dec:0.012+Math.random()*0.014,
+      w:3+Math.random()*5,h:3+Math.random()*7,rot:Math.random()*6,vr:(Math.random()-0.5)*0.3,
+      c:FCOLOR[Math.floor(Math.random()*FCOLOR.length)]});
+  }
+  if(!fxRun){ fxRun = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop(){
+  fctx.clearRect(0,0,innerWidth,innerHeight);
+  for(let i=fparts.length-1;i>=0;i--){
+    const p = fparts[i];
+    p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.vx*=0.99; p.life-=p.dec; p.rot+=p.vr;
+    if(p.life<=0 || p.y>innerHeight+40){ fparts.splice(i,1); continue; }
+    fctx.save(); fctx.globalAlpha = Math.max(0,p.life); fctx.translate(p.x,p.y); fctx.rotate(p.rot);
+    fctx.fillStyle = p.c; fctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); fctx.restore();
+  }
+  if(fparts.length){ requestAnimationFrame(fxLoop); } else { fxRun = false; fctx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* ---------- 掌握度模型 ---------- */
+function tagRec(k){
+  if(!S.tags[k]) S.tags[k] = {m:0,seen:0,ok:0,bad:0,streak:0,due:0,last:0};
+  return S.tags[k];
+}
+function bumpTag(k, ok){
+  if(!k || !TAGS[k]) return;
+  const t = tagRec(k);
+  t.seen++;
+  if(ok){
+    t.ok++; t.streak++;
+    t.m = Math.min(100, t.m + (100-t.m)*0.38 + 8);
+    t.due = Date.now() + (t.m>=90 ? 7*DAY : t.m>=70 ? 3*DAY : 12*3600000);
+  }else{
+    t.bad++; t.streak = 0;
+    t.m = Math.max(0, t.m - (t.m*0.30 + 8));
+    t.due = Date.now() + 5*60000;
+  }
+  t.last = Date.now();
+}
+function masteryOf(k){ const t = S.tags[k]; return t ? t.m : 0; }
+function groupMastery(g){
+  const ks = TAG_KEYS.filter(k=>TAGS[k].g===g);
+  if(!ks.length) return 0;
+  return ks.reduce((s,k)=>s+masteryOf(k),0)/ks.length;
+}
+function overallMastery(){
+  return TAG_KEYS.reduce((s,k)=>s+masteryOf(k),0)/TAG_KEYS.length;
+}
+function masteredCount(){ return TAG_KEYS.filter(k=>masteryOf(k)>=90).length; }
+function dueTags(){ return TAG_KEYS.filter(k=>S.tags[k] && S.tags[k].due <= Date.now() && masteryOf(k) < 92); }
+function weakTags(){ return TAG_KEYS.filter(k=>masteryOf(k) < 70); }
+
+/* ---------- 关卡进度 ---------- */
+function cleared(id){ const r = S.levels[id]; return !!(r && r.stars>0); }
+function starsOf(id){ const r = S.levels[id]; return r ? r.stars : 0; }
+function unlocked(id){
+  const i = ALL_LEVELS.findIndex(l=>l.id===id);
+  if(i<=0) return true;
+  if(ALL_LEVELS[i].boss){
+    return LEVELS.every(l=>cleared(l.id));
+  }
+  return cleared(ALL_LEVELS[i-1].id);
+}
+function nextLevel(){
+  for(let i=0;i<ALL_LEVELS.length;i++){
+    const l = ALL_LEVELS[i];
+    if(unlocked(l.id) && starsOf(l.id) < 3) return l;
+  }
+  return null;
+}
+
+/* ---------- 顶部状态 ---------- */
+function refreshTop(){
+  const m = Math.round(overallMastery());
+  $('#topMastery').textContent = m + '%';
+  $('#topXp').textContent = S.xp;
+  const len = 314;
+  $('#gaugeArc').setAttribute('stroke-dasharray', (len*m/100).toFixed(1)+' '+len);
+  $('#mPct').textContent = m + '%';
+  $('#btnSound').classList.toggle('off', !S.sound);
+}
+
+/* ---------- 屏幕切换 ---------- */
+let curScreen = 'scHome';
+function show(id){
+  if(id !== 'scQuiz' && QZ && QZ.timer){ clearInterval(QZ.timer); QZ.timer = null; }
+  $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+  curScreen = id;
+  $$('#tabbar button').forEach(b=>{
+    const map = {home:'scHome',review:'scReview',dex:'scDex',report:'scReport',tool:'scTool'};
+    b.classList.toggle('on', map[b.dataset.tab]===id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ==================================================================
+   首页
+   ================================================================== */
+function renderMap(){
+  const wrap = $('#mapNodes');
+  wrap.innerHTML = ALL_LEVELS.map((L,i)=>{
+    const st = starsOf(L.id), un = unlocked(L.id), cl = cleared(L.id);
+    const cls = ['node'];
+    if(L.boss) cls.push('boss');
+    if(!un) cls.push('lock');
+    else if(cl) cls.push('done');
+    else if(nextLevel() && nextLevel().id===L.id) cls.push('cur');
+    const starStr = un ? ('★★★'.slice(0,st) + '☆☆☆'.slice(0,3-st)).split('').map((c,j)=>
+        '<span style="color:'+(j<st?'#d8ab55':'#3a3a35')+'">'+c+'</span>').join('') : '🔒';
+    const side = (i%2===1) ? ' r' : '';
+    return '<div class="mrow'+side+'">'
+      + '<button class="'+cls.join(' ')+'" data-lv="'+L.id+'">'
+      +   '<span class="nno">'+L.no+'</span>'
+      +   '<span class="ntx"><b>'+L.name+'</b><i>'+L.sub+'</i></span>'
+      +   '<span class="nst" style="letter-spacing:1px">'+starStr+'</span>'
+      + '</button></div>';
+  }).join('');
+  drawMapPath();
+}
+function drawMapPath(){
+  const box = $('.map'), svg = $('#mapSvg');
+  if(!box) return;
+  const R = box.getBoundingClientRect();
+  svg.setAttribute('viewBox', '0 0 '+R.width+' '+R.height);
+  svg.setAttribute('width', R.width); svg.setAttribute('height', R.height);
+  const pts = $$('#mapNodes .node').map(n=>{
+    const r = n.getBoundingClientRect();
+    return {x: r.left - R.left + r.width/2, y: r.top - R.top + r.height/2};
+  });
+  if(pts.length<2){ svg.innerHTML=''; return; }
+  let d = '';
+  for(let i=0;i<pts.length-1;i++){
+    const a = pts[i], b = pts[i+1], my = (a.y+b.y)/2;
+    d += (i===0 ? 'M'+a.x+' '+a.y : '') + ' C'+a.x+' '+my+','+b.x+' '+my+','+b.x+' '+b.y;
+  }
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="rgba(216,171,85,.20)" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/>';
+}
+addEventListener('resize', ()=>{ if(curScreen==='scHome') drawMapPath(); });
+
+function renderHome(){
+  refreshTop();
+  const m = overallMastery();
+  $('#mapProg').textContent = ALL_LEVELS.filter(l=>cleared(l.id)).length + ' / ' + ALL_LEVELS.length;
+  const nx = nextLevel();
+  const hint = $('#heroHint');
+  if(m >= 98){
+    hint.innerHTML = '全章已通，<b style="color:#f2d99b">掌握度 '+Math.round(m)+'%</b>。可去「器具阁」反复推演，或再战总考。';
+  }else if(nx){
+    hint.innerHTML = '下一步：<b style="color:#f2d99b">'+nx.name+'</b>　·　已精通 <b style="color:#f2d99b">'
+      + masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点';
+  }else{
+    hint.innerHTML = '十一关已过，总考开启——<b style="color:#f2d99b">限时八分钟，过线九成</b>。';
+  }
+  $('#btnContinue').textContent = nx ? ('继续闯关 · '+nx.name+' →') : '再战总考 →';
+  $('#dueN').textContent = dueTags().length;
+  $('#miniStats').innerHTML = [
+    ['通关', ALL_LEVELS.filter(l=>cleared(l.id)).length+' / '+ALL_LEVELS.length],
+    ['错题', S.wrong.length],
+    ['最高连对', S.bestCombo]
+  ].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  renderMap();
+}
+
+/* ==================================================================
+   答题引擎
+   ================================================================== */
+let QZ = null;
+
+function startQuiz(opts){
+  /* opts: {id,name,sub,qs,limitSec,backTo} */
+  stopTimer();
+  QZ = {
+    id: opts.id, name: opts.name, sub: opts.sub || '',
+    qs: opts.qs, idx: 0, correct: 0, combo: 0, maxCombo: 0,
+    answers: [], checked: false, limitSec: opts.limitSec || 0,
+    t0: Date.now(), left: opts.limitSec || 0, timer: null,
+    backTo: opts.backTo || 'home', wrongList: []
+  };
+  $('#combo').textContent = '🔥0';
+  $('#combo').classList.remove('hot');
+  $('#timer').className = 'timer';
+  $('#timer').textContent = QZ.limitSec ? fmtTime(QZ.limitSec) : '00:00';
+  QZ.timer = setInterval(tickTimer, 250);
+  show('scQuiz');
+  renderQuestion();
+}
+function tickTimer(){
+  if(!QZ) return;
+  const el = $('#timer');
+  if(QZ.limitSec){
+    QZ.left = QZ.limitSec - (Date.now()-QZ.t0)/1000;
+    el.textContent = fmtTime(QZ.left);
+    el.classList.toggle('warn', QZ.left <= 60);
+    if(QZ.left <= 0){ clearInterval(QZ.timer); finishQuiz(true); }
+  }else{
+    el.textContent = fmtTime((Date.now()-QZ.t0)/1000);
+  }
+}
+function stopTimer(){ if(QZ && QZ.timer){ clearInterval(QZ.timer); QZ.timer = null; } }
+
+function curQ(){ return QZ.qs[QZ.idx]; }
+
+function renderQuestion(){
+  const q = curQ();
+  QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {};
+  $('#qFill').style.width = (QZ.idx/QZ.qs.length*100) + '%';
+  $('#qNext').disabled = true;
+  $('#qNext').textContent = '确 认';
+  const meta = TAGS[q.tag] ? (TAGS[q.tag].g+' · '+TAGS[q.tag].n) : '综合';
+  $('#qmeta').innerHTML = '第 <b>'+(QZ.idx+1)+'</b> / '+QZ.qs.length+' 题　·　'+meta;
+
+  let body = '';
+  const tagChip = '<span class="qtag">'+(TAGS[q.tag]?TAGS[q.tag].g:'综合')+'</span>';
+  const typ = {single:'单选',multi:'多选',judge:'判断',match:'连线',classify:'归位'}[q.t] || '';
+
+  if(q.t === 'single' || q.t === 'multi'){
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">'+typ+'</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="opts'+(q.grid?' grid':'')+'" id="opts" style="'+(q.grid?'grid-template-columns:repeat('+(q.cols||5)+',1fr)':'')+'">'
+      + q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+'ABCDEFG'[i]+'</span><span>'+o+'</span></button>').join('')
+      + '</div></div>';
+  }else if(q.t === 'judge'){
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">判断</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="judge" id="judge">'
+      + '<button class="jbtn" data-v="1">正 确</button>'
+      + '<button class="jbtn" data-v="0">错 误</button>'
+      + '</div></div>';
+  }else if(q.t === 'match'){
+    const L = q.pairs.map(p=>p[0]);
+    const R = shuffle(q.pairs.map(p=>p[1]));
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">连线</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="match" id="match">'
+      + '<div class="mcol">'+L.map((x,i)=>'<button class="mitem" data-side="l" data-i="'+i+'">'+x+'</button>').join('')+'</div>'
+      + '<div class="mcol">'+R.map((x,i)=>'<button class="mitem" data-side="r" data-i="'+i+'">'+x+'</button>').join('')+'</div>'
+      + '</div>'
+      + '<div class="mhint">先点左边一项，再点右边与它相配的一项</div></div>';
+    QZ._r = R;
+  }else if(q.t === 'classify'){
+    const items = shuffle(q.items.map((it,i)=>({t:it[0],c:it[1],id:i})));
+    QZ._items = items;
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">归位</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="pool" id="pool">'+items.map((it,i)=>'<button class="chip" data-i="'+i+'">'+it.t+'</button>').join('')+'</div>'
+      + '<div class="bins" id="bins">'+q.cats.map(c=>'<div class="bin" data-cat="'+c+'">'
+        + '<div class="bh">'+c+'（'+CAT_META[c].key+'）</div><div class="bl"></div></div>').join('')
+      + '</div>'
+      + '<div class="mhint">点词条选中，再点下方分类；点已放入的词条可退回</div></div>';
+  }
+  $('#stage').innerHTML = body + '<div class="fb" id="fb"></div>';
+  $('#stage').scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+/* 选择状态 -> 更新确认按钮 */
+function syncNext(){
+  const q = curQ();
+  let ok = false;
+  if(q.t==='single' || q.t==='judge') ok = QZ.sel !== null && QZ.sel !== undefined;
+  else if(q.t==='multi') ok = (QZ.sel||[]).length>0;
+  else if(q.t==='match') ok = Object.keys(QZ.pairs).length === q.pairs.length;
+  else if(q.t==='classify') ok = Object.keys(QZ.place).length === q.items.length;
+  $('#qNext').disabled = !ok;
+}
+
+/* 用户作答 -> 判分 */
+function checkAnswer(){
+  const q = curQ();
+  let ok = false, partial = '';
+
+  if(q.t==='single'){ ok = QZ.sel === q.ans; }
+  else if(q.t==='judge'){ ok = (QZ.sel===1) === q.ans; }
+  else if(q.t==='multi'){
+    const a = (QZ.sel||[]).slice().sort().join(',');
+    const b = q.ans.slice().sort().join(',');
+    ok = a===b;
+  }else if(q.t==='match'){
+    let good = 0;
+    const Ls = $$('#match [data-side=l]'), Rs = $$('#match [data-side=r]');
+    q.pairs.forEach((p,li)=>{
+      const ri = QZ.pairs[li];
+      const okOne = ri!==undefined && QZ._r[ri] === p[1];
+      if(okOne) good++;
+      Ls[li].classList.add(okOne?'linked':'bad');
+      if(ri!==undefined){ Rs[ri].classList.add(okOne?'linked':'bad'); Rs[ri].classList.remove('sel'); }
+      Ls[li].classList.remove('sel','linked');
+      if(okOne) Ls[li].classList.add('linked');
+    });
+    ok = good === q.pairs.length;
+    if(!ok) partial = '（连对 '+good+' / '+q.pairs.length+' 组）';
+  }else if(q.t==='classify'){
+    let good = 0;
+    $$('#bins .chip').forEach(ch=>{
+      const it = QZ._items[+ch.dataset.i];
+      const okOne = it.c === ch.dataset.cat;
+      if(okOne) good++;
+      ch.classList.add(okOne?'ok':'no');
+    });
+    ok = good === q.items.length;
+    if(!ok) partial = '（归对 '+good+' / '+q.items.length+' 个）';
+  }
+
+  QZ.checked = true;
+  const fb = $('#fb');
+  fb.className = 'fb show ' + (ok?'good':'bad');
+  fb.innerHTML = (ok?'<b>✓ 正确'+(QZ.combo>0?'　连对 '+QZ.combo+' → '+(QZ.combo+1):'')+'</b>':'<b>✗ 再想想'+partial+'</b>')
+    + '<span class="exp">' + q.exp + '</span>';
+
+  if(ok){
+    QZ.correct++; QZ.combo++; QZ.maxCombo = Math.max(QZ.maxCombo, QZ.combo);
+    S.bestCombo = Math.max(S.bestCombo, QZ.combo);
+    const gain = 10 + Math.min(20, QZ.combo*2);
+    S.xp += gain; QZ.xpGain = (QZ.xpGain||0) + gain;
+    resolveWrong(q);
+    SFX.ok();
+    const r = fb.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + 20, 20);
+  }else{
+    QZ.combo = 0; SFX.no();
+    q.__answerHint = answerTextOf(q);
+    QZ.wrongList.push(q);
+    addWrong(q);
+  }
+  bumpTag(q.tag, ok);
+  QZ.answers.push(ok);
+  $('#combo').textContent = '🔥'+QZ.combo;
+  if(ok && QZ.combo>=2){ const c=$('#combo'); c.classList.remove('hot'); void c.offsetWidth; c.classList.add('hot'); }
+
+  /* 揭晓正确答案 */
+  if(q.t==='single' || q.t==='multi'){
+    $$('#opts .opt').forEach((b,i)=>{
+      b.setAttribute('disabled','');
+      const isAns = q.t==='single' ? (i===q.ans) : q.ans.indexOf(i)>=0;
+      const picked = q.t==='single' ? (i===QZ.sel) : (QZ.sel||[]).indexOf(i)>=0;
+      if(isAns) b.classList.add('ok');
+      else if(picked) b.classList.add('no');
+      else b.classList.add('dim');
+    });
+  }else if(q.t==='judge'){
+    $$('#judge .jbtn').forEach(b=>{
+      b.setAttribute('disabled','');
+      const v = +b.dataset.v===1;
+      if(v===q.ans) b.classList.add('ok');
+      else if((QZ.sel===1)===v) b.classList.add('no');
+    });
+  }
+
+  $('#qNext').disabled = false;
+  $('#qNext').textContent = (QZ.idx >= QZ.qs.length-1) ? '查看结果' : '下一题 →';
+  save(); refreshTop();
+  fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+function answerTextOf(q){
+  if(q.t==='single') return q.opts[q.ans];
+  if(q.t==='multi') return q.ans.map(i=>q.opts[i]).join('；');
+  if(q.t==='judge') return q.ans ? '正确' : '错误';
+  if(q.t==='match') return q.pairs.map(p=>p[0]+'→'+p[1]).join('　');
+  if(q.t==='classify') return q.items.map(p=>p[0]+'→'+p[1]).join('　');
+  return '';
+}
+
+function nextQ(){
+  if(QZ.idx >= QZ.qs.length-1){ finishQuiz(false); return; }
+  QZ.idx++;
+  renderQuestion();
+}
+
+/* 错题本 */
+function addWrong(q){
+  const key = q.q.slice(0,26);
+  const found = S.wrong.find(w=>w.q.q.slice(0,26)===key);
+  if(found){ found.streak = 0; found.ts = Date.now(); found.q = q; }
+  else { S.wrong.push({q:q, ts:Date.now(), streak:0}); }
+  if(S.wrong.length>120) S.wrong.shift();
+  save();
+}
+function resolveWrong(q){
+  const key = q.q.slice(0,26);
+  const i = S.wrong.findIndex(w=>w.q.q.slice(0,26)===key);
+  if(i < 0) return;
+  S.wrong[i].streak = (S.wrong[i].streak||0) + 1;
+  if(S.wrong[i].streak >= 3) S.wrong.splice(i,1);
+  save();
+}
+
+/* ---------- 结算 ---------- */
+function finishQuiz(timeUp){
+  stopTimer();
+  const total = QZ.qs.length;
+  const done = QZ.answers.length;
+  const acc = done ? QZ.correct/done : 0;
+  const pct = Math.round(acc*100);
+  let stars = 0;
+  if(timeUp) stars = 0;
+  else if(pct>=95) stars = 3;
+  else if(pct>=85) stars = 2;
+  else if(pct>=70) stars = 1;
+  if(QZ.id==='L12' && !timeUp && pct>=90) stars = Math.max(stars,3);
+
+  S.plays++;
+  if(['RV','WR','WK'].indexOf(QZ.id) < 0){
+    const prev = S.levels[QZ.id] || {stars:0, best:0, plays:0};
+    S.levels[QZ.id] = { stars: Math.max(prev.stars, stars),
+                        best: Math.max(prev.best, pct),
+                        plays: prev.plays+1 };
+    if(stars>0 && prev.stars===0) S.xp += 60;
+  }
+  save(); refreshTop();
+
+  const pass = stars>0;
+  $('#resEmoji').textContent = timeUp ? '⏰' : (pass ? (stars===3?'🏆':'🎉') : '😣');
+  $('#resTitle').textContent = timeUp ? '时间到' : (pass ? (QZ.id==='L12'?'通 关 大 吉':'过 关') : '再 来 一 次');
+  $('#resStars').innerHTML = [0,1,2].map(i=>'<span class="'+(i<stars?'':'off')+'">★</span>').join('');
+  $('#resSub').innerHTML = '本关答对 <b style="color:#f2d99b">'+QZ.correct+' / '+done+'</b> 题，正确率 <b style="color:#f2d99b">'+pct+'%</b>'
+    + '　·　最高连对 <b style="color:#f2d99b">'+QZ.maxCombo+'</b>'
+    + (QZ.id==='L12' ? '<br>过线标准：正确率 90% 且限时内完成' : '');
+  $('#resGrid').innerHTML = [
+    ['正确率', pct+'%'],
+    ['本关修为', '+'+(QZ.xpGain||0)],
+    ['全书掌握', Math.round(overallMastery())+'%']
+  ].map(x=>'<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+
+  if(QZ.wrongList.length){
+    $('#resWrong').innerHTML = '<div style="margin-top:16px;text-align:left;font-size:12px;color:#8d8676;letter-spacing:.1em">本关错题 · 已入错题本</div>'
+      + QZ.wrongList.slice(0,6).map(q=>'<div class="wline"><i>✗</i><div><b style="color:#ffc4b8">'+esc(q.q)+'</b><br>'
+        + '<span style="color:#8fd5bf">正解：'+esc(answerTextOf(q))+'</span></div></div>').join('');
+  }else{
+    $('#resWrong').innerHTML = '<div style="margin-top:14px;color:#8fd5bf;font-size:13px">'
+      + (done===QZ.qs.length ? '全部答对，无错题。' : '') + '</div>';
+  }
+
+  if(pass){ SFX.win(); for(let i=0;i<3;i++) setTimeout(()=>burst(innerWidth*Math.random(), innerHeight*0.32, 26), i*180); }
+  else { SFX.lose(); }
+
+  /* 按钮 */
+  const nextBtn = $('#resNext'), nextL = ALL_LEVELS[ALL_LEVELS.findIndex(l=>l.id===QZ.id)+1];
+  nextBtn.disabled = false;
+  if(['RV','WR','WK'].indexOf(QZ.id) >= 0){
+    nextBtn.textContent = '返回复习堂';
+    nextBtn.onclick = ()=>go('review');
+  }else if(QZ.id==='L12' && QZ.correct/QZ.qs.length>=0.9 && !timeUp){
+    nextBtn.textContent = '领取结业证书 🏵';
+    nextBtn.onclick = ()=>showCert();
+  }else if(nextL && unlocked(nextL.id)){
+    nextBtn.textContent = '进入 ' + nextL.name + ' →';
+    nextBtn.onclick = ()=>{ SFX.level(); startQuizForLevel(nextL.id); };
+  }else if(nextL && pass){
+    nextBtn.textContent = '下一关（未解锁）';
+    nextBtn.disabled = true; nextBtn.onclick = null;
+  }else{
+    const nx = nextLevel();
+    nextBtn.textContent = nx ? ('继续 · ' + nx.name + ' →') : '返回闯关图';
+    nextBtn.onclick = nx ? (()=>startQuizForLevel(nx.id)) : (()=>go('home'));
+  }
+
+  show('scResult');
+}
+
+function startQuizForLevel(id){
+  const L = ALL_LEVELS.find(x=>x.id===id);
+  if(!L) return;
+  if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
+  const qs = L.pool();
+  startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
+}
+
+/* ==================================================================
+   交互事件
+   ================================================================== */
+function onNextClick(){
+  if(!QZ) return;
+  if(!QZ.checked){ checkAnswer(); }
+  else { nextQ(); }
+}
+
+function renderMatchState(){
+  const Ls = $$('#match [data-side=l]'), Rs = $$('#match [data-side=r]');
+  Ls.forEach(b=>b.classList.remove('sel','linked'));
+  Rs.forEach(b=>{ b.classList.remove('sel','linked'); b.style.outline=''; });
+  Object.keys(QZ.pairs).forEach(k=>{
+    Ls[+k].classList.add('linked');
+    Rs[QZ.pairs[k]].classList.add('linked');
+  });
+  if(QZ.mSel!==null && QZ.mSel!==undefined && Ls[QZ.mSel]) Ls[QZ.mSel].classList.add('sel');
+  syncNext();
+}
+
+document.addEventListener('click', function(e){
+  const tn = e.target;
+
+  /* 底栏 */
+  const tab = tn.closest('#tabbar button');
+  if(tab){ go(tab.dataset.tab); SFX.tap(); return; }
+
+  /* 关卡节点 */
+  const node = tn.closest('.node');
+  if(node){
+    const id = node.dataset.lv;
+    if(!unlocked(id)){ toast('先通过上一关，才能进入「'+(ALL_LEVELS.find(l=>l.id===id)||{}).name+'」'); SFX.no(); return; }
+    SFX.level(); startQuizForLevel(id); return;
+  }
+
+  if(tn.closest('#qNext')){ onNextClick(); return; }
+  if(tn.closest('#qBack')){
+    if(QZ && QZ.answers.length && !confirm('离开本题组？已答对的进度会保留，但本关不计星。')) return;
+    stopTimer(); QZ=null; go('home'); return;
+  }
+  if(tn.closest('#btnSound')){
+    S.sound = !S.sound; save(); refreshTop(); if(S.sound) SFX.tap(); return;
+  }
+
+  /* ===== 答题交互 ===== */
+  if(!QZ || QZ.checked) return;
+
+  const opt = tn.closest('.opt');
+  if(opt){
+    const q = curQ(), i = +opt.dataset.i;
+    if(q.t==='multi'){
+      QZ.sel = QZ.sel || [];
+      const p = QZ.sel.indexOf(i);
+      if(p>=0) QZ.sel.splice(p,1); else QZ.sel.push(i);
+      $$('#opts .opt').forEach((b,k)=>b.classList.toggle('sel', QZ.sel.indexOf(k)>=0));
+    }else{
+      QZ.sel = i;
+      $$('#opts .opt').forEach((b,k)=>b.classList.toggle('sel', k===i));
+    }
+    SFX.tap(); syncNext(); return;
+  }
+  const jb = tn.closest('.jbtn');
+  if(jb){
+    QZ.sel = +jb.dataset.v;
+    $$('#judge .jbtn').forEach(b=>b.classList.toggle('sel', b===jb));
+    SFX.tap(); syncNext(); return;
+  }
+  const mi = tn.closest('.mitem');
+  if(mi){
+    const side = mi.dataset.side, i = +mi.dataset.i;
+    if(side==='l'){
+      if(QZ.pairs[i]!==undefined){ delete QZ.pairs[i]; }
+      QZ.mSel = i;
+    }else if(QZ.mSel!==null && QZ.mSel!==undefined){
+      Object.keys(QZ.pairs).forEach(k=>{ if(QZ.pairs[k]===i) delete QZ.pairs[k]; });
+      QZ.pairs[QZ.mSel] = i;
+      QZ.mSel = null;
+    }
+    SFX.tap(); renderMatchState(); return;
+  }
+  const chip = tn.closest('.chip');
+  if(chip){
+    if(chip.classList.contains('placed')){
+      const i = chip.dataset.i;
+      delete QZ.place[i];
+      delete chip.dataset.cat;
+      chip.classList.remove('placed','sel');
+      $('#pool').appendChild(chip);
+    }else{
+      const was = chip.classList.contains('sel');
+      $$('.chip').forEach(c=>c.classList.remove('sel'));
+      if(!was){ chip.classList.add('sel'); QZ.chipSel = +chip.dataset.i; }
+      else QZ.chipSel = null;
+    }
+    SFX.tap(); syncNext(); return;
+  }
+  const bin = tn.closest('.bin');
+  if(bin && QZ.chipSel!==null && QZ.chipSel!==undefined){
+    const chipEl = $('.chip[data-i="'+QZ.chipSel+'"]');
+    if(chipEl){
+      Object.keys(QZ.place).forEach(k=>{ if(k===String(QZ.chipSel)) delete QZ.place[k]; });
+      QZ.place[QZ.chipSel] = bin.dataset.cat;
+      chipEl.dataset.cat = bin.dataset.cat;
+      chipEl.classList.remove('sel');
+      chipEl.classList.add('placed');
+      bin.querySelector('.bl').appendChild(chipEl);
+      QZ.chipSel = null;
+    }
+    SFX.tap(); syncNext(); return;
+  }
+});
+
+/* 首页主按钮等 */
+function bindHome(){
+  $('#btnContinue').onclick = ()=>{
+    const nx = nextLevel();
+    if(nx){ startQuizForLevel(nx.id); }
+    else { const b = ALL_LEVELS.find(l=>l.boss); if(b) startQuizForLevel(b.id); }
+  };
+  $('#btnReview2').onclick = ()=>{ go('review'); };
+  $('#resAgain').onclick = ()=>{
+    if(!QZ) return;
+    const id = QZ.id;
+    if(id==='RV') startReview();
+    else if(id==='WR') startWrongRetrain();
+    else startQuizForLevel(id);
+  };
+  $('#resHome').onclick = ()=>go('home');
+  $('#btnTool2').onclick = ()=>go('tool');
+  $('#btnCert2').onclick = ()=>showCert();
+}
+
+/* 导航 */
+function go(tab){
+  const map = {home:'scHome',review:'scReview',dex:'scDex',report:'scReport',tool:'scTool',cert:'scCert'};
+  if(tab==='home'){ renderHome(); }
+  if(tab==='review'){ renderReview(); }
+  if(tab==='dex'){ renderDex(); }
+  if(tab==='report'){ renderReport(); }
+  if(tab==='tool'){ renderTool(); }
+  show(map[tab]||'scHome');
+}
+
+/* ==================================================================
+   复习堂
+   ================================================================== */
+function questionsForTag(tag){
+  if(tag==='calc.gan') return genCalcGan(8);
+  if(tag==='calc.zhi') return genCalcZhi(8);
+  const all = [].concat(L1,L2,L3,L4,L5,L6,L7,L10,L11);
+  const arr = all.filter(q=>q.tag===tag);
+  return shuffle(arr);
+}
+function startReview(){
+  const due = dueTags();
+  let qs = [];
+  due.slice(0,10).forEach(t=>{ const a = questionsForTag(t); if(a.length) qs.push(a[0]); });
+  if(qs.length<4){
+    weakTags().slice(0,6).forEach(t=>{ const a=questionsForTag(t); if(a.length) qs=qs.concat(a.slice(0,2)); });
+  }
+  if(!qs.length){ toast('暂无到期知识点，先去闯关吧'); return; }
+  qs = shuffle(qs).slice(0,12);
+  startQuiz({id:'RV', name:'复习堂', sub:'间隔重复 · 温故知新', qs:qs});
+}
+function startWrongRetrain(){
+  if(!S.wrong.length){ toast('错题本是空的'); return; }
+  const qs = shuffle(S.wrong.map(w=>w.q)).slice(0,15);
+  startQuiz({id:'WR', name:'错题重练', sub:'把旧伤一处处补上', qs:qs});
+}
+function startWeakDrill(){
+  const weak = weakTags();
+  if(!weak.length){ toast('暂无弱项，全部知识点都在 70 分以上'); return; }
+  let qs = [];
+  weak.slice(0,8).forEach(t=>{ qs = qs.concat(questionsForTag(t).slice(0,2)); });
+  if(!qs.length){ toast('弱项知识点暂时没有对应题目'); return; }
+  startQuiz({id:'WK', name:'弱项专攻', sub:'哪里不会点哪里', qs:shuffle(qs).slice(0,14)});
+}
+
+function bar(label, val, extra){
+  const v = Math.round(val);
+  return '<div class="bar'+(v>=90?' full':'')+'"><div class="bh"><span>'+label+'</span><b>'+v+'%'+(extra||'')+'</b></div>'
+    + '<div class="bt"><div class="bf" style="width:'+v+'%"></div></div></div>';
+}
+
+function renderReview(){
+  const due = dueTags(), wrong = S.wrong, weak = weakTags();
+  let h = '';
+
+  h += '<div class="li" style="padding:16px">'
+     + '<h4>⏰ 间隔复习 <span class="tag">'+(due.length||'0')+' 个知识点到期</span></h4>'
+     + '<p>系统按掌握度安排复习：刚学会的隔几小时、熟练的隔几天。到期的知识点会优先出现在这里。</p>'
+     + '<div style="display:flex;gap:9px;margin-top:12px">'
+     + '<button class="btn primary" id="btnStartReview" style="flex:1;justify-content:center">开始复习</button>'
+     + '<button class="btn ghost" id="btnWeak" style="flex:1;justify-content:center">专攻弱项 '+weak.length+'</button>'
+     + '</div></div>';
+
+  h += '<div class="secttl"><h3>错 题 本</h3><span>共 '+wrong.length+' 题</span></div>';
+  if(!wrong.length){
+    h += '<div class="li"><p>还没有错题。闯关时答错的题会自动收进这里，重练答对三次即可移除。</p></div>';
+  }else{
+    h += '<div class="list">'+wrong.slice().reverse().slice(0,10).map(w=>{
+      return '<div class="li"><h4>✗ '+esc(w.q.q)+'</h4>'
+        + '<p style="color:#8fd5bf">正解：'+esc(answerTextOf(w.q))+'</p>'
+        + (w.q.exp?'<p style="margin-top:5px;font-size:11.5px;opacity:.8">'+w.q.exp+'</p>':'')
+        + '</div>';
+    }).join('')+'</div>';
+    if(wrong.length>10) h += '<p style="font-size:12px;color:#8d8676;text-align:center;margin:9px 0">仅显示最近 10 题</p>';
+    h += '<button class="btn gold block" style="margin-top:12px" id="btnWrongTrain">重练全部错题（'+wrong.length+'）</button>';
+  }
+
+  if(due.length){
+    h += '<div class="secttl"><h3>到 期 知 识 点</h3><span>'+due.length+' 个</span></div>';
+    h += '<div class="list">'+due.slice(0,12).map(k=>{
+      const t = tagRec(k);
+      return '<div class="li"><h4>'+TAGS[k].n+' <span class="tag">'+TAGS[k].g+'</span></h4>'
+        + '<p>掌握度 '+Math.round(t.m)+'%　·　累计作答 '+t.seen+' 次</p></div>';
+    }).join('')+'</div>';
+  }
+
+  $('#revCount').textContent = '到期 '+due.length+' · 错题 '+wrong.length;
+  $('#reviewList').innerHTML = h;
+  const b1 = $('#btnStartReview'); if(b1) b1.onclick = startReview;
+  const b2 = $('#btnWeak'); if(b2) b2.onclick = startWeakDrill;
+  const b3 = $('#btnWrongTrain'); if(b3) b3.onclick = startWrongRetrain;
+}
+
+/* ==================================================================
+   图鉴
+   ================================================================== */
+function renderDex(){
+  $('#dexList').innerHTML = DEX.map((d,i)=>{
+    return '<details class="dex"'+(i===0?' open':'')+'>'
+      + '<summary><span class="ic">'+d.ic+'</span><b>'+d.title+'</b><span class="ar">▶</span></summary>'
+      + '<div class="body">'+d.rows.map(r=>'<div class="row"><i>'+r[0]+'</i><div>'+r[1]+'</div></div>').join('')+'</div>'
+      + '</details>';
+  }).join('');
+}
+
+/* ==================================================================
+   报告
+   ================================================================== */
+function renderReport(){
+  const m = overallMastery();
+  const d = new Date();
+  $('#repDate').textContent = d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
+  let h = '';
+
+  h += '<div class="li" style="text-align:center;padding:20px">'
+     + '<div style="font:700 46px/1.1 ui-monospace,Menlo,monospace;color:#f2d99b;text-shadow:0 0 24px rgba(216,171,85,.5)">'
+     + Math.round(m)+'%</div>'
+     + '<p style="margin-top:8px">全书掌握度 · 已精通 <b style="color:#8fd5bf">'+masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点</p>'
+     + '<p style="font-size:11.5px;margin-top:4px;opacity:.75">'
+     + (m>=98?'已近圆满，可反复推演求稳。': m>=80?'再过几轮，就能把整章拿下。':'继续闯关，把空白的格子填满。')+'</p>'
+     + '</div>';
+
+  h += '<div class="secttl"><h3>分 项 掌 握</h3><span>低于 70% 即为弱项</span></div>';
+  h += '<div class="li">'+TAG_GROUPS.map(g=>bar(g, groupMastery(g))).join('')+'</div>';
+
+  const weak = weakTags();
+  h += '<div class="secttl"><h3>弱 项 清 单</h3><span>'+weak.length+' 个</span></div>';
+  if(!weak.length){
+    h += '<div class="li"><p>没有弱项。所有知识点都在 70% 以上。</p></div>';
+  }else{
+    h += '<div class="list">'+weak.slice(0,12).map(k=>{
+      return '<div class="li"><h4>'+TAGS[k].n+' <span class="tag">'+TAGS[k].g+'</span></h4>'
+        + bar('掌握度', masteryOf(k))+'</div>';
+    }).join('')+'</div>';
+    h += '<button class="btn gold block" style="margin-top:12px" id="btnWeak2">一键专攻弱项</button>';
+  }
+
+  const totalSeen = TAG_KEYS.reduce((s,k)=>s+((S.tags[k]&&S.tags[k].seen)||0),0);
+  const totalOk = TAG_KEYS.reduce((s,k)=>s+((S.tags[k]&&S.tags[k].ok)||0),0);
+  h += '<div class="secttl"><h3>修 学 记 录</h3><span></span></div>';
+  h += '<div class="mini" style="margin-top:0">'
+     + '<div><b>'+(totalSeen?Math.round(totalOk/totalSeen*100):0)+'%</b><span>总正确率</span></div>'
+     + '<div><b>'+S.xp+'</b><span>修为值</span></div>'
+     + '<div><b>'+S.bestCombo+'</b><span>最高连对</span></div>'
+     + '</div>';
+  h += '<div style="display:flex;gap:9px;margin:14px 0 26px">'
+     + '<button class="btn ghost" style="flex:1;justify-content:center" id="btnReset">重置全部进度</button>'
+     + '</div>';
+
+  $('#reportBody').innerHTML = h;
+  const b2 = $('#btnWeak2'); if(b2) b2.onclick = startWeakDrill;
+  const br = $('#btnReset'); if(br) br.onclick = ()=>{
+    openModal('<div class="em">⚠️</div><h3>重置全部进度？</h3><p>掌握度、错题本、关卡星级都会清空，且无法恢复。</p>'
+      + '<div class="acts"><button class="btn ghost" id="mNo">取消</button><button class="btn primary" id="mYes">确定重置</button></div>');
+    $('#mNo').onclick = closeModal;
+    $('#mYes').onclick = ()=>{ S = defaultState(); save(); closeModal(); refreshTop(); go('home'); toast('已重置'); };
+  };
+}
+
+/* ==================================================================
+   器具阁
+   ================================================================== */
+let TC = { day:'甲', target:'甲', mode:'gan' };
+
+function renderTool(){
+  let h = '';
+
+  h += '<div class="toolbox"><h4><s></s>十神推算器</h4>'
+     + '<div class="lbl">① 选日元</div>'
+     + '<div class="pickrow" id="pkDay">'+GANS.map(g=>
+        '<button class="pk'+(TC.day===g.g?' on':'')+(g.yy?' yy-y':'')+'" data-day="'+g.g+'">'+g.g+'</button>').join('')+'</div>'
+     + '<div class="lbl">② 选要查的天干</div>'
+     + '<div class="pickrow" id="pkGan">'+GANS.map(g=>
+        '<button class="pk'+(TC.mode==='gan'&&TC.target===g.g?' on':'')+'" data-gan="'+g.g+'">'+g.g+'</button>').join('')+'</div>'
+     + '<div class="lbl">③ 或选地支（按本气取象）</div>'
+     + '<div class="pickrow" id="pkZhi">'+ZHIS.map(z=>
+        '<button class="pk'+(TC.mode==='zhi'&&TC.target===z.z?' on':'')+'" data-zhi="'+z.z+'">'+z.z+'</button>').join('')+'</div>'
+     + '<div id="calcOut"></div></div>';
+
+  h += '<div class="toolbox"><h4><s></s>五行生克轮</h4>'
+     + '<div class="pickrow" id="pkWx">'+WX_LIST.map(w=>
+        '<button class="pk'+(TC.dayWx===w?' on':'')+'" data-wx="'+w+'">'+w+'</button>').join('')+'</div>'
+     + '<div id="wheelOut" style="margin-top:6px"></div>'
+     + '<div id="wheelTip" style="font-size:11.5px;color:#a99a7c;line-height:1.8;margin-top:6px"></div></div>';
+
+  h += '<div class="toolbox"><h4><s></s>十神速查表</h4>'
+     + '<p style="font-size:11.5px;color:#8d8676;margin:0 0 8px;line-height:1.7">左列为日元，上行为所见天干。点任一格可切换高亮。</p>'
+     + '<div class="scrollx"><table class="grid" id="quickTable"></table></div></div>';
+
+  h += '<div class="toolbox"><h4><s></s>六亲速查</h4>'
+     + '<div class="scrollx"><table class="grid">'
+     + '<tr><th>六亲</th><th>男命</th><th>女命</th></tr>'
+     + '<tr><td>父亲</td><td>偏财</td><td>正财</td></tr>'
+     + '<tr><td>母亲</td><td>正印</td><td>偏印</td></tr>'
+     + '<tr><td>配偶</td><td>正财（妻）</td><td>正官（夫）</td></tr>'
+     + '<tr><td>儿子</td><td>偏官·七杀</td><td>伤官</td></tr>'
+     + '<tr><td>女儿</td><td>正官</td><td>食神</td></tr>'
+     + '<tr><td>兄弟</td><td>比肩</td><td>劫财</td></tr>'
+     + '<tr><td>姐妹</td><td>劫财</td><td>比肩</td></tr>'
+     + '</table></div>'
+     + '<p style="font-size:11px;color:#8d8676;margin:8px 0 0;line-height:1.7">课件另述：男命食神为岳父母、伤官为奶奶；女命食神为女儿、伤官为儿子；男命偏财为父、女命偏财为婆婆。</p></div>';
+
+  h += '<div class="toolbox"><h4><s></s>判定四步法</h4>'
+     + '<div style="font-size:12.5px;line-height:2;color:#b3aa96">'
+     + '① 看目标五行，与我是否同类 → 同我（比劫）<br>'
+     + '② 看方向：它生我（印）／我生它（食伤）／我克它（财）／它克我（官杀）<br>'
+     + '③ 看阴阳：与我相同还是相异<br>'
+     + '④ 定名：同性取"偏/比肩"一路，异性取"正/劫财"一路<br>'
+     + '<span style="color:#8fd5bf">例：甲见辛 → 金克木（克我）→ 甲阳辛阴（异性）→ 正官</span>'
+     + '</div></div>';
+
+  $('#toolBody').innerHTML = h;
+  bindTool();
+  renderCalcOut();
+  renderWheel(TC.dayWx || '木');
+  renderQuickTable();
+}
+function bindTool(){
+  $$('#pkDay .pk').forEach(b=>b.onclick = ()=>{ TC.day = b.dataset.day; SFX.tap();
+    $$('#pkDay .pk').forEach(x=>x.classList.toggle('on', x===b)); renderCalcOut(); renderQuickTable(); });
+  $$('#pkGan .pk').forEach(b=>b.onclick = ()=>{ TC.mode='gan'; TC.target=b.dataset.gan; SFX.tap();
+    $$('#pkGan .pk').forEach(x=>x.classList.toggle('on', x===b));
+    $$('#pkZhi .pk').forEach(x=>x.classList.remove('on')); renderCalcOut(); });
+  $$('#pkZhi .pk').forEach(b=>b.onclick = ()=>{ TC.mode='zhi'; TC.target=b.dataset.zhi; SFX.tap();
+    $$('#pkZhi .pk').forEach(x=>x.classList.toggle('on', x===b));
+    $$('#pkGan .pk').forEach(x=>x.classList.remove('on')); renderCalcOut(); });
+  const wxRow = $('#pkWx');
+  if(wxRow) wxRow.querySelectorAll('.pk').forEach(b=>b.onclick = ()=>{ TC.dayWx=b.dataset.wx; SFX.tap();
+    wxRow.querySelectorAll('.pk').forEach(x=>x.classList.toggle('on', x===b)); renderWheel(TC.dayWx); });
+}
+function renderCalcOut(){
+  const d = GMAP[TC.day];
+  let tgt, tName, rel, tg;
+  if(TC.mode==='gan'){
+    tgt = GMAP[TC.target]; tName = TC.target; tg = tgt;
+  }else{
+    const z = ZMAP[TC.target];
+    tgt = GMAP[z.ben]; tName = TC.target + '（本气' + z.ben + '）'; tg = tgt;
+  }
+  rel = relation(TC.day, tg.g);
+  const ss = tenGod(TC.day, tg.g);
+  const cat = SS_CAT[ss];
+  const cm = CAT_META[cat];
+  const out = $('#calcOut');
+  if(!out) return;
+  out.innerHTML = '<div class="result-panel">'
+    + '<div class="sub" style="margin-bottom:6px">'+TC.day+'（'+d.wx+'·'+(d.yy?'阳':'阴')+'）　见　'+tName+'（'+tg.wx+'·'+(tg.yy?'阳':'阴')+'）</div>'
+    + '<div class="big">'+ss+'</div>'
+    + '<div class="sub">五行关系：<b style="color:#f2d99b">'+rel+'</b>　·　阴阳'+(d.yy===tg.yy?'相同':'相异')
+    + '　·　归入 <b style="color:#f2d99b">'+cm.name+'</b>（'+cm.key+'）</div>'
+    + '<div class="sub" style="margin-top:8px;color:#b3aa96">'+(SS_ALIAS[ss]?('别名：'+SS_ALIAS[ss]+'　·　'):'')
+    + '主象：'+CAT_MAIN[cat]+'</div>'
+    + '</div>';
+}
+const CAT_MAIN = {
+  '印':'养育、保护、教育、安全感；学问与贵人',
+  '食伤':'表达思想与目标、产出作品、生财、制官杀',
+  '财':'养命之源、实现理想；也主欲望与结果',
+  '官杀':'压力与责任、规矩与权力；有制为荣誉',
+  '比劫':'并肩扶持、分担与分享；也主竞争'
+};
+
+function renderWheel(dayWx){
+  const cx=170, cy=172, R=112;
+  const order = ['木','火','土','金','水'];   // 相生顺序（顺时针）
+  const idx = order.indexOf(dayWx);
+  const roles = {};
+  roles[dayWx] = '比劫';
+  roles[SHENG[dayWx]] = '食伤';
+  roles[KE[dayWx]] = '财';
+  roles[KE_BY[dayWx]] = '官杀';
+  roles[SHENG_BY[dayWx]] = '印';
+  const pt = i => {
+    const a = (90 - i*72) * Math.PI/180;
+    return {x: cx + R*Math.cos(a), y: cy - R*Math.sin(a)};
+  };
+  const P = order.map((w,i)=>{ const p = pt(i); return {w:w, x:p.x, y:p.y, role:roles[w]}; });
+  const col = {'印':'#e0604f','食伤':'#e3bb6a','财':'#d8ab55','官杀':'#6f9ad6','比劫':'#5fb79b'};
+  const colSolid = {'印':'#8f2318','食伤':'#9a6f18','财':'#8a6512','官杀':'#2f4f7d','比劫':'#2c6a58'};
+
+  let svg = '<svg viewBox="0 0 340 344" style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto">';
+  svg += '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+       + '<path d="M0 0 L10 5 L0 10 z" fill="#5fb79b"/></marker>'
+       + '<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+       + '<path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker></defs>';
+
+  /* 相生环 */
+  for(let i=0;i<5;i++){
+    const a = P[i], b = P[(i+1)%5];
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    const dx=mx-cx, dy=my-cy, len=Math.hypot(dx,dy)||1, k=26/len;
+    const qx = mx+dx*k*0.9, qy = my+dy*k*0.9;
+    const shrink = 26;
+    const ang = Math.atan2(b.y-a.y, b.x-a.x);
+    const sx = a.x + Math.cos(ang)*(shrink+2), sy = a.y + Math.sin(ang)*(shrink+2);
+    const ex = b.x - Math.cos(ang)*(shrink+4), ey = b.y - Math.sin(ang)*(shrink+4);
+    svg += '<path d="M'+sx.toFixed(1)+','+sy.toFixed(1)+' Q'+qx.toFixed(1)+','+qy.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1)+'" fill="none" stroke="rgba(95,183,155,.55)" stroke-width="2.2" marker-end="url(#ah)"/>';
+  }
+  /* 相克星 */
+  for(let i=0;i<5;i++){
+    const a = P[i], b = P[(i+2)%5];
+    const ang = Math.atan2(b.y-a.y, b.x-a.x), sh=30;
+    svg += '<line x1="'+(a.x+Math.cos(ang)*sh).toFixed(1)+'" y1="'+(a.y+Math.sin(ang)*sh).toFixed(1)
+        +  '" x2="'+(b.x-Math.cos(ang)*(sh+6)).toFixed(1)+'" y2="'+(b.y-Math.sin(ang)*(sh+6)).toFixed(1)
+        +  '" stroke="rgba(192,57,43,.42)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#ah2)"/>';
+  }
+  /* 节点 */
+  P.forEach(p=>{
+    const c = p.role;
+    svg += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="27" fill="'+colSolid[c]+'" stroke="'+col[c]+'" stroke-width="2"/>';
+    svg += '<text x="'+p.x.toFixed(1)+'" y="'+(p.y+7).toFixed(1)+'" text-anchor="middle" font-size="20" font-family="Songti SC,serif" fill="#f8efdc">'+p.w+'</text>';
+    svg += '<text x="'+p.x.toFixed(1)+'" y="'+(p.y+47).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="600" fill="'+col[c]+'" font-family="PingFang SC,sans-serif" style="paint-order:stroke" stroke="#0e1319" stroke-width="3">'+c+'</text>';
+  });
+  /* 中心 */
+  svg += '<circle cx="'+cx+'" cy="'+cy+'" r="30" fill="rgba(248,239,220,.1)" stroke="rgba(216,171,85,.6)" stroke-width="1.5" stroke-dasharray="3 4"/>';
+  svg += '<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-size="17" font-family="Songti SC,serif" fill="#f2d99b">日元</text>';
+  svg += '<text x="'+cx+'" y="'+(cy+17)+'" text-anchor="middle" font-size="13" font-family="Songti SC,serif" fill="#f2d99b">'+dayWx+'</text>';
+  svg += '</svg>';
+
+  const out = $('#wheelOut');
+  if(out) out.innerHTML = svg;
+  const tip = $('#wheelTip');
+  if(tip) tip.innerHTML = '以<b style="color:#f2d99b">'+dayWx+'</b>为日元：绿色实线为相生（印→我→食伤→财→官杀→印），红色虚线为相克（印克食伤、食伤克官杀、官杀克比劫、比劫克财、财克印）。'
+    + '<br>同我者：'+roles[dayWx]+'　·　生我者：'+roles[SHENG_BY[dayWx]]+'　·　我生者：'+roles[SHENG[dayWx]]
+    + '<br>我克者：'+roles[KE[dayWx]]+'　·　克我者：'+roles[KE_BY[dayWx]];
+  TC.dayWx = dayWx;
+}
+
+function renderQuickTable(){
+  const t = $('#quickTable');
+  if(!t) return;
+  let h = '<tr><th>日元＼所见</th>' + GANS.map(g=>'<th class="'+(g.g===TC.target&&TC.mode==='gan'?'hl':'')+'">'+g.g+'</th>').join('') + '</tr>';
+  GANS.forEach(d=>{
+    h += '<tr><th class="'+(d.g===TC.day?'hl':'')+'">'+d.g+'</th>'
+      + GANS.map(g=>{
+          const v = tenGod(d.g,g.g);
+          const cls = (d.g===TC.day && TC.mode==='gan' && g.g===TC.target) ? 'hl' : '';
+          return '<td class="'+cls+'">'+v+'</td>';
+        }).join('') + '</tr>';
+  });
+  t.innerHTML = h;
+}
+
+/* ==================================================================
+   结业证书
+   ================================================================== */
+function showCert(){
+  const boss = S.levels['L12'];
+  const m = Math.round(overallMastery());
+  const passed = boss && boss.stars>=3 && boss.best>=90;
+  const box = $('#certBody');
+  if(!passed){
+    box.innerHTML = '<div class="li" style="text-align:center;padding:26px">'
+      + '<div style="font-size:44px;margin-bottom:10px">🏵</div>'
+      + '<h4 style="justify-content:center;font-size:15px">证书尚未解锁</h4>'
+      + '<p style="margin-top:8px">通关总考（正确率 ≥ 90%，限时八分钟内）即可领取书院结业证书。</p>'
+      + '<div style="margin-top:14px">'+bar('当前掌握度', m)+'</div>'
+      + '<p style="font-size:11.5px;margin-top:10px">已通关 '+LEVELS.filter(l=>cleared(l.id)).length+' / '+LEVELS.length+' 关</p>'
+      + '</div>';
+    show('scCert'); return;
+  }
+  if(!S.cert) S.cert = { name:'', date:Date.now() };
+  const name = S.cert.name || '旭宏同修';
+  const d = new Date(S.cert.date);
+  box.innerHTML = '<div class="cert">'
+    + '<div class="ch">旭 宏 国 学 文 化 书 院</div>'
+    + '<h2>结 业 证 书</h2>'
+    + '<div class="nm">'+esc(name)+'</div>'
+    + '<div class="txt">'
+    + '　　《五行文化·第六课　十神六亲》全章研习完毕。于十二关考核中，以 <em>'+Math.round(m)+'%</em> 之掌握度通过总考，'
+    + '通晓十神之生克、六亲之指代、宫位星位之切换，能于不同时间场合学明相位、立德业。'
+    + '<br>　　特此证明，以资鼓励。'
+    + '</div>'
+    + '<div class="seal-box">'
+    +   '<div class="date">'+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日<br>旭宏国学文化书院 · 印</div>'
+    +   '<div class="seal2">旭宏<br>书院</div>'
+    + '</div>'
+    + '</div>'
+    + '<button class="btn ghost block" style="margin-top:14px" id="btnRename">✎ 修改署名</button>'
+    + '<p style="text-align:center;font-size:11px;color:#8d8676;margin-top:10px;line-height:1.8">证书依据已完成的闯关成绩生成，重置进度后需重新通关。</p>';
+  show('scCert');
+  const rb = $('#btnRename');
+  if(rb) rb.onclick = ()=>{
+    openModal('<h3>署名</h3><p>写下你想印在证书上的名字</p>'
+      + '<input class="txt" id="certName" maxlength="12" value="'+esc(S.cert.name||'')+'" placeholder="例如：李明">'
+      + '<div class="acts"><button class="btn ghost" id="mNo">取消</button><button class="btn primary" id="mOk">确定</button></div>');
+    $('#mOk').onclick = ()=>{
+      S.cert.name = ($('#certName').value || '').trim().slice(0,12); save(); closeModal(); showCert();
+    };
+    $('#mNo').onclick = closeModal;
+  };
+}
+
+/* ==================================================================
+   弹窗
+   ================================================================== */
+function openModal(html){ $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); }
+function closeModal(){ $('#modal').classList.remove('on'); }
+document.addEventListener('click', e=>{
+  if(e.target.id==='modal') closeModal();
+});
+
+/* ==================================================================
+   启动
+   ================================================================== */
+function welcome(){
+  openModal(
+    '<div class="em">🏮</div><h3>入 书 院</h3>'
+    + '<p style="text-align:left">这一章讲<strong style="color:#f2d99b">十神六亲</strong>：以日元为中心，用五行的生克与阴阳，推出十种关系，再落到人间的六亲。'
+    + '<br><br>全书拆成 <strong style="color:#f2d99b">36 个知识点</strong>、<strong style="color:#f2d99b">十二道关</strong>。每答对一次，知识点就亮一点；三次答对即为「精通」。'
+    + '<br><br>目标：把 36 格全部点亮到 90% 以上，再以九成正确率通过总考，领取结业证书。</p>'
+    + '<p style="text-align:left;font-size:11.5px;color:#8d8676;margin-top:10px">进度自动存在本机，下次打开继续。<br>想把这一关分享给同修：点右上角 ··· → 发送给朋友。</p>'
+    + '<div class="acts"><button class="btn ghost" id="mNo">先看看</button><button class="btn primary" id="mGo">开始闯关</button></div>');
+  $('#mGo').onclick = ()=>{ closeModal(); const nx = nextLevel(); if(nx) startQuizForLevel(nx.id); };
+  $('#mNo').onclick = closeModal;
+}
+
+/* 切到后台（微信里收到消息）时暂停计时，回来继续 */
+document.addEventListener('visibilitychange', function(){
+  if(!QZ) return;
+  if(document.hidden){ QZ.hiddenAt = Date.now(); }
+  else if(QZ.hiddenAt){ QZ.t0 += (Date.now() - QZ.hiddenAt); QZ.hiddenAt = 0; }
+});
+
+function boot(){
+  load();
+  bindHome();
+  TC.dayWx = '木';
+  renderHome();
+  refreshTop();
+  show('scHome');
+  setTimeout(drawMapPath, 60);
+  if(!Object.keys(S.tags).length && !Object.keys(S.levels).length) setTimeout(welcome, 420);
+  addEventListener('resize', ()=>{ if(curScreen==='scHome') drawMapPath(); });
+  /* 键盘快捷键：1-5 选项，空格下一题 */
+  document.addEventListener('keydown', e=>{
+    if(curScreen!=='scQuiz' || !QZ) return;
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(!$('#qNext').disabled) onNextClick(); return; }
+    const n = parseInt(e.key,10);
+    if(n>=1 && n<=6){
+      const opts = $$('#opts .opt');
+      if(opts.length>=n) opts[n-1].click();
+      else { const js = $$('#judge .jbtn'); if(js.length>=n) js[n-1].click(); }
+    }
+  });
+}
+boot();
+</script>
+</body>
+</html>
