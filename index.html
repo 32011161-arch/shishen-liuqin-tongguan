@@ -1367,7 +1367,7 @@ const DAY = 86400000;
 
 function defaultState(){
   return { v:1, xp:0, tags:{}, wrong:[], levels:{}, sound:true,
-           plays:0, bestCombo:0, cert:null, createdAt:Date.now() };
+           plays:0, bestCombo:0, cert:null, pos:{}, createdAt:Date.now() };
 }
 let S = defaultState();
 function load(){
@@ -1637,6 +1637,54 @@ function stopTimer(){ if(QZ && QZ.timer){ clearInterval(QZ.timer); QZ.timer = nu
 
 function curQ(){ return QZ.qs[QZ.idx]; }
 
+/* ---------- 选项编排 ----------
+   目标：每次出现都随机，且同一道题不会连续两次把正确项放在同一格。
+   生成题（推算/地支）题干每次都不同，无需记录。 */
+function posKey(q){ return q.q.slice(0, 30); }
+function trackable(q){ return !(q.tag && q.tag.indexOf('calc.') === 0); }
+function prevPosOf(q){ return S.pos ? S.pos[posKey(q)] : undefined; }
+function rememberPos(q, v){
+  if(!trackable(q)) return;
+  if(!S.pos) S.pos = {};
+  S.pos[posKey(q)] = v;
+  if(Object.keys(S.pos).length > 400) S.pos = {};
+}
+
+function buildView(q){
+  const n = q.opts.length;
+  const all = q.opts.map((_, i) => i);
+  const prev = prevPosOf(q);
+
+  if(q.t === 'single'){
+    if(prev !== undefined && n > 1){
+      /* 先随机挑一个「不是上次」的位置，把正确项放进去，其余随机排 */
+      const free = [];
+      for(let i = 0; i < n; i++) if(i !== prev) free.push(i);
+      const target = free[Math.floor(Math.random() * free.length)];
+      const rest = shuffle(all.filter(i => i !== q.ans));
+      const order = new Array(n);
+      order[target] = q.ans;
+      let k = 0;
+      for(let i = 0; i < n; i++) if(i !== target) order[i] = rest[k++];
+      return { order: order, opts: order.map(i => q.opts[i]), ans: target };
+    }
+    const order = shuffle(all);
+    return { order: order, opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans) };
+  }
+
+  /* 多选：保证正确项的位置组合与上次不同 */
+  let order = shuffle(all);
+  let ans = q.ans.map(a => order.indexOf(a));
+  const sig = ans.slice().sort().join(',');
+  if(prev !== undefined && prev === sig){
+    for(let t = 0; t < 8 && ans.slice().sort().join(',') === prev; t++){
+      order = shuffle(all);
+      ans = q.ans.map(a => order.indexOf(a));
+    }
+  }
+  return { order: order, opts: order.map(i => q.opts[i]), ans: ans };
+}
+
 function renderQuestion(){
   const q = curQ();
   QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {}; QZ.view = null;
@@ -1651,13 +1699,8 @@ function renderQuestion(){
   const typ = {single:'单选',multi:'多选',judge:'判断',match:'连线',classify:'归位'}[q.t] || '';
 
   if(q.t === 'single' || q.t === 'multi'){
-    /* 每次出现都重新打乱选项顺序，正确项位置随机 */
-    const ord = shuffle(q.opts.map((_, i) => i));
-    QZ.view = {
-      order: ord,
-      opts: ord.map(i => q.opts[i]),
-      ans: q.t === 'single' ? ord.indexOf(q.ans) : q.ans.map(a => ord.indexOf(a))
-    };
+    QZ.view = buildView(q);
+    rememberPos(q, q.t === 'single' ? QZ.view.ans : QZ.view.ans.slice().sort().join(','));
     body = '<div class="qcard">'+tagChip+'<span class="qtype">'+typ+'</span>'
       + '<p class="qtext">'+q.q+'</p>'
       + '<div class="opts'+(q.grid?' grid':'')+'" id="opts" style="'+(q.grid?'grid-template-columns:repeat('+(q.cols||5)+',1fr)':'')+'">'
