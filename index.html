@@ -1057,9 +1057,9 @@ Q({t:'single',tag:'cai.img',q:'「奖金、炒股收益、分红」应归入？'
   ans:0,
   exp:'偏财：奖金、炒股收益、分红——来得快、去得也快，表示不稳定。'}),
 Q({t:'multi',tag:'cai.img',q:'财的「物像·精神」包括哪些？（多选）',
-  opts:['欲望','目标','才华','理想','学习成绩'],
+  opts:['欲望','目标','才华','理想','学习成绩','包容'],
   ans:[0,1,2,3,4],
-  exp:'财的精神：欲望、目标、才华、理想、学习成绩——凡是我"想拿到、想考到"的结果，都归财。课件另举：愿景、结果、时间。'}),
+  exp:'财的精神：欲望、目标、才华、理想、学习成绩——凡是我"想拿到、想考到"的结果，都归财。课件另举：愿景、结果、时间。而"包容"属于印的精神。'}),
 Q({t:'single',tag:'cai.r',q:'男命的「正财」多代表？',
   opts:['妻子','母亲','女儿','姐妹'],ans:0,
   exp:'我克的为妻：男命正财代表妻子（异性为正）。女命正财则代表父亲。'}),
@@ -1639,7 +1639,7 @@ function curQ(){ return QZ.qs[QZ.idx]; }
 
 function renderQuestion(){
   const q = curQ();
-  QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {};
+  QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {}; QZ.view = null;
   $('#qFill').style.width = (QZ.idx/QZ.qs.length*100) + '%';
   $('#qNext').disabled = true;
   $('#qNext').textContent = '确 认';
@@ -1651,10 +1651,17 @@ function renderQuestion(){
   const typ = {single:'单选',multi:'多选',judge:'判断',match:'连线',classify:'归位'}[q.t] || '';
 
   if(q.t === 'single' || q.t === 'multi'){
+    /* 每次出现都重新打乱选项顺序，正确项位置随机 */
+    const ord = shuffle(q.opts.map((_, i) => i));
+    QZ.view = {
+      order: ord,
+      opts: ord.map(i => q.opts[i]),
+      ans: q.t === 'single' ? ord.indexOf(q.ans) : q.ans.map(a => ord.indexOf(a))
+    };
     body = '<div class="qcard">'+tagChip+'<span class="qtype">'+typ+'</span>'
       + '<p class="qtext">'+q.q+'</p>'
       + '<div class="opts'+(q.grid?' grid':'')+'" id="opts" style="'+(q.grid?'grid-template-columns:repeat('+(q.cols||5)+',1fr)':'')+'">'
-      + q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+'ABCDEFG'[i]+'</span><span>'+o+'</span></button>').join('')
+      + QZ.view.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+'ABCDEFG'[i]+'</span><span>'+o+'</span></button>').join('')
       + '</div></div>';
   }else if(q.t === 'judge'){
     body = '<div class="qcard">'+tagChip+'<span class="qtype">判断</span>'
@@ -1705,11 +1712,11 @@ function checkAnswer(){
   const q = curQ();
   let ok = false, partial = '';
 
-  if(q.t==='single'){ ok = QZ.sel === q.ans; }
+  if(q.t==='single'){ ok = QZ.sel === QZ.view.ans; }
   else if(q.t==='judge'){ ok = (QZ.sel===1) === q.ans; }
   else if(q.t==='multi'){
     const a = (QZ.sel||[]).slice().sort().join(',');
-    const b = q.ans.slice().sort().join(',');
+    const b = QZ.view.ans.slice().sort().join(',');
     ok = a===b;
   }else if(q.t==='match'){
     let good = 0;
@@ -1767,7 +1774,7 @@ function checkAnswer(){
   if(q.t==='single' || q.t==='multi'){
     $$('#opts .opt').forEach((b,i)=>{
       b.setAttribute('disabled','');
-      const isAns = q.t==='single' ? (i===q.ans) : q.ans.indexOf(i)>=0;
+      const isAns = q.t==='single' ? (i===QZ.view.ans) : QZ.view.ans.indexOf(i)>=0;
       const picked = q.t==='single' ? (i===QZ.sel) : (QZ.sel||[]).indexOf(i)>=0;
       if(isAns) b.classList.add('ok');
       else if(picked) b.classList.add('no');
