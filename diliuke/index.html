@@ -461,7 +461,7 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <div class="gt"><b id="mPct">0%</b><small>掌握度</small></div>
       </div>
       <div class="hs">
-        <h2>十神六亲 · 十三关</h2>
+        <h2>十神六亲 · 十关</h2>
         <p id="heroHint">依次过十一关，再闯总考，把整章装进心里。</p>
         <div class="quick">
           <button class="btn primary" id="btnContinue">继续闯关 →</button>
@@ -1346,6 +1346,108 @@ const L11 = [
     exp:'贴身的安全感归印，产出归食伤，可支配的资源归财，约束与名分归官杀，并肩者归比劫。'})
 ];
 
+/* ==================================================================
+   ✦ 实战题库 ✦（第六课）
+   认人 · 相处
+   ================================================================== */
+
+const S6_REN = [
+Q({t:'single',tag:'yin.img',k:'p',q:'一个人做事之前，先想「别人会怎么看我」，宁可吃暗亏也不肯丢面子。他最重的是哪一颗星？',
+  opts:['印','财','官杀','比劫'],ans:0,
+  exp:'印在意他人评价，用世俗价值观给自己做背书；会自我束缚、施展不开——「丢不起那个人」。'}),
+Q({t:'single',tag:'yin.r',k:'p',q:'一个人能力不差，但必须有人指路、有人罩着才敢动手。他最需要哪一颗星？',
+  opts:['印（贵人、靠山）','财（资源）','比劫（伙伴）','食伤（表达）'],ans:0,
+  exp:'印＝生我者：妈妈、贵人、老师、长辈领导。缺印的人，最缺的是「有人在后面」。'}),
+Q({t:'single',tag:'shi.img',k:'p',q:'一个人点子特别多、特别会讲，但作品很少、落地很难。哪颗星过旺？',
+  opts:['食伤','印','财','官杀'],ans:0,
+  exp:'食伤＝我生者：表达、输出。只说不做，就是食伤无制——才华在空中飘，没有落到作品上。'}),
+Q({t:'single',tag:'shi.img',k:'p',q:'一个人说话锋利，专挑别人话里的漏洞，常常一句话把人顶到墙上。哪颗星最明显？',
+  opts:['伤官','食神','正印','正财'],ans:0,
+  exp:'食伤中，食神偏于思想、温和；伤官偏于技术、锋利。伤是「用力过猛的表达」。'}),
+Q({t:'single',tag:'cai.img',k:'p',q:'一个人只认结果，谈事三句话就落到「能带来什么」。哪颗星最明显？',
+  opts:['财','印','食伤','比劫'],ans:0,
+  exp:'财＝我克者：目标、结果、欲望。财本身就是结果，达到目标即可。'}),
+Q({t:'single',tag:'cai.img',k:'p',q:'一个人讨厌风险、爱存钱、追求稳定，宁可少赚也不冒险。他偏重哪一类财？',
+  opts:['正财（工资、利息、固定资产）','偏财（奖金、投机）','食伤','官杀'],ans:0,
+  exp:'正财表示稳定（工资、利息、固定资产）；偏财表示不稳定（奖金、炒股、分红）。'}),
+Q({t:'single',tag:'cai.img',k:'p',q:'一个人机会一来就敢上，快进快出、见好就收，手上永远有几个项目在跑。他偏重？',
+  opts:['偏财','正财','正印','正官'],ans:0,
+  exp:'偏财：奖金、炒股收益、分红——来去都快，表示不稳定。敢搏是他的优势，也是风险。'}),
+Q({t:'single',tag:'guan.img',k:'p',q:'一个人极守规矩、怕犯错、等级意识强，凡事按流程走。哪颗星最明显？',
+  opts:['正官','七杀','印','比肩'],ans:0,
+  exp:'正官：制度、名分、规矩。自觉守规矩、认同级别，分内事做到最好。'}),
+Q({t:'single',tag:'guan.img',k:'p',q:'一个人越压越强，难活脏活都敢接，压力越大越来劲。哪颗星最明显？',
+  opts:['七杀（偏官）','正官','正印','食神'],ans:0,
+  exp:'七杀：压力、挑战、逆境。「有制谓偏官（特殊的荣誉），无制谓七杀（深陷麻烦）」。'}),
+Q({t:'single',tag:'bi.img',k:'p',q:'一个人极讲义气，朋友一堆，谁有事都愿意帮一把。哪颗星最明显？',
+  opts:['比肩','劫财','正印','食伤'],ans:0,
+  exp:'比肩＝同性同类：并肩、扶持、共担。比肩重的人，朋友多、肯出力。'}),
+Q({t:'single',tag:'bi.img',k:'p',q:'一个人什么都爱比，见不得别人比自己好，机会来了先抢再说。哪颗星最明显？',
+  opts:['劫财','比肩','偏财','七杀'],ans:0,
+  exp:'劫财＝同类异性：差异性、竞争、攀比。比肩是并肩，劫财是「要比一比」。'}),
+Q({t:'single',tag:'bi.r',k:'p',q:'一个人什么事都自己扛，生病了也不肯麻烦别人。哪颗星过旺？',
+  opts:['比劫','印','食伤','财'],ans:0,
+  exp:'比劫＝同我者：自己能扛、自己能做。过旺则不肯求助，把「独立」活成了孤立。'}),
+Q({t:'single',tag:'yin.r',k:'p',q:'一位同事特别会「接住」别人的情绪：你一急，他一句话就把你安下来。他最像哪一类人？',
+  opts:['印旺的人','食伤旺的人','官杀旺的人','财旺的人'],ans:0,
+  exp:'印＝爱、包容、呵护、安全感。印好的人，给得出安全感，也受得起别人的情绪。'}),
+Q({t:'single',tag:'shi.img',k:'p',q:'团队里有人总能提出新玩法、发动大家，但要有人帮他收口。他主要发挥的是？',
+  opts:['食伤（表达与产出）','官杀（规矩）','印（靠山）','正财（稳定）'],ans:0,
+  exp:'食伤＝表达思想、目标、理想，生财、克官杀。他负责「想和说」，落地要另配人。'})
+];
+
+const S6_CHU = [
+Q({t:'single',tag:'guan.r',k:'p',q:'上司是官杀型（极重规矩、等级分明）。你该怎么和他共事？',
+  opts:['守规矩、给确定性、别越权；把功劳归到流程和团队','跟他称兄道弟','越级汇报','在他面前强调自己的个性'],ans:0,
+  exp:'官杀＝管制、责任、名分。对他最好的尊重是「守他的规矩、给他确定性」，而不是拉关系。'}),
+Q({t:'single',tag:'shi.fn',k:'p',q:'你带一个食伤型下属（点子多、爱表达）。你怎么带最出活？',
+  opts:['给他舞台和作品，别管太细；定好截止时间收口','每一步都盯死','否定他的想法','让他只做执行'],ans:0,
+  exp:'食伤要表达、要作品。管太细会把他憋死；给舞台＋给节点，才是会用食伤的人。'}),
+Q({t:'single',tag:'yin.fn',k:'p',q:'一个人印旺（敏感、在意评价、怕丢面子）。你要劝他做一件有风险的事，怎么说？',
+  opts:['先给他安全感与体面，再说事；讲道理没用','直接把利弊摆清楚','激他一下','让他自己想通'],ans:0,
+  exp:'印＝安全感、被认可。印旺的人先要「我被接住了」，才听得进事。'}),
+Q({t:'single',tag:'cai.img',k:'p',q:'你的老板是财旺型（只看结果）。你汇报时应该怎么讲？',
+  opts:['先给结论和数字，再讲过程','先讲过程里的辛苦','讲情怀','讲团队氛围'],ans:0,
+  exp:'财＝结果、目标。对财旺的人，结论先行；过程是你的功劳，不是他要听的。'}),
+Q({t:'single',tag:'bi.fn',k:'p',q:'一个团队里比劫很多（个个能扛、个个不服）。最有效的管理是？',
+  opts:['先把分工和分账讲清楚，再谈感情','多开团建','靠个人魅力压住','只留最能干的两个'],ans:0,
+  exp:'比劫分财：能扛煞、也能分走成果。不先定规则，最后一定因为分账翻脸。'}),
+Q({t:'single',tag:'shi.c',k:'p',q:'一位同事总用「你这不行」开场，方案被他改了三遍。他是伤官型，你怎么处？',
+  opts:['请他直接改一版，用作品对话；别跟他辩','在会上一一反驳','向领导告状','不再找他'],ans:0,
+  exp:'伤官＝技术、锋利、用力过猛。他服的是「做得更好」，不是「说得更好」。'}),
+Q({t:'single',tag:'guan.fn',k:'p',q:'老板极重名声与体面（印/官重）。项目出了问题，第一步该做什么？',
+  opts:['先把场面稳住、给他一个体面的说法，再谈补救','第一时间公开细节','先追责','装作没事'],ans:0,
+  exp:'印＝面子与被认可；官＝名分。先稳体面，再谈事，这是对这类人最基本的尊重。'}),
+Q({t:'single',tag:'cai.r',k:'p',q:'伴侣是财旺型（务实、重目标）。你想让他多陪家里，怎么说最有效？',
+  opts:['把「陪家人」变成一个具体目标与时间表，让他看得见成果','讲感情、讲付出','抱怨他不在乎','冷战'],ans:0,
+  exp:'财重目标与结果。给他一个可衡量的小目标，他会当真去完成——这是顺着他的语言说。'}),
+Q({t:'single',tag:'guan.img',k:'p',q:'团队接到一个极难的攻坚任务，需要一个敢接的人。你该找哪一类？',
+  opts:['七杀型——越压越强、敢接难活','正印型——求稳','食神型——爱清闲','正财型——怕风险'],ans:0,
+  exp:'七杀＝压力、挑战、逆境。攻坚任务给他，是「物尽其用」；给求稳的人，是互相折磨。'}),
+Q({t:'single',tag:'bi.c',k:'p',q:'一个比你强的比肩型同事，总在跟你比业绩。你怎么处理？',
+  opts:['找机会合作，把他的强项接到你的短板上','跟他比到底','暗中较劲','躲开他'],ans:0,
+  exp:'比肩是并肩、可借力。硬比是内耗，合作才是「比劫扛煞」的正确用法。'})
+];
+
+/* 实战 / 理论 判定 */
+const PRACTICAL_TAGS = {'yin.f':1,'yin.c':1,'yin.fn':1,'yin.img':1,'yin.r':1,'yin.xiu':1,
+  'shi.f':1,'shi.c':1,'shi.fn':1,'shi.img':1,'shi.r':1,'shi.xiu':1,
+  'cai.f':1,'cai.c':1,'cai.fn':1,'cai.img':1,'cai.r':1,'cai.xiu':1,
+  'guan.f':1,'guan.c':1,'guan.fn':1,'guan.img':1,'guan.r':1,'guan.xiu':1,
+  'bi.f':1,'bi.c':1,'bi.fn':1,'bi.img':1,'bi.r':1,'bi.xiu':1,
+  'lq.map':1,'img.class':1,'calc.gan':1,'calc.zhi':1,
+  'wx.map':1,'wx.yy':1,'wx.sheng':1};
+function kindOf(q){ return q.k || (PRACTICAL_TAGS[q.tag] ? 'p' : 't'); }
+function byTag(arr, tags){ return arr.filter(function(q){ return tags.indexOf(q.tag) >= 0; }); }
+let RATIO = null;
+function practicalRatio(){
+  if(RATIO) return RATIO;
+  let p = 0, t = 0;
+  LEVELS.forEach(function(L){ L.pool().forEach(function(q){ if(kindOf(q)==='p') p++; else t++; }); });
+  RATIO = {p:p, t:t, pct: Math.round(p/(p+t)*100)};
+  return RATIO;
+}
+
 /* ---------- 关卡定义 ---------- */
 function tagsOf(list){ const s=[]; list.forEach(q=>{ if(q.tag && s.indexOf(q.tag)<0) s.push(q.tag); }); return s; }
 
@@ -1497,18 +1599,16 @@ DEX.push({ ic:'十一', title:'修养 · 十神怎么修（老师最看重的一
 });
 
 const LEVELS = [
-  {id:'L2', no:'壹', name:'基础·五行与十神', sub:'生我我生 · 我克克我 · 阴阳定正偏', pool:()=>L2},
-  {id:'L1', no:'贰', name:'理论·概念与宫位', sub:'十神定义 · 主观客观 · 宫位星位', pool:()=>L1},
-  {id:'L3', no:'叁', name:'印星·靠山', sub:'生我者 · 养育保护 · 怎么修', pool:()=>L3.concat(XIU.yin)},
-  {id:'L4', no:'肆', name:'食伤·表达', sub:'我生者 · 思想技术 · 怎么修', pool:()=>L4.concat(XIU.shi)},
-  {id:'L5', no:'伍', name:'财星·养命', sub:'我克者 · 正偏财 · 怎么修', pool:()=>L5.concat(XIU.cai)},
-  {id:'L6', no:'陆', name:'官杀·规矩', sub:'克我者 · 七杀正官 · 怎么修', pool:()=>L6.concat(XIU.guan)},
-  {id:'L7', no:'柒', name:'比劫·同行', sub:'同我者 · 比肩劫财 · 怎么修', pool:()=>L7.concat(XIU.bi)},
-  {id:'L8', no:'捌', name:'推算台', sub:'日元 × 天干 → 十神（随机二十题）', pool:()=>poolCalcGan()},
-  {id:'L9', no:'玖', name:'地支藏干', sub:'日元 × 地支 → 十神（按本气）', pool:()=>poolCalcZhi()},
-  {id:'L10',no:'拾', name:'六亲人情谱', sub:'男命女命 · 父母妻儿 · 兄弟姐妹', pool:()=>L10},
-  {id:'L11',no:'拾壹',name:'物像归位', sub:'印 · 食伤 · 财 · 官杀 · 比劫', pool:()=>L11},
-  {id:'LX', no:'拾贰',name:'修养课', sub:'十神怎么修 · 十类各有其法', pool:()=>XIU.zong}
+  {id:'E1', no:'壹', name:'认人·十神性格', sub:'看一个人做事的样子，认出他是哪颗星', pool:()=>S6_REN.concat(L11)},
+  {id:'E2', no:'贰', name:'相处·印（靠山与面子）', sub:'印旺的人怎么处 · 怎么修', pool:()=>L3.concat(XIU.yin, byTag(S6_CHU,['yin.fn','yin.r','yin.img']))},
+  {id:'E3', no:'叁', name:'相处·食伤（表达与锋芒）', sub:'点子多的人怎么带 · 锋利的嘴怎么接', pool:()=>L4.concat(XIU.shi, byTag(S6_CHU,['shi.fn','shi.c','shi.img']))},
+  {id:'E4', no:'肆', name:'相处·财（目标与资源）', sub:'只认结果的人怎么谈 · 怎么修', pool:()=>L5.concat(XIU.cai, byTag(S6_CHU,['cai.img','cai.r','cai.fn']))},
+  {id:'E5', no:'伍', name:'相处·官杀（压力与规矩）', sub:'守规矩的上司怎么共事 · 难活派给谁', pool:()=>L6.concat(XIU.guan, byTag(S6_CHU,['guan.r','guan.fn','guan.img']))},
+  {id:'E6', no:'陆', name:'相处·比劫（同行与竞争）', sub:'哥们多的团队怎么管 · 怎么不内耗', pool:()=>L7.concat(XIU.bi, byTag(S6_CHU,['bi.fn','bi.c','bi.r']))},
+  {id:'E7', no:'柒', name:'断事·六亲与宫位', sub:'这个人是谁、这件事落在谁身上', pool:()=>L10.concat(byTag(L1,['base.gong','base.system']))},
+  {id:'E8', no:'捌', name:'修己·十神怎么修', sub:'十颗星各有一颗的修法', pool:()=>XIU.zong},
+  {id:'E9', no:'玖', name:'实战·推算记盘', sub:'日元 × 干支 → 十神，随手就能算', pool:()=>poolCalcGan().concat(poolCalcZhi(), byTag(L1,['base.def','base.ten']))},
+  {id:'E10',no:'拾', name:'地基·十神怎么来的（够用就行）', sub:'生我我生 · 我克克我 · 阴阳定正偏', pool:()=>L2}
 ];
 LEVELS.forEach(L=>{ L.tagList = tagsOf(L.pool()); });
 
@@ -1517,9 +1617,9 @@ function buildBoss(){
   const take=(arr,n)=>shuffle(arr).slice(0,n);
   const xiuAll = [].concat(XIU.yin, XIU.shi, XIU.cai, XIU.guan, XIU.bi);
   let list = []
-    .concat(take(L1,3), take(L2,3), take(L3,2), take(L4,2), take(L5,2),
-            take(L6,2), take(L7,2), take(L10,2), take(L11.filter(q=>q.t!=='classify'),1),
-            take(xiuAll,5), take(XIU.zong,2),
+    .concat(take(S6_REN,4), take(S6_CHU,5), take(L11.filter(q=>q.t!=='classify'),1),
+            take(L10,2), take(xiuAll,4), take(XIU.zong,2),
+            take(L2,2), take(L1,2),
             genCalcGan(4), genCalcZhi(3));
   const seen={}, out=[];
   list.forEach(q=>{
@@ -1773,9 +1873,9 @@ function renderHome(){
     hint.innerHTML = '全章已通，<b style="color:#f2d99b">掌握度 '+Math.round(m)+'%</b>。可去「器具阁」反复推演，或再战总考。';
   }else if(nx){
     hint.innerHTML = '下一步：<b style="color:#f2d99b">'+nx.name+'</b>　·　已精通 <b style="color:#f2d99b">'
-      + masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点';
+      + masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点　·　实战 <b style="color:#f2d99b">'+practicalRatio().pct+'%</b>';
   }else{
-    hint.innerHTML = '十一关已过，总考开启——<b style="color:#f2d99b">限时八分钟，过线九成</b>。';
+    hint.innerHTML = '全部关卡已过，总考开启——<b style="color:#f2d99b">限时八分钟，过线九成</b>。';
   }
   $('#btnContinue').textContent = nx ? ('继续闯关 · '+nx.name+' →') : '再战总考 →';
   $('#dueN').textContent = dueTags().length;
