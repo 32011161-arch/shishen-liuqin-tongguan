@@ -1670,9 +1670,9 @@ function renderHome(){
   }else if(nx){
     const RT = practicalRatio();
     hint.innerHTML = '下一步：<b style="color:#f2d99b">'+nx.name+'</b>　·　已精通 <b style="color:#f2d99b">'
-      + masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点　·　实战题占 <b style="color:#f2d99b">'+RT.pct+'%</b>';
+      + masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点　·　实战 <b style="color:#f2d99b">'+RT.pct+'%</b>';
   }else{
-    hint.innerHTML = '十一关已过，总考开启——<b style="color:#f2d99b">限时八分钟，过线九成</b>。';
+    hint.innerHTML = '全部关卡已过，总考开启——<b style="color:#f2d99b">限时八分钟，过线九成</b>。';
   }
   $('#btnContinue').textContent = nx ? ('继续闯关 · '+nx.name+' →') : '再战总考 →';
   $('#dueN').textContent = dueTags().length;
