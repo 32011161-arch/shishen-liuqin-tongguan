@@ -413,6 +413,21 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
   .opts.grid{grid-template-columns:repeat(5,1fr)}
   .bins{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ===== 挑战模式 ===== */
+.hearts{display:none;align-items:center;gap:5px;padding:0 2px 10px;font-size:17px;line-height:1;color:#e0604f;letter-spacing:1px}
+.hearts .off{color:#3a3a35}
+.hearts .hlv{margin-left:10px;font-size:11px;color:#8d8676;letter-spacing:.04em}
+.modecard{width:100%;text-align:left;display:block;cursor:pointer;transition:.16s}
+.modecard .mt{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
+.modecard .mt b{font:700 15px/1.3 "Songti SC",serif;color:#f2d99b;letter-spacing:.06em}
+.modecard .mb{margin-left:auto;font-size:10.5px;color:#8fd5bf;background:rgba(79,157,138,.16);
+  border:1px solid rgba(79,157,138,.35);padding:3px 9px;border-radius:20px;white-space:nowrap}
+.modecard p{margin:0;font-size:12px;line-height:1.75;color:#a9a08d}
+.modecard:active{transform:scale(.99);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))}
+#btnRun{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700;
+  box-shadow:0 10px 24px -10px rgba(216,171,85,.85),inset 0 1px 0 rgba(255,255,255,.45)}
+#btnRun:active{transform:scale(.985)}
 </style>
 </head>
 <body>
@@ -462,7 +477,8 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
     </div>
 
     <div class="mini" id="miniStats"></div>
-    <div style="margin:14px 0 26px;display:flex;gap:9px">
+    <button class="btn gold block" id="btnRun" style="margin:18px 0 0">⚡ 挑战模式 · 限时 / 生命 / 无限</button>
+    <div style="margin:12px 0 24px;display:flex;gap:9px">
       <button class="btn ghost" style="flex:1;justify-content:center" id="btnTool2">十神推算器</button>
       <button class="btn ghost" style="flex:1;justify-content:center" id="btnCert2">我的结业</button>
     </div>
@@ -480,6 +496,7 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
       <div class="combo" id="combo">🔥0</div>
       <div class="timer" id="timer">--</div>
     </div>
+    <div class="hearts" id="hearts"></div>
     <div class="stage" id="stage"></div>
     <div class="qfoot">
       <div class="qmeta" id="qmeta"></div>
@@ -488,6 +505,32 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
   </section>
 
   <!-- ============ 结算 ============ -->
+  <!-- ============ 挑战模式 ============ -->
+  <section class="screen" id="scMode">
+    <div class="secttl"><h3>挑 战 模 式</h3><span>同一个题库 · 三种玩法</span></div>
+    <div class="list" id="modeList"></div>
+    <p style="font-size:11.5px;color:#8d8676;line-height:1.85;margin-top:14px">
+      每答对 <b style="color:#f2d99b">5 题</b>升 1 关。三种模式的题目都从全章随机抽取；
+      答错的知识点同样会记入错题本、影响掌握度——玩得爽，也学得到。
+    </p>
+  </section>
+
+  <!-- ============ 挑战结算 ============ -->
+  <section class="screen" id="scRunEnd">
+    <div class="res">
+      <div class="em" id="runEmoji">🏁</div>
+      <h2 id="runTitle">挑 战 结 束</h2>
+      <div class="res-sub" id="runSub"></div>
+      <div class="rgrid" id="runGrid"></div>
+      <div id="runBest"></div>
+      <div class="resacts">
+        <button class="btn ghost" id="runAgain">再来一次</button>
+        <button class="btn primary" id="runHome">返回首页</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:9px" id="runModeBack">换个模式</button>
+    </div>
+  </section>
+
   <section class="screen" id="scResult">
     <div class="res">
       <div class="em" id="resEmoji">🎉</div>
@@ -1494,7 +1537,7 @@ const ALL_LEVELS = LEVELS.concat([BOSS]);
    ================================================================== */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
-const SAVE_KEY = 'ssxs_tongguan_v1';
+const SAVE_KEY = 'sx_l6_v1';
 const DAY = 86400000;
 
 function defaultState(){
@@ -1504,7 +1547,19 @@ function defaultState(){
 let S = defaultState();
 function load(){
   try{
-    const raw = localStorage.getItem(SAVE_KEY);
+    let raw = localStorage.getItem(SAVE_KEY);
+    if(!raw){
+      /* 老版本三讲共用一个存档键：若旧档里有本游戏的关卡，就认领过来 */
+      const legacy = localStorage.getItem('ssxs_tongguan_v1');
+      if(legacy){
+        try{
+          const o = JSON.parse(legacy), ids = {};
+          ALL_LEVELS.forEach(function(L){ ids[L.id] = 1; });
+          const mine = o.levels && Object.keys(o.levels).some(function(k){ return ids[k]; });
+          if(mine){ raw = legacy; localStorage.setItem(SAVE_KEY, legacy); }
+        }catch(e){}
+      }
+    }
     if(raw){ const o = JSON.parse(raw); S = Object.assign(defaultState(), o); }
   }catch(e){ /* 忽略：file:// 下可能不可用 */ }
 }
@@ -1654,6 +1709,7 @@ function refreshTop(){
 let curScreen = 'scHome';
 function show(id){
   if(id !== 'scQuiz' && QZ && QZ.timer){ clearInterval(QZ.timer); QZ.timer = null; }
+  if(id !== 'scQuiz' && RUN && RUN.timer){ clearInterval(RUN.timer); RUN.timer = null; }
   $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
   curScreen = id;
   $$('#tabbar button').forEach(b=>{
@@ -1739,6 +1795,7 @@ let QZ = null;
 function startQuiz(opts){
   /* opts: {id,name,sub,qs,limitSec,backTo} */
   stopTimer();
+  if(RUN && RUN.timer){ clearInterval(RUN.timer); } RUN = null;
   QZ = {
     id: opts.id, name: opts.name, sub: opts.sub || '',
     qs: opts.qs, idx: 0, correct: 0, combo: 0, maxCombo: 0,
@@ -1818,14 +1875,182 @@ function buildView(q){
   return { order: order, opts: order.map(i => q.opts[i]), ans: ans };
 }
 
+/* ==================================================================
+   挑战模式：限时闯关 / 生命模式 / 无限模式
+   共同点：题目从全章随机抽，答错同样记入错题本与掌握度
+   ================================================================== */
+const RUN_MODES = {
+  timed:   {id:'timed',   name:'限时闯关', icon:'⚡', limit:180, desc:'3 分钟倒计时。答对加分，答错扣 8 秒。时间归零即结束——看你在三分钟内能答对多少。'},
+  lives:   {id:'lives',   name:'生命模式', icon:'♥', hearts:3,  desc:'3 条命。答错扣 1 条，命尽即止。稳扎稳打，看你能过几关。'},
+  endless: {id:'endless', name:'无限模式', icon:'∞', hearts:1,  desc:'一命通关。答错即止，一题都不能错——挑战你的最高连对关数。'}
+};
+const RUN_STEP = 5;
+let RUN = null;
+
+function runBest(m){ return (S.runBest && S.runBest[m]) || 0; }
+function setRunBest(m, v){
+  if(!S.runBest) S.runBest = {};
+  if(v > (S.runBest[m]||0)){ S.runBest[m] = v; save(); return true; }
+  return false;
+}
+
+function buildRunPool(){
+  let pool = [];
+  LEVELS.forEach(function(L){ try{ pool = pool.concat(L.pool()); }catch(e){} });
+  return shuffle(pool);
+}
+
+function startRun(modeId){
+  const M = RUN_MODES[modeId];
+  if(!M) return;
+  if(RUN && RUN.timer){ clearInterval(RUN.timer); }
+  RUN = {
+    mode: M, correct:0, wrong:0, streak:0, maxStreak:0, level:0,
+    pool: buildRunPool(), idx:0,
+    hearts: M.hearts || 0, timeLeft: M.limit || 0,
+    startedAt: Date.now(), ended:false, timer:null
+  };
+  stopTimer();
+  QZ = { id:'RUN', name:M.name, sub:M.desc, qs:[], idx:0, correct:0, combo:0, maxCombo:0,
+         answers:[], checked:false, limitSec:0, t0:Date.now(), left:0, timer:null,
+         backTo:'home', wrongList:[], run:RUN };
+  $('#combo').textContent = '🔥0';
+  $('#timer').className = 'timer';
+  show('scQuiz');
+  nextRunQuestion();
+  runTick();
+  RUN.timer = setInterval(runTick, 250);
+}
+
+function nextRunQuestion(){
+  if(!RUN) return;
+  if(RUN.idx >= RUN.pool.length){ RUN.pool = shuffle(RUN.pool); RUN.idx = 0; }
+  QZ.qs = [RUN.pool[RUN.idx]];
+  QZ.idx = 0;
+  QZ.checked = false;
+  renderQuestion();
+}
+
+function runTick(){
+  if(!RUN || RUN.ended) return;
+  const el = $('#timer');
+  if(RUN.mode.limit){
+    RUN.timeLeft = RUN.mode.limit - (Date.now() - RUN.startedAt)/1000;
+    if(el){ el.textContent = fmtTime(RUN.timeLeft); el.classList.toggle('warn', RUN.timeLeft <= 20); }
+    if(RUN.timeLeft <= 0){
+      RUN.timeLeft = 0;
+      if(QZ && !QZ.checked){ finishRun('时间到'); return; }
+      RUN.ended = true;
+      $('#qNext').disabled = false;
+      $('#qNext').textContent = '查看成绩 →';
+    }
+  }else{
+    if(el) el.textContent = fmtTime((Date.now() - RUN.startedAt)/1000);
+  }
+}
+
+function updateRunHud(){
+  if(!RUN) return;
+  const lv = Math.floor(RUN.correct / RUN_STEP);
+  RUN.level = lv;
+  const fill = $('#qFill');
+  if(fill) fill.style.width = ((RUN.correct % RUN_STEP) / RUN_STEP * 100) + '%';
+  const cb = $('#combo');
+  if(cb) cb.textContent = '🔥' + RUN.streak;
+  const h = $('#hearts');
+  if(!h) return;
+  h.style.display = 'flex';
+  if(RUN.mode.hearts){
+    let s = '';
+    for(let i=0;i<RUN.mode.hearts;i++) s += '<span class="' + (i < RUN.hearts ? '' : 'off') + '">♥</span>';
+    h.innerHTML = s + '<span class="hlv">第 ' + (lv+1) + ' 关</span>';
+  }else{
+    h.innerHTML = '<span class="hlv">第 ' + (lv+1) + ' 关　·　连对 ' + RUN.streak + '　·　剩余 ' + Math.max(0,Math.ceil(RUN.timeLeft)) + ' 秒</span>';
+  }
+}
+
+function runAfterAnswer(ok){
+  if(!RUN) return;
+  if(ok){
+    RUN.correct++; RUN.streak++;
+    if(RUN.streak > RUN.maxStreak) RUN.maxStreak = RUN.streak;
+    if(RUN.streak >= 2 && RUN.streak % RUN_STEP === 0) SFX.level();
+  }else{
+    RUN.wrong++; RUN.streak = 0;
+    if(RUN.mode.hearts){
+      RUN.hearts--;
+      if(RUN.hearts <= 0){ RUN.ended = true; SFX.lose(); }
+    }else{
+      RUN.timeLeft -= 8;
+      if(RUN.timeLeft <= 0){ RUN.timeLeft = 0; RUN.ended = true; SFX.lose(); }
+    }
+  }
+  updateRunHud();
+  $('#qNext').disabled = false;
+  $('#qNext').textContent = RUN.ended ? '查看成绩 →' : '继 续 →';
+}
+
+function finishRun(reason){
+  if(!RUN) return;
+  const R = RUN;
+  R.ended = true;
+  if(R.timer){ clearInterval(R.timer); R.timer = null; }
+  const lv = Math.floor(R.correct / RUN_STEP);
+  const secs = Math.round((Date.now() - R.startedAt)/1000);
+  const isNew = setRunBest(R.mode.id, lv);
+  const total = R.correct + R.wrong;
+  const acc = total ? Math.round(R.correct/total*100) : 0;
+
+  $('#runEmoji').textContent = R.mode.icon;
+  $('#runTitle').textContent = reason && reason.indexOf('时间') >= 0 ? '时 间 到' : (R.mode.hearts && R.hearts <= 0 ? '命 用 完 了' : '挑 战 结 束');
+  $('#runSub').innerHTML = R.mode.name + '　·　' + (isNew ? '<b style="color:#f2d99b">新纪录！</b>' : '最高纪录 ' + runBest(R.mode.id) + ' 关');
+  $('#runGrid').innerHTML = [
+    ['已达关卡', (lv+1) + ' 关'],
+    ['答对', R.correct + ' 题'],
+    ['正确率', acc + '%'],
+    ['最高连对', R.maxStreak],
+    ['用时', fmtTime(secs)]
+  ].map(function(x){ return '<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'; }).join('');
+  $('#runBest').innerHTML = '<div style="font-size:12px;color:#8d8676;line-height:1.8">'
+    + '本模式历史最高：<b style="color:#f2d99b">' + runBest(R.mode.id) + ' 关</b>'
+    + '　·　每答对 ' + RUN_STEP + ' 题升 1 关</div>';
+
+  if(lv >= 3){ SFX.win(); for(let i=0;i<2;i++) setTimeout(function(){ burst(innerWidth*Math.random(), innerHeight*0.3, 22); }, i*180); }
+
+  $('#runAgain').onclick = function(){ startRun(R.mode.id); };
+  $('#runHome').onclick = function(){ go('home'); };
+  $('#runModeBack').onclick = function(){ go('mode'); };
+  show('scRunEnd');
+}
+
+function renderMode(){
+  const box = $('#modeList');
+  if(!box) return;
+  box.innerHTML = Object.keys(RUN_MODES).map(function(k){
+    const M = RUN_MODES[k];
+    return '<button class="li modecard" data-mode="'+k+'">'
+      + '<div class="mt"><b>'+M.icon+'　'+M.name+'</b>'
+      + '<span class="mb">最高 '+runBest(k)+' 关</span></div>'
+      + '<p>'+M.desc+'</p></button>';
+  }).join('');
+  $$('#modeList .modecard').forEach(function(b){
+    b.onclick = function(){ SFX.level(); startRun(b.dataset.mode); };
+  });
+}
+
 function renderQuestion(){
   const q = curQ();
   QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {}; QZ.view = null;
-  $('#qFill').style.width = (QZ.idx/QZ.qs.length*100) + '%';
   $('#qNext').disabled = true;
   $('#qNext').textContent = '确 认';
   const meta = TAGS[q.tag] ? (TAGS[q.tag].g+' · '+TAGS[q.tag].n) : '综合';
-  $('#qmeta').innerHTML = '第 <b>'+(QZ.idx+1)+'</b> / '+QZ.qs.length+' 题　·　'+meta;
+  if(QZ.run){
+    updateRunHud();
+    $('#qmeta').innerHTML = '第 <b>'+(Math.floor(RUN.correct/RUN_STEP)+1)+'</b> 关　·　'+meta;
+  }else{
+    $('#qFill').style.width = (QZ.idx/QZ.qs.length*100) + '%';
+    $('#qmeta').innerHTML = '第 <b>'+(QZ.idx+1)+'</b> / '+QZ.qs.length+' 题　·　'+meta;
+  }
 
   let body = '';
   const tagChip = '<span class="qtag">'+(TAGS[q.tag]?TAGS[q.tag].g:'综合')+'</span>';
@@ -1965,8 +2190,12 @@ function checkAnswer(){
     });
   }
 
-  $('#qNext').disabled = false;
-  $('#qNext').textContent = (QZ.idx >= QZ.qs.length-1) ? '查看结果' : '下一题 →';
+  if(QZ.run){
+    runAfterAnswer(ok);
+  }else{
+    $('#qNext').disabled = false;
+    $('#qNext').textContent = (QZ.idx >= QZ.qs.length-1) ? '查看结果' : '下一题 →';
+  }
   save(); refreshTop();
   fb.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -1981,6 +2210,12 @@ function answerTextOf(q){
 }
 
 function nextQ(){
+  if(QZ && QZ.run){
+    if(RUN.ended){ finishRun(''); return; }
+    RUN.idx++;
+    nextRunQuestion();
+    return;
+  }
   if(QZ.idx >= QZ.qs.length-1){ finishQuiz(false); return; }
   QZ.idx++;
   renderQuestion();
@@ -2219,16 +2454,18 @@ function bindHome(){
   $('#resHome').onclick = ()=>go('home');
   $('#btnTool2').onclick = ()=>go('tool');
   $('#btnCert2').onclick = ()=>showCert();
+  $('#btnRun').onclick = ()=>go('mode');
 }
 
 /* 导航 */
 function go(tab){
-  const map = {home:'scHome',review:'scReview',dex:'scDex',report:'scReport',tool:'scTool',cert:'scCert'};
+  const map = {home:'scHome',review:'scReview',dex:'scDex',report:'scReport',tool:'scTool',cert:'scCert',mode:'scMode',runend:'scRunEnd'};
   if(tab==='home'){ renderHome(); }
   if(tab==='review'){ renderReview(); }
   if(tab==='dex'){ renderDex(); }
   if(tab==='report'){ renderReport(); }
   if(tab==='tool'){ renderTool(); }
+  if(tab==='mode'){ renderMode(); }
   show(map[tab]||'scHome');
 }
 
