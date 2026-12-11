@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1014">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="三合三会通关录">
+<title>第五讲 · 三合三会 · 通关录</title>
+<meta name="description" content="第二讲《十二地支》闯关小游戏：10 关，从十干性格诗到十二地支、将星干部群众，再练干支六型认局，答对即点亮，通关领结业证书。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="第五讲 · 三合三会 · 通关录">
+<meta property="og:description" content="10 关，把《十二地支》这一讲装进心里——通关可领书院结业证书。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c0392b'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23ffeccd' font-family='serif'%3E%E5%9C%B0%3C/text%3E%3C/svg%3E">
+<style>
+/* ========== 基础 ========== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;touch-action:manipulation}
+html{background:#0b1014;-webkit-text-size-adjust:100%}
+body{overflow-wrap:break-word;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  color:#ece3cf;background:#0b1014;min-height:100vh;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom));
+}
+:root{
+  --gold:#d8ab55; --gold-l:#f2d99b; --red:#c0392b; --red-l:#e0604f;
+  --jade:#4f9d8a; --indigo:#5b86c9; --paper:#f8f2e4; --paper2:#efe4cd;
+  --ink:#101720; --line:rgba(216,171,85,.22);
+}
+h1,h2,h3,h4,.serif{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(900px 520px at 12% -8%,rgba(192,57,43,.18),transparent 60%),
+   radial-gradient(760px 520px at 96% 4%,rgba(91,134,201,.14),transparent 62%),
+   radial-gradient(900px 700px at 50% 108%,rgba(79,157,138,.12),transparent 60%),
+   linear-gradient(180deg,#0b1014,#0d1319 40%,#0a0f13);
+}
+.bg:after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:26px 26px}
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none}
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ========== 顶栏 ========== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-top));margin:0 -14px 12px;
+  background:linear-gradient(180deg,rgba(9,13,17,.96),rgba(9,13,17,.72) 70%,rgba(9,13,17,0));
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.seal{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(155deg,#d0453a,#8b2116);color:#ffeccd;
+  font:700 19px/1 "Songti SC",serif;
+  box-shadow:inset 0 0 0 1px rgba(255,225,170,.42),0 6px 16px rgba(192,57,43,.42)}
+.brand>div{min-width:0}
+.brand b{display:block;font:700 16px/1.15 "Songti SC",serif;letter-spacing:.1em;color:#f6ecd7;white-space:nowrap}
+.brand i{display:block;font-style:normal;font-size:9px;letter-spacing:.32em;color:var(--gold);opacity:.9;margin-top:2px}
+.tops{display:flex;align-items:center;gap:7px;flex:none}
+.pill{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:52px;padding:4px 9px;border-radius:11px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+.pill em{font-style:normal;font:700 13px/1.1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--gold-l)}
+.pill small{font-size:9px;letter-spacing:.16em;color:#8d8676;margin-top:1px}
+.iconbtn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:16px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cfc6b2;transition:.18s}
+.iconbtn:active{transform:scale(.93);background:rgba(255,255,255,.12)}
+
+/* ========== 屏幕 ========== */
+.screen{display:none;animation:in .34s cubic-bezier(.2,.8,.3,1)}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ========== 首页 ========== */
+.hero{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+  padding:18px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(192,57,43,.16),rgba(216,171,85,.07) 45%,rgba(79,157,138,.1));
+  border:1px solid rgba(216,171,85,.3)}
+.hero:before{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(216,171,85,.28),transparent 68%)}
+.gauge{position:relative;width:104px;height:104px;flex:none}
+.gauge svg{transform:rotate(-90deg);width:100%;height:100%}
+.gauge .trk{fill:none;stroke:rgba(255,255,255,.1);stroke-width:8}
+.gauge .arc{fill:none;stroke:url(#gg);stroke-width:8;stroke-linecap:round;
+  filter:drop-shadow(0 0 7px rgba(216,171,85,.75));transition:stroke-dasharray .9s cubic-bezier(.2,.8,.3,1)}
+.gauge .gt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge .gt b{font:700 25px/1 ui-monospace,Menlo,monospace;color:#fff3d8;
+  text-shadow:0 0 16px rgba(216,171,85,.6)}
+.gauge .gt small{display:block;font-size:9.5px;letter-spacing:.2em;color:#b9ad95;margin-top:4px}
+.hs h2{margin:0 0 6px;font-size:19px;letter-spacing:.06em;color:#f8eddb}
+.hs p{margin:0;font-size:12.5px;line-height:1.7;color:#a9a08d}
+.quick{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:.05em;
+  transition:.18s;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn.primary{background:linear-gradient(155deg,#d0453a,#96271b);color:#ffeed6;
+  box-shadow:0 8px 20px -8px rgba(208,69,58,.9),inset 0 1px 0 rgba(255,255,255,.24)}
+.btn.gold{background:linear-gradient(155deg,#e3bb6a,#b98b34);color:#2a1c06;
+  box-shadow:0 8px 20px -8px rgba(216,171,85,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:#d9d0ba}
+.btn.ghost:active{background:rgba(255,255,255,.12)}
+.btn.block{width:100%;justify-content:center}
+.btn[disabled]{opacity:.42;pointer-events:none}
+.badge-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:#c0392b;color:#fff;font:700 10.5px/1 ui-monospace,monospace}
+
+/* 地图 */
+.maphd{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 8px}
+.maphd h3{margin:0;font-size:15px;letter-spacing:.14em;color:#e7dcc4}
+.maphd span{font-size:11px;color:#8d8676}
+.map{position:relative;padding:6px 0 6px}
+#mapSvg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+#mapNodes{position:relative;z-index:1;display:flex;flex-direction:column;gap:13px}
+.mrow{display:flex}
+.mrow.r{justify-content:flex-end}
+.node{position:relative;display:flex;align-items:center;gap:11px;width:100%;max-width:305px;
+  padding:11px 13px;border-radius:15px;text-align:left;
+  background:linear-gradient(150deg,#1a232c,#11171d);
+  border:1px solid rgba(216,171,85,.2);box-shadow:0 12px 26px -16px #000;transition:.2s}
+.node:active{transform:scale(.985)}
+.node .nno{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  font:700 15px/1 "Songti SC",serif;background:rgba(255,255,255,.06);color:#d8cbb0;
+  border:1px solid rgba(255,255,255,.08)}
+.node .ntx{flex:1;min-width:0}
+.node .ntx b{display:block;font:600 14px/1.3 "Songti SC",serif;letter-spacing:.06em;color:#eee4cf}
+.node .ntx i{display:block;font-style:normal;font-size:10.5px;color:#857d6c;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .nst{flex:none;font-size:11px;color:#4a4438;letter-spacing:1px}
+.node.done{border-color:rgba(216,171,85,.55);background:linear-gradient(150deg,rgba(48,38,20,.96),rgba(23,28,26,.96))}
+.node.done .nno{background:linear-gradient(155deg,#e3bb6a,#ad8130);color:#2a1c06;border-color:transparent}
+.node.done .nst{color:var(--gold)}
+.node.cur{border-color:var(--red-l);box-shadow:0 0 0 1px rgba(224,96,79,.4),0 0 26px -6px rgba(208,69,58,.7)}
+.node.cur .nno{background:linear-gradient(155deg,#d0453a,#8b2116);color:#ffeed6;border-color:transparent;
+  animation:pulse 2.1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(208,69,58,.55)}50%{box-shadow:0 0 0 9px rgba(208,69,58,0)}}
+.node.lock{opacity:.55;filter:saturate(.35)}
+.node.lock .ntx b{color:#a29a88}
+.node.boss{background:linear-gradient(150deg,rgba(84,24,18,.96),rgba(30,18,20,.96));
+  border-color:rgba(224,96,79,.45)}
+.node.boss .nno{background:linear-gradient(155deg,#f0c46a,#a8791f);color:#2a1c06}
+.node.boss .ntx b{color:#ffcfa8}
+
+/* 迷你统计 */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 8px}
+.mini div{padding:12px 10px;border-radius:14px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  border:1px solid rgba(255,255,255,.07)}
+.mini b{display:block;font:700 17px/1.2 ui-monospace,Menlo,monospace;color:var(--gold-l)}
+.mini span{font-size:10px;letter-spacing:.14em;color:#8d8676}
+
+/* ========== 答题 ========== */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qbar{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;border-radius:4px;
+  background:linear-gradient(90deg,#d0453a,#e3bb6a);transition:width .4s cubic-bezier(.2,.8,.3,1)}
+.combo{font:700 12px/1 ui-monospace,monospace;color:#ffb26b;white-space:nowrap}
+.combo.hot{animation:kick .35s}
+@keyframes kick{0%{transform:scale(1)}40%{transform:scale(1.32)}100%{transform:scale(1)}}
+.timer{font:700 13px/1 ui-monospace,monospace;color:#cfc6b2;min-width:46px;text-align:right}
+.timer.warn{color:#ff6b5a;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:.35}}
+
+.qcard{position:relative;background:linear-gradient(180deg,#fbf6ea,#f0e6d1);color:#241a10;
+  border-radius:20px;padding:20px 18px;border:1px solid #e6d6b0;
+  box-shadow:0 26px 50px -26px #000,inset 0 1px 0 rgba(255,255,255,.7)}
+.qcard:before{content:"";position:absolute;inset:5px;border-radius:15px;border:1px solid rgba(160,130,80,.22);pointer-events:none}
+.qtag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:.14em;
+  color:#8a6a2e;background:#f0e0bb;border-radius:20px;padding:4px 10px;margin-bottom:12px}
+.qtype{font-size:10.5px;color:#a08a60;float:right;margin-top:4px}
+.qtext{font:600 18px/1.62 "Songti SC","STSong",serif;letter-spacing:.02em;margin:0 0 6px}
+.qsub{font-size:12.5px;color:#7c6a4e;line-height:1.7;margin:6px 0 0}
+.qbig{font:700 34px/1.2 "Songti SC",serif;color:#a02a1e;text-align:center;margin:10px 0 2px;letter-spacing:.06em}
+.qbig small{display:block;font:400 11px/1 sans-serif;color:#a08a60;letter-spacing:.2em;margin-top:6px}
+
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  padding:13px 14px;border-radius:13px;background:#fffdf6;border:1.5px solid #e3d5b3;
+  transition:.16s;color:#2c2114;font-size:14.5px;line-height:1.55;
+  box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.opt .k{width:23px;height:23px;flex:none;border-radius:7px;display:grid;place-items:center;
+  background:#f1e5c8;color:#8a6a2e;font:700 11.5px/1 ui-monospace,monospace;margin-top:1px}
+.opt:active{transform:scale(.988)}
+.opt.sel{border-color:#c0392b;background:#fff4ee;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.opt.sel .k{background:#c0392b;color:#fff}
+.opt.ok{border-color:#2f9e6e;background:#eefaf2;box-shadow:0 0 0 3px rgba(47,158,110,.16)}
+.opt.ok .k{background:#2f9e6e;color:#fff}
+.opt.no{border-color:#c0392b;background:#fdeeeb;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.opt.no .k{background:#c0392b;color:#fff}
+.opt[disabled]{pointer-events:none}
+.opt.dim{opacity:.62}
+.opts.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.opts.grid .opt{justify-content:center;padding:12px 4px}
+.opts.grid .opt .k{display:none}
+.opts.grid .opt span:not(.k){font:700 16px/1.2 "Songti SC",serif}
+
+/* 判断题 */
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.jbtn{padding:20px;border-radius:15px;font:700 18px/1 "Songti SC",serif;letter-spacing:.16em;
+  background:#fffdf6;border:1.5px solid #e3d5b3;color:#2c2114;transition:.16s}
+.jbtn:active{transform:scale(.97)}
+.jbtn.sel{background:#fff4ee;border-color:#c0392b;color:#a02a1e;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.jbtn.ok{background:#eefaf2;border-color:#2f9e6e;color:#1f7a52}
+.jbtn.no{background:#fdeeeb;border-color:#c0392b;color:#a02a1e}
+
+/* 连线 */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mitem{padding:11px 12px;border-radius:11px;background:#fffdf6;border:1.5px solid #e3d5b3;
+  font:600 14px/1.4 "Songti SC",serif;color:#2c2114;transition:.16s;text-align:left;position:relative}
+.mitem:active{transform:scale(.97)}
+.mitem.sel{border-color:#c0392b;background:#fff4ee;box-shadow:0 0 0 3px rgba(192,57,43,.13)}
+.mitem.linked{border-color:#2f9e6e;background:#eefaf2;color:#1f7a52}
+.mitem.linked:after{content:"✓";position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font-size:12px;color:#2f9e6e}
+.mitem.bad{border-color:#c0392b;background:#fdeeeb;color:#a02a1e;animation:shake .34s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-4px)}}
+.mhint{font-size:11.5px;color:#8a7a5c;margin-top:12px;text-align:center}
+
+/* 分类 */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;margin-top:14px;
+  border-radius:13px;background:#f6ecd7;border:1.5px dashed #d8c49a}
+.chip{padding:7px 13px;border-radius:20px;background:#fffdf6;border:1.5px solid #dcc9a2;
+  font:600 13.5px/1 "Songti SC",serif;color:#2c2114;transition:.16s;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.chip:active{transform:scale(.95)}
+.chip.sel{border-color:#c0392b;background:#fff2ea;box-shadow:0 0 0 3px rgba(192,57,43,.15);transform:scale(1.04)}
+.chip.placed{background:#fff;opacity:.95}
+.chip.ok{border-color:#2f9e6e;background:#eefaf2;color:#1f7a52}
+.chip.no{border-color:#c0392b;background:#fdeeeb;color:#a02a1e}
+.bins{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.bin{padding:10px;border-radius:13px;background:#fffdf6;border:1.5px solid #e3d5b3;min-height:76px;transition:.16s}
+.bin .bh{font:700 13px/1 "Songti SC",serif;color:#8a6a2e;margin-bottom:7px;letter-spacing:.1em}
+.bin .bl{display:flex;flex-wrap:wrap;gap:5px}
+.bin.over{border-color:#c0392b;background:#fff4ee;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.bin.ok{border-color:#2f9e6e;background:#f2fbf6}
+.bin.no{border-color:#c0392b;background:#fdf0ee}
+
+/* 反馈 */
+.fb{margin-top:13px;padding:13px 15px;border-radius:13px;font-size:13px;line-height:1.75;
+  display:none;animation:in .3s}
+.fb.show{display:block}
+.fb.good{background:rgba(47,158,110,.14);border:1px solid rgba(47,158,110,.42);color:#a9e8c6}
+.fb.bad{background:rgba(192,57,43,.14);border:1px solid rgba(192,57,43,.45);color:#ffc4b8}
+.fb b{display:block;font-size:14px;margin-bottom:4px;letter-spacing:.06em}
+.fb .exp{color:#d8cfba}
+.fb.bad .exp{color:#e8c8c0}
+
+.qfoot{display:flex;align-items:center;gap:12px;margin-top:16px;padding-bottom:10px}
+.qmeta{flex:1;font-size:11.5px;color:#8d8676;line-height:1.5}
+.qmeta b{color:var(--gold);font-weight:600}
+
+/* ========== 结算 ========== */
+.res{text-align:center;padding:26px 18px 20px;border-radius:22px;max-width:460px;margin:0 auto;
+  background:linear-gradient(170deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(216,171,85,.06));
+  border:1px solid rgba(216,171,85,.34);box-shadow:0 26px 60px -30px #000}
+.res .em{font-size:52px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 6px 18px rgba(216,171,85,.5))}
+.res h2{margin:0 0 8px;font-size:24px;letter-spacing:.1em;color:#f8eddb}
+.res-sub{font-size:13px;color:#a9a08d;line-height:1.7}
+.stars{font-size:30px;letter-spacing:8px;color:var(--gold);margin:14px 0 4px;
+  text-shadow:0 0 22px rgba(216,171,85,.65)}
+.stars .off{color:#3a3a35;text-shadow:none}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 6px}
+.rgrid div{padding:11px 6px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.rgrid b{display:block;font:700 18px/1.1 ui-monospace,monospace;color:var(--gold-l)}
+.rgrid span{font-size:10px;letter-spacing:.14em;color:#8d8676}
+.resacts{display:flex;gap:10px;margin-top:18px}
+.resacts .btn{flex:1;justify-content:center}
+.wline{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:11px;
+  background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.28);margin-top:8px;font-size:12.5px;line-height:1.6;color:#e6c9c0}
+.wline i{font-style:normal;color:#ff8b78;flex:none}
+
+/* ========== 列表/图鉴/报告 ========== */
+.secttl{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 10px}
+.secttl h3{margin:0;font-size:15px;letter-spacing:.14em;color:#e7dcc4}
+.secttl span{font-size:11.5px;color:#8d8676}
+.list{display:flex;flex-direction:column;gap:9px}
+.li{padding:13px 15px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.014));
+  border:1px solid rgba(255,255,255,.08)}
+.li h4{margin:0 0 5px;font-size:13.5px;color:#eee4cf;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+.li p{margin:0;font-size:12.5px;line-height:1.75;color:#a9a08d}
+.li .tag{font-size:9.5px;padding:2px 7px;border-radius:20px;background:rgba(216,171,85,.16);
+  color:var(--gold);border:1px solid rgba(216,171,85,.28);flex:none}
+.empty{text-align:center;padding:44px 20px;color:#7d776a;font-size:13px;line-height:1.9}
+.empty .em{font-size:38px;display:block;margin-bottom:10px;opacity:.6}
+
+.dexgrid{display:grid;gap:9px}
+.dex{border-radius:15px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09)}
+.dex summary{padding:13px 15px;display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none}
+.dex summary::-webkit-details-marker{display:none}
+.dex summary .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;
+  background:rgba(216,171,85,.15);color:var(--gold);font:700 14px/1 "Songti SC",serif}
+.dex summary b{flex:1;font:600 13.5px/1.3 "Songti SC",serif;color:#eee4cf;letter-spacing:.05em}
+.dex summary .ar{color:#6d6656;font-size:11px;transition:.2s}
+.dex[open] summary .ar{transform:rotate(90deg)}
+.dex .body{padding:0 15px 15px;font-size:12.5px;line-height:1.85;color:#b3aa96}
+.dex .body strong{color:#f0d6a2;font-weight:600}
+.dex .body em{font-style:normal;color:#8fd5bf}
+.dex .row{display:flex;gap:8px;padding:6px 0;border-top:1px dashed rgba(255,255,255,.08)}
+.dex .row:first-child{border-top:0}
+.dex .row i{font-style:normal;flex:none;color:#8d8676;width:52px;font-size:11.5px;padding-top:2px}
+
+.bar{margin-bottom:13px}
+.bar .bh{display:flex;justify-content:space-between;font-size:12px;color:#c3b9a3;margin-bottom:5px}
+.bar .bh b{font-family:ui-monospace,monospace;color:var(--gold-l);font-size:11.5px}
+.bar .bt{height:7px;border-radius:4px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar .bf{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.2,.8,.3,1);
+  background:linear-gradient(90deg,#c0392b,#e3bb6a)}
+.bar.full .bf{background:linear-gradient(90deg,#2f9e6e,#8fd5bf)}
+
+/* ========== 工具页 ========== */
+.toolbox{border-radius:16px;padding:15px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09);margin-bottom:12px}
+.toolbox h4{margin:0 0 10px;font-size:13px;letter-spacing:.1em;color:#e7dcc4;display:flex;gap:7px;align-items:center}
+.toolbox h4 s{width:3px;height:13px;background:var(--gold);border-radius:2px;display:block}
+.pickrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.pk{padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);color:#cfc6b2;font:600 13px/1 "Songti SC",serif;transition:.15s}
+.pk:active{transform:scale(.94)}
+.pk.on{background:linear-gradient(155deg,#d0453a,#96271b);color:#ffeed6;border-color:transparent;
+  box-shadow:0 6px 14px -8px #d0453a}
+.pk.yy-y.on{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06}
+.lbl{font-size:11px;color:#8d8676;letter-spacing:.14em;margin:10px 0 6px}
+.result-panel{margin-top:12px;padding:14px;border-radius:13px;text-align:center;
+  background:rgba(216,171,85,.09);border:1px solid rgba(216,171,85,.28)}
+.result-panel .big{font:700 28px/1.2 "Songti SC",serif;color:#f6d98f;letter-spacing:.1em}
+.result-panel .sub{font-size:11.5px;color:#a99a7c;margin-top:6px;line-height:1.7}
+table.grid{width:100%;border-collapse:collapse;font-size:11px;font-family:ui-monospace,Menlo,monospace}
+table.grid th,table.grid td{border:1px solid rgba(255,255,255,.1);padding:5px 2px;text-align:center;color:#cfc6b2}
+table.grid th{background:rgba(216,171,85,.12);color:var(--gold);font-weight:600}
+table.grid td.hl{background:rgba(192,57,43,.3);color:#ffd9c9;font-weight:700}
+table.grid th.hl{background:rgba(192,57,43,.42);color:#ffe2d4}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+
+/* ========== 底部导航 ========== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(8,12,15,.99),rgba(8,12,15,.86));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(216,171,85,.16)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 2px;border-radius:11px;color:#6f6a5d;font-size:9.5px;letter-spacing:.1em;transition:.18s}
+.tabbar button i{font-style:normal;font-size:17px;line-height:1;display:grid;place-items:center;opacity:.75}
+.tabbar button i svg{width:20px;height:20px}
+.iconbtn svg{width:18px;height:18px}
+.iconbtn .mu{display:none}
+.iconbtn.off .wv{display:none}
+.iconbtn.off .mu{display:block;stroke:#7d776a}
+.tabbar button.on{color:var(--gold);background:rgba(216,171,85,.09)}
+.tabbar button.on i{filter:none;opacity:1}
+
+/* ========== toast / modal ========== */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:90;
+  padding:11px 20px;border-radius:14px;font-size:13px;color:#fff3dc;letter-spacing:.04em;
+  background:rgba(24,18,12,.96);border:1px solid rgba(216,171,85,.5);
+  box-shadow:0 14px 34px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.28s;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:20px;
+  background:rgba(4,7,9,.78);backdrop-filter:blur(6px)}
+.modal.on{display:grid}
+.modal .box{width:100%;max-width:400px;border-radius:20px;padding:22px;text-align:center;
+  background:linear-gradient(170deg,#1b232b,#12181e);border:1px solid var(--line);
+  box-shadow:0 30px 70px -20px #000;animation:in .3s}
+.modal .box .em{font-size:40px;margin-bottom:8px}
+.modal .box h3{margin:0 0 8px;font-size:18px;letter-spacing:.08em;color:#f8eddb}
+.modal .box p{margin:0 0 16px;font-size:13px;line-height:1.75;color:#a9a08d}
+.modal .box .acts{display:flex;gap:9px}
+.modal .box .acts .btn{flex:1;justify-content:center}
+input.txt{width:100%;padding:11px 13px;border-radius:11px;font-size:14px;color:#f4e9d3;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);outline:none;margin-bottom:14px}
+input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.14)}
+
+/* ========== 证书 ========== */
+.cert{position:relative;padding:26px 20px;border-radius:8px;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(200,160,90,.14),transparent 46%),
+    radial-gradient(circle at 80% 90%,rgba(150,60,50,.12),transparent 46%),
+    linear-gradient(160deg,#fbf5e6,#f1e5c9);
+  color:#2b1d10;border:1px solid #d9c298;box-shadow:0 26px 60px -24px #000}
+.cert:before,.cert:after{content:"";position:absolute;border:1.5px solid rgba(160,120,60,.42);pointer-events:none}
+.cert:before{inset:8px;border-radius:4px}
+.cert:after{inset:12px;border-radius:2px;border-style:dashed;border-color:rgba(160,120,60,.26)}
+.cert .ch{font:700 11px/1 sans-serif;letter-spacing:.5em;color:#a2823f;margin-bottom:14px}
+.cert h2{margin:0;font:700 30px/1.2 "Songti SC","STSong",serif;letter-spacing:.24em;color:#8f2318;
+  text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.cert .nm{margin:18px 0 4px;font:700 22px/1.4 "Songti SC",serif;color:#2b1d10;letter-spacing:.14em;
+  border-bottom:1.5px solid rgba(160,120,60,.35);display:inline-block;padding:0 26px 6px}
+.cert .txt{margin:16px 0 0;font-size:12.5px;line-height:2;color:#5c472e;text-align:left;padding:0 10px}
+.cert .txt em{font-style:normal;color:#8f2318;font-weight:600}
+.cert .seal-box{position:relative;margin-top:18px;display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;padding-right:6px}
+.cert .seal2{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none;
+  border:2.5px solid #b33a2b;color:#b33a2b;font:700 15px/1.25 "Songti SC",serif;letter-spacing:.04em;
+  transform:rotate(-9deg);opacity:.9;
+  box-shadow:inset 0 0 0 3px rgba(179,58,43,.18)}
+.cert .date{font-size:11px;color:#7c6142;letter-spacing:.1em;text-align:right;line-height:1.8}
+
+@media (max-width:520px){
+  .modal{align-items:flex-start;padding-top:14vh}
+  .modal .box{max-height:74vh;overflow:auto}
+}
+@media (max-width:400px){
+  .qtext{font-size:16.5px}
+  .hero{grid-template-columns:1fr;gap:12px}
+  .gauge{margin:0 auto}
+  .hero .hs{text-align:center}
+  .quick{justify-content:center}
+  .mini b{font-size:15px}
+}
+@media (min-width:700px){
+  .opts.grid{grid-template-columns:repeat(5,1fr)}
+  .bins{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ===== 挑战模式 ===== */
+.hearts{display:none;align-items:center;gap:5px;padding:0 2px 10px;font-size:17px;line-height:1;color:#e0604f;letter-spacing:1px}
+.hearts .off{color:#3a3a35}
+.hearts .hlv{margin-left:10px;font-size:11px;color:#8d8676;letter-spacing:.04em}
+.modecard{width:100%;text-align:left;display:block;cursor:pointer;transition:.16s}
+.modecard .mt{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
+.modecard .mt b{font:700 15px/1.3 "Songti SC",serif;color:#f2d99b;letter-spacing:.06em}
+.modecard .mb{margin-left:auto;font-size:10.5px;color:#8fd5bf;background:rgba(79,157,138,.16);
+  border:1px solid rgba(79,157,138,.35);padding:3px 9px;border-radius:20px;white-space:nowrap}
+.modecard p{margin:0;font-size:12px;line-height:1.75;color:#a9a08d}
+.modecard:active{transform:scale(.99);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))}
+#btnRun{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700;
+  box-shadow:0 10px 24px -10px rgba(216,171,85,.85),inset 0 1px 0 rgba(255,255,255,.45)}
+#btnRun:active{transform:scale(.985)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="fx"></canvas>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">合</span>
+      <div><b>三合三会</b><i>第五讲 · 通关录</i></div>
+    </div>
+    <div class="tops">
+      <div class="pill"><em id="topMastery">0%</em><small>掌握</small></div>
+      <div class="pill"><em id="topXp">0</em><small>修为</small></div>
+      <button class="iconbtn" id="btnSound" title="音效" aria-label="音效开关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="wv" d="M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="mu" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+  <!-- ============ 首页 ============ -->
+  <section class="screen on" id="scHome">
+    <div class="hero">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2d99b"/><stop offset=".55" stop-color="#e3bb6a"/><stop offset="1" stop-color="#c0392b"/>
+          </linearGradient></defs>
+          <circle class="trk" cx="60" cy="60" r="50"/>
+          <circle class="arc" id="gaugeArc" cx="60" cy="60" r="50" stroke-dasharray="0 314"/>
+        </svg>
+        <div class="gt"><b id="mPct">0%</b><small>掌握度</small></div>
+      </div>
+      <div class="hs">
+        <h2>三合三会 · 九关</h2>
+        <p id="heroHint">依次过十一关，再闯总考，把整章装进心里。</p>
+        <div class="quick">
+          <button class="btn primary" id="btnContinue">继续闯关 →</button>
+          <button class="btn ghost" id="btnReview2">今日复习 <span class="badge-n" id="dueN">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="maphd"><h3>闯 关 图</h3><span id="mapProg">0 / 12</span></div>
+    <div class="map">
+      <svg id="mapSvg"></svg>
+      <div id="mapNodes"></div>
+    </div>
+
+    <div class="mini" id="miniStats"></div>
+    <button class="btn gold block" id="btnRun" style="margin:18px 0 0">⚡ 挑战模式 · 限时 / 生命 / 无限</button>
+    <div style="margin:12px 0 24px;display:flex;gap:9px">
+      <button class="btn ghost" style="flex:1;justify-content:center" id="btnTool2">局查询</button>
+      <button class="btn ghost" style="flex:1;justify-content:center" id="btnCert2">我的结业</button>
+    </div>
+    <div style="text-align:center;margin:0 0 30px">
+      <a href="../" style="color:#8d8676;font-size:12px;text-decoration:none;
+        border-bottom:1px dashed rgba(255,255,255,.22);padding-bottom:2px">← 回总目录</a>
+    </div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="screen" id="scQuiz">
+    <div class="qtop">
+      <button class="iconbtn" id="qBack">←</button>
+      <div class="qbar"><i id="qFill"></i></div>
+      <div class="combo" id="combo">🔥0</div>
+      <div class="timer" id="timer">--</div>
+    </div>
+    <div class="hearts" id="hearts"></div>
+    <div class="stage" id="stage"></div>
+    <div class="qfoot">
+      <div class="qmeta" id="qmeta"></div>
+      <button class="btn primary" id="qNext" disabled>确 认</button>
+    </div>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <!-- ============ 挑战模式 ============ -->
+  <section class="screen" id="scMode">
+    <div class="secttl"><h3>挑 战 模 式</h3><span>同一个题库 · 三种玩法</span></div>
+    <div class="list" id="modeList"></div>
+    <p style="font-size:11.5px;color:#8d8676;line-height:1.85;margin-top:14px">
+      每答对 <b style="color:#f2d99b">5 题</b>升 1 关。三种模式的题目都从全章随机抽取；
+      答错的知识点同样会记入错题本、影响掌握度——玩得爽，也学得到。
+    </p>
+  </section>
+
+  <!-- ============ 挑战结算 ============ -->
+  <section class="screen" id="scRunEnd">
+    <div class="res">
+      <div class="em" id="runEmoji">🏁</div>
+      <h2 id="runTitle">挑 战 结 束</h2>
+      <div class="res-sub" id="runSub"></div>
+      <div class="rgrid" id="runGrid"></div>
+      <div id="runBest"></div>
+      <div class="resacts">
+        <button class="btn ghost" id="runAgain">再来一次</button>
+        <button class="btn primary" id="runHome">返回首页</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:9px" id="runModeBack">换个模式</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scResult">
+    <div class="res">
+      <div class="em" id="resEmoji">🎉</div>
+      <h2 id="resTitle">通关</h2>
+      <div class="stars" id="resStars"></div>
+      <div class="res-sub" id="resSub"></div>
+      <div class="rgrid" id="resGrid"></div>
+      <div id="resWrong"></div>
+      <div class="resacts">
+        <button class="btn ghost" id="resAgain">再来一次</button>
+        <button class="btn primary" id="resNext">进入下一关</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:9px" id="resHome">返回闯关图</button>
+    </div>
+  </section>
+
+  <!-- ============ 复习 ============ -->
+  <section class="screen" id="scReview">
+    <div class="secttl"><h3>复 习 堂</h3><span id="revCount"></span></div>
+    <div id="reviewList"></div>
+  </section>
+
+  <!-- ============ 图鉴 ============ -->
+  <section class="screen" id="scDex">
+    <div class="secttl"><h3>知 识 图 鉴</h3><span>点开每一卷 · 温故知新</span></div>
+    <div class="dexgrid" id="dexList"></div>
+  </section>
+
+  <!-- ============ 报告 ============ -->
+  <section class="screen" id="scReport">
+    <div class="secttl"><h3>修 学 报 告</h3><span id="repDate"></span></div>
+    <div id="reportBody"></div>
+  </section>
+
+  <!-- ============ 工具 ============ -->
+  <section class="screen" id="scTool">
+    <div class="secttl"><h3>器 具 阁</h3><span>推算 · 查表 · 温习</span></div>
+    <div id="toolBody"></div>
+  </section>
+
+  <!-- ============ 证书 ============ -->
+  <section class="screen" id="scCert">
+    <div class="secttl"><h3>结 业 证 书</h3><span>通过总考后生成</span></div>
+    <div id="certBody"></div>
+  </section>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></i>闯关</button>
+  <button data-tab="review"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5V9H15"/></svg></i>复习</button>
+  <button data-tab="dex"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H20v15.4H6.2A2.2 2.2 0 0 0 4 20.6z"/><path d="M4 20.6A2.2 2.2 0 0 0 6.2 21H20"/><path d="M8 7.5h8"/></svg></i>图鉴</button>
+  <button data-tab="report"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20h16"/><path d="M6.5 20V11.5M12 20V4.5M17.5 20v-6"/></svg></i>报告</button>
+  <button data-tab="tool"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.1 5.3-5.3 2.1 2.1-5.3z"/></svg></i>器具</button>
+</nav>
+
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+/* ==================================================================
+   第一讲 · 阴阳五行  —— 数据层
+   ================================================================== */
+'use strict';
+
+/* ---------- 干支基础 ---------- */
+const GANS = [
+  {g:'甲',wx:'木',yy:1},{g:'乙',wx:'木',yy:0},
+  {g:'丙',wx:'火',yy:1},{g:'丁',wx:'火',yy:0},
+  {g:'戊',wx:'土',yy:1},{g:'己',wx:'土',yy:0},
+  {g:'庚',wx:'金',yy:1},{g:'辛',wx:'金',yy:0},
+  {g:'壬',wx:'水',yy:1},{g:'癸',wx:'水',yy:0}
+];
+const ZHI_RAW = [
+  ['子','水','癸'],['丑','土','己'],['寅','木','甲'],['卯','木','乙'],
+  ['辰','土','戊'],['巳','火','丙'],['午','火','丁'],['未','土','己'],
+  ['申','金','庚'],['酉','金','辛'],['戌','土','戊'],['亥','水','壬']
+];
+const GMAP = {}; GANS.forEach(x=>GMAP[x.g]=x);
+const ZMAP = {};
+ZHI_RAW.forEach(z=>{ const ben = GMAP[z[2]]; ZMAP[z[0]] = {z:z[0],wx:z[1],ben:z[2],yy:ben.yy}; });
+const ZHIS = ZHI_RAW.map(z=>ZMAP[z[0]]);
+const WX_LIST = ['木','火','土','金','水'];
+const SHENG = {木:'火',火:'土',土:'金',金:'水',水:'木'};
+const KE    = {木:'土',土:'水',水:'火',火:'金',金:'木'};
+const SHENG_BY = {}; WX_LIST.forEach(w=>SHENG_BY[SHENG[w]]=w);   // 生我者
+const KE_BY    = {}; WX_LIST.forEach(w=>KE_BY[KE[w]]=w);         // 克我者
+
+/* ---------- 十神判定 ---------- */
+const SS_ORDER = ['比肩','劫财','食神','伤官','偏财','正财','七杀','正官','偏印','正印'];
+const SS_FULL = '正印 偏印 正官 七杀 正财 偏财 食神 伤官 比肩 劫财'.split(' ');
+const SS_CAT = {
+  '正印':'印','偏印':'印','枭神':'印',
+  '食神':'食伤','伤官':'食伤',
+  '正财':'财','偏财':'财',
+  '正官':'官杀','七杀':'官杀','偏官':'官杀',
+  '比肩':'比劫','劫财':'比劫'
+};
+const CAT_META = {
+  '印':  {name:'印星',  key:'生我者', en:'印',  color:'#c0392b'},
+  '食伤':{name:'食伤星',key:'我生者', en:'食伤',color:'#c8951f'},
+  '财':  {name:'财星',  key:'我克者', en:'财',  color:'#a8791f'},
+  '官杀':{name:'官杀星',key:'克我者', en:'官杀',color:'#3f6fa8'},
+  '比劫':{name:'比劫星',key:'同我者', en:'比劫',color:'#3d8a70'}
+};
+/* 十神简称（去偏正） */
+const SS_BASE = {'比肩':'比肩','劫财':'劫财','食神':'食神','伤官':'伤官',
+  '偏财':'偏财','正财':'正财','七杀':'七杀','正官':'正官','偏印':'偏印','正印':'正印'};
+const SS_ALIAS = {'七杀':'偏官 / 煞','偏印':'枭神（遇食神）','食神':'爵星·寿星·食禄·破敌星'};
+
+function tenGod(dayGan, targetGan){
+  const d = GMAP[dayGan], t = GMAP[targetGan];
+  if(!d || !t) return '';
+  const same = d.yy === t.yy;
+  if(d.wx === t.wx)  return same ? '比肩' : '劫财';
+  if(SHENG[d.wx] === t.wx) return same ? '食神' : '伤官';
+  if(KE[d.wx]    === t.wx) return same ? '偏财' : '正财';
+  if(KE[t.wx]    === d.wx) return same ? '七杀' : '正官';
+  if(SHENG[t.wx] === d.wx) return same ? '偏印' : '正印';
+  return '';
+}
+function tenGodZhi(dayGan, zhi){ return tenGod(dayGan, ZMAP[zhi].ben); }
+/* 关系描述：生我/我生/我克/克我/同我 */
+function relation(dayGan, targetGan){
+  const d = GMAP[dayGan], t = GMAP[targetGan];
+  if(d.wx === t.wx) return '同我';
+  if(SHENG[t.wx] === d.wx) return '生我';
+  if(SHENG[d.wx] === t.wx) return '我生';
+  if(KE[d.wx] === t.wx) return '我克';
+  if(KE[t.wx] === d.wx) return '克我';
+  return '';
+}
+
+
+/* ---------- 通用工具 ---------- */
+function rnd(n){ return Math.floor(Math.random()*n); }
+function randOf(a){ return a[rnd(a.length)]; }
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=rnd(i+1); const t=b[i];b[i]=b[j];b[j]=t; } return b; }
+function choiceSet(correct, pool, k){
+  const others = shuffle(pool.filter(x=>x!==correct)).slice(0, k-1);
+  const opts = shuffle([correct].concat(others));
+  return { opts: opts, ans: opts.indexOf(correct) };
+}
+
+
+
+
+const Q = o => o;
+
+
+
+/* ---------- 标签 ---------- */
+const TAGS = {
+  'he3.what': {g:'三合', n:'三合局是什么'},
+  'he3.four': {g:'三合', n:'四个三合局画像'},
+  'he3.firm': {g:'三合', n:'四类公司的打法'},
+  'hui.what': {g:'三会', n:'三会局是什么'},
+  'hui.four': {g:'三会', n:'四个三会局与行业'},
+  'ban.he':   {g:'半合', n:'半合与拱合'},
+  'rel5':     {g:'实战', n:'认局：三合/三会/半合'},
+  'wang.shu': {g:'旺衰', n:'旺衰怎么看'},
+  'base5.yj': {g:'地基', n:'三合三会是怎么回事'}
+};
+const TAG_KEYS = Object.keys(TAGS);
+const TAG_GROUPS = [];
+TAG_KEYS.forEach(function(k){ if(!TAG_GROUPS.includes(TAGS[k].g)) TAG_GROUPS.push(TAGS[k].g); });
+
+/* ---------- 图鉴 ---------- */
+const DEX = [
+  {ic:'一', title:'三合局 · 四个局', rows:[
+    ['申子辰','合<strong>水</strong>｜闷声发大财、解决别人解决不了的问题'],
+    ['亥卯未','合<strong>木</strong>｜劳动人民、重视渠道与发展（万达）'],
+    ['寅午戌','合<strong>火</strong>｜社会名流、讲理想谈未来（阿里）'],
+    ['巳酉丑','合<strong>金</strong>｜核心竞争力、干部不太服将星'],
+    ['四将星','卯（可操作、百折不挠）· 午（造梦、走心）· 酉（无法模仿）· 子（熬得住、语言准确）']
+  ]},
+  {ic:'二', title:'三合局 · 怎么搭班子', rows:[
+    ['本质','来自不同阶层、不同势力团体，有共同理念与使命；做事力求完美、面面俱到。'],
+    ['将星','一家之长：<strong>气专</strong>（目标坚定）· 中正（该奖则奖）· 静定（临危不乱）· 性阴（先做再说）。'],
+    ['干部','辅助将星，积极向上、乐观进取——高管、经理。'],
+    ['群众','元素众多，代表基层员工；铁打的营盘流水的兵。'],
+    ['三条','选对人比做对事更重要；球面关系、等边三角；效率是六合的千倍级（组织/公司）。'],
+    ['一条提醒','完整三合局的人想问题很全：一件事会同时考虑三个方面。']
+  ]},
+  {ic:'三', title:'三合局 · 四类公司', rows:[
+    ['寅午戌','时间轴 · 讲未来 · 看不见的 · 虚的（造梦、阵地战）'],
+    ['亥卯未','市场占有率 · 大众化、平民化（连锁、加盟、抢地盘）'],
+    ['巳酉丑','空间轴 · 讲现在 · 看得见的 · 具化的（核心竞争力）'],
+    ['申子辰','闷声发大财 · 以解决他人解决不了的问题为荣']
+  ]},
+  {ic:'四', title:'三会局 · 是什么、与三合的区别', rows:[
+    ['三会','同一类人群、共同兴趣爱好，团结在一起（行业协会、车友会、民族党派）。'],
+    ['结构','有共同平台，但互不参与管理；没有严格领导关系，<strong>干部推动为主</strong>。'],
+    ['周期','≥3，时间周期 <strong>3 年</strong>，都是同季度的。'],
+    ['三合 vs 三会','三合：组织紧密、等级制度、将星最重要、共同理念。三会：组织松散、平级推动、干部最重要、共同背景。'],
+    ['一个特征','有会局的人，常常收集同款不同色的物品。']
+  ]},
+  {ic:'五', title:'三会局 · 四个局', rows:[
+    ['寅卯辰','会木（春·东）｜主仁、拓展、扩张、加盟｜寅最重要｜动物园、植物园、慈善基金会'],
+    ['巳午未','会火（夏·南）｜主礼、文化、服务、展现｜时装发布、研讨会、相亲大会'],
+    ['申酉戌','会金（秋·西）｜主革新、核心科技、创造变革｜高科技园区、珠宝展、科研中心'],
+    ['亥子丑','会水（冬·北）｜主智、模式、脱困、危机处理｜基金、众筹、私董会、水产市场']
+  ]},
+  {ic:'六', title:'半合 · 拱合 · 旺衰', rows:[
+    ['墓地半合','午戌 · 酉丑 · 卯未 · 子辰——只有将星和群众，才能组成墓地半合局。'],
+    ['生地半合','寅午 · 巳酉 · 亥卯 · 申子——只有干部和将星，才能组成生地半合局。'],
+    ['拱合','寅戌 · 巳丑 · 亥未 · 申辰——只有干部和群众，不成局，叫拱合。'],
+    ['旺衰四看','得令（月支）· 得地（地支见同类）· 得生（四柱有生我）· 得助（四柱见同类）。'],
+    ['土日元','得令＝巳午未月加戌月。'],
+    ['一句提醒','一个人的成就大小与有没有合局无关——无局的人也能做大领导。']
+  ]}
+];
+
+
+/* ---------- 壹 · 三合局怎么搭班子 ---------- */
+const B1 = [
+Q({t:'multi',tag:'he3.what',q:'三合局中的将星，必须具备哪几条？（多选）',
+  opts:['气专：目标坚定、把控方向','中正：该奖则奖、该罚则罚','静定：泰山崩于眼前、临危不乱','性阴：成事在阴、先做再说','能说会道、天天开会'], ans:[0,1,2,3],
+  exp:'将星＝一家之长：气专、中正、静定、性阴（先做再说），这是三合局成功的主要因素。'}),
+Q({t:'single',tag:'he3.what',q:'三合局与六合局最大的区别是？',
+  opts:['三合是球面关系、组织紧密、有等级；六合是两人合作','三合人少','六合更高级','没有区别'], ans:0,
+  exp:'六合是两两合作（最多两个决策人）；三合是球面关系：多阶层、有等级、纪律严谨。'}),
+Q({t:'single',tag:'he3.what',q:'一个完整的三合局，缺了「群众」会怎样？',
+  opts:['没有基层执行，落不了地——群众代表基层员工','照样能成','会更好','无关紧要'], ans:0,
+  exp:'将星定方向、干部做管理、群众做执行。缺了群众，局是空的。'}),
+Q({t:'single',tag:'he3.what',q:'三合局里，为什么说「选对人比做对事更重要」？',
+  opts:['因为三合是组织，结构对了事情才对','因为人多了热闹','因为可以甩锅','因为老板喜欢'], ans:0,
+  exp:'三合局自带完整结构，规模大、制度完善，该怎样就怎样——所以人对了，事自然成。'}),
+Q({t:'single',tag:'he3.what',q:'完整三合局的人有一个典型特点，是？',
+  opts:['想问题很全——一件事会同时考虑三个方面（工作+旅游+购物）','特别专一','特别保守','不爱社交'], ans:0,
+  exp:'有完整三合局的人想问题很全：一件事会同时考虑三个方面，所以效率极高。'}),
+Q({t:'single',tag:'he3.what',q:'三合局的时间周期与形状，课件里说是？',
+  opts:['≥3 人，周期 9 年，等边三角形','3 人，周期 3 年，圆形','越多越好，没有周期','只有 2 人'], ans:0,
+  exp:'三合局：≥3，时间周期 9 年，等边三角形——目标一致、指向未来、组织分明。'}),
+Q({t:'single',tag:'he3.what',q:'六合局与三合局的效率，课件里怎么比？',
+  opts:['六合 30～50 倍，三合 1000 倍','六合更高','一样','三合只有 2 倍'], ans:0,
+  exp:'六合局的效率 30～50 倍，三合局 1000 倍——所以组织、公司多用三合的结构。'}),
+Q({t:'single',tag:'he3.what',q:'三合局的「将星」如果不在位（没有方向），会发生什么？',
+  opts:['组织失去方向，人多也没用','照样运转','更灵活','自动补位'], ans:0,
+  exp:'将星是三合局的核心、一家之长——气专、把控方向。没有将星，组织就是散的。'}),
+Q({t:'judge',tag:'he3.what',q:'三合局的组织结构是「等级制」的，将星最重要。',
+  ans:true, exp:'对。三合：组织紧密、等级制度、将星最重要、为共同的使命。'}),
+Q({t:'judge',tag:'he3.what',q:'一个人的成就大小，取决于他有没有合局。',
+  ans:false, exp:'错。课件明确：一个人的成就大小与有没有合局无关——无局的人也可以做大领导。'})
+];
+
+/* ---------- 贰 · 四个三合局的人 ---------- */
+const B2 = [
+Q({t:'match',tag:'he3.four',q:'把三合局连到它的合化五行。',
+  pairs:[['申子辰','合水'],['亥卯未','合木'],['寅午戌','合火'],['巳酉丑','合金']],
+  exp:'申子辰合水、亥卯未合木、寅午戌合火、巳酉丑合金。'}),
+Q({t:'single',tag:'he3.four',q:'「社会名流，讲理想、谈未来、靠利润赚钱」——是哪一个三合局？',
+  opts:['寅午戌合火','亥卯未合木','巳酉丑合金','申子辰合水'], ans:0,
+  exp:'寅午戌合火：社会名流，按时间轴，讲理想谈未来，靠利润赚钱；代表企业阿里。'}),
+Q({t:'single',tag:'he3.four',q:'「劳动人民，重视渠道与发展，抢地盘、以市场占有率取胜」——是哪一个？',
+  opts:['亥卯未合木','寅午戌合火','申子辰合水','巳酉丑合金'], ans:0,
+  exp:'亥卯未合木：劳动人民，重视渠道与发展；走大众亲民路线，可复制、连锁加盟；代表企业万达。'}),
+Q({t:'single',tag:'he3.four',q:'「闷声发大财，以解决别人解决不了的问题为荣」——是哪一个？',
+  opts:['申子辰合水','亥卯未合木','寅午戌合火','巳酉丑合金'], ans:0,
+  exp:'申子辰公司：闷声发大财，以解决他人解决不了的问题为荣。'}),
+Q({t:'single',tag:'he3.four',q:'「唯一一个员工比老大还牛」的三合局是？',
+  opts:['寅午戌合火','亥卯未合木','巳酉丑合金','申子辰合水'], ans:0,
+  exp:'寅午戌：唯一一个手下员工都比老大牛逼的三合局——跟着老大有奔头、有画面感。'}),
+Q({t:'single',tag:'he3.four',q:'「唯一一个群众不服干部、喜欢听将星」的合局是？',
+  opts:['亥卯未合木','寅午戌合火','巳酉丑合金','申子辰合水'], ans:0,
+  exp:'亥卯未：唯一一个群众不服干部、喜欢听从将星的合局结构——因为卯木亲历亲为、手把手教。'}),
+Q({t:'single',tag:'he3.four',q:'「唯一一个干部不太服将星」的合局是？',
+  opts:['巳酉丑合金','亥卯未合木','寅午戌合火','申子辰合水'], ans:0,
+  exp:'巳酉丑：巳火是干部、酉金是将星，巳火克酉金——唯一一个干部不太服将星的结构。'}),
+Q({t:'single',tag:'he3.four',q:'寅午戌里的午火，最大的魅力是什么？',
+  opts:['会示弱——能发现并欣赏每个员工的优点','最能干','最有钱','最强势'], ans:0,
+  exp:'午火将星的魅力在于会示弱：发现并欣赏员工优点，在时间轴上制定阶段性目标。'}),
+Q({t:'single',tag:'he3.four',q:'四个将星里，「今天很残酷、明天很残酷、后天很美好，熬得住才看到曙光」指的是？',
+  opts:['子水','午火','卯木','酉金'], ans:0,
+  exp:'子：语言准确，被称为「开过光的乌鸦嘴」，擅长解决困难、熬得住。'}),
+Q({t:'single',tag:'he3.four',q:'四个将星里，「核心竞争力就是让别人无法模仿、无法超越」指的是？',
+  opts:['酉金','子水','午火','卯木'], ans:0,
+  exp:'酉：凝练、浓缩，核心竞争力、凝聚力、改革创新的精神，擅长拥抱变化。'}),
+Q({t:'single',tag:'he3.four',q:'四个将星里，「看到我的成绩了吗？就是这么干出来的」指的是？',
+  opts:['卯木','酉金','午火','子水'], ans:0,
+  exp:'卯：可操作性、百折不挠不放弃、擅长曲线救国。'}),
+Q({t:'single',tag:'he3.four',q:'四个将星里，最会「造梦、点燃希望、敬难敬之人」的是？',
+  opts:['午火','子水','卯木','酉金'], ans:0,
+  exp:'午：现在都很好了就容易没斗志，所以要造梦、给梦想，走心的能力超强。'})
+];
+
+
+/* ---------- 叁 · 四类公司怎么打 ---------- */
+const B3 = [
+Q({t:'single',tag:'he3.firm',q:'一家公司「按时间轴讲故事、讲未来要怎样、看不见摸不着」——是哪个局？',
+  opts:['寅午戌（火）','亥卯未（木）','巳酉丑（金）','申子辰（水）'], ans:0,
+  exp:'寅午戌公司：时间轴、讲未来要怎样、看不见的、虚化的——造梦、黄埔军校、正统阵地战。'}),
+Q({t:'single',tag:'he3.firm',q:'「空间轴、讲现在要怎样、看得见、具体化、有核心竞争力」——是哪个局？',
+  opts:['巳酉丑（金）','寅午戌（火）','亥卯未（木）','申子辰（水）'], ans:0,
+  exp:'巳酉丑公司：空间轴、讲现在、看得见、具化的、有核心竞争力。'}),
+Q({t:'single',tag:'he3.firm',q:'「以市场占有率取胜、大众化平民化的形象出现」——是哪个局？',
+  opts:['亥卯未（木）','巳酉丑（金）','申子辰（水）','寅午戌（火）'], ans:0,
+  exp:'亥卯未公司：市场占有率、以大众化平民化形象出现——连锁、加盟、抢地盘。'}),
+Q({t:'single',tag:'he3.firm',q:'「以解决他人解决不了的问题为荣、闷声发大财」——是哪个局？',
+  opts:['申子辰（水）','寅午戌（火）','亥卯未（木）','巳酉丑（金）'], ans:0,
+  exp:'申子辰公司：闷声发大财，以解决他人解决不了的问题为荣。'}),
+Q({t:'single',tag:'he3.firm',q:'如果一家公司要靠「造梦、讲愿景、打正统阵地战」扩张，最像哪个局的路子？',
+  opts:['寅午戌','巳酉丑','申子辰','亥卯未'], ans:0,
+  exp:'寅午戌：造梦、黄埔军校、正统的阵地战；擅长新市场、文化、教育培训、策划、传媒。'}),
+Q({t:'single',tag:'he3.firm',q:'一家公司想「做连锁加盟、以数量抢地盘」，最像哪个局？',
+  opts:['亥卯未','寅午戌','巳酉丑','申子辰'], ans:0,
+  exp:'亥卯未：可复制、连锁加盟形式，卯木亲历亲为、手把手教，抢地盘、以市场占有率取胜。'}),
+Q({t:'single',tag:'he3.firm',q:'一家公司「靠技术壁垒、让对手无法模仿」，最像哪个局？',
+  opts:['巳酉丑','亥卯未','寅午戌','申子辰'], ans:0,
+  exp:'巳酉丑：核心竞争力、空间轴、讲现在、看得见。'}),
+Q({t:'single',tag:'he3.firm',q:'「跟着老大有奔头、呈现美好的画面感」，说的是哪个局的老大？',
+  opts:['寅午戌的午火','巳酉丑的酉金','申子辰的子水','亥卯未的卯木'], ans:0,
+  exp:'寅午戌的午火会示弱、会造梦，所以手下员工都比老大牛，跟着他有奔头。'}),
+Q({t:'judge',tag:'he3.firm',q:'三合局的公司，往往「制度完善、该怎样就怎样」，规模也大。',
+  ans:true, exp:'对。完整三合局规模大、制度完善，该怎样就怎样。'}),
+Q({t:'judge',tag:'he3.firm',q:'亥卯未的公司必须很有钱才能启动。',
+  ans:false, exp:'错。亥卯未没钱也依然可以启动——它是劳动人民的局，靠渠道、复制与苦干。'})
+];
+
+/* ---------- 肆 · 三会局是什么 ---------- */
+const B4 = [
+Q({t:'single',tag:'hui.what',q:'三会局最贴切的比喻是？',
+  opts:['行业协会、车友会——同一类人因共同兴趣聚在一起','一家人','一家公司','一个军队'], ans:0,
+  exp:'三会：同一类人群、共同兴趣爱好，团结在一起做事；像行业协会、车友会、民族党派。'}),
+Q({t:'single',tag:'hui.what',q:'三会局的组织结构特点，正确的是？',
+  opts:['组织松散、平级推动、干部最重要','等级森严、将星最重要','两个人决策','没有组织'], ans:0,
+  exp:'三会：纪律宽松、组织结构松散、人员复杂；干部最重要、平级推动。'}),
+Q({t:'single',tag:'hui.what',q:'三会局与三合局最大的区别是？',
+  opts:['三会是共同背景与兴趣、三合是共同理念与使命','三会人少','三合更松散','没有区别'], ans:0,
+  exp:'三合：共同的理念/方向、为共同的使命；三会：共同的过去/背景、为共同的兴趣爱好。'}),
+Q({t:'single',tag:'hui.what',q:'三会局的时间周期与三合局比，是？',
+  opts:['三会 3 年（同季度），三合 9 年','都一样','三会更长','三会没有周期'], ans:0,
+  exp:'三会局：≥3，时间周期 3 年，都是同季度的；三合局：9 年。'}),
+Q({t:'single',tag:'hui.what',q:'「有会局的人」，有一个很可爱的特征，是？',
+  opts:['喜欢收集同款不同色的物品','爱存钱','爱旅游','爱吵架'], ans:0,
+  exp:'有会局的人通常会收集同款不同色的物品——因为会局是「同类相聚」。'}),
+Q({t:'single',tag:'hui.what',q:'三会局为什么「客观困难、主观容易」？',
+  opts:['大家各有各的机制、互不参与管理，但目标一致','因为人多','因为没钱','因为领导强'], ans:0,
+  exp:'三会有共同平台，但互不参与管理、各有各的机制——协调难，但一旦方向一致就容易。'}),
+Q({t:'single',tag:'hui.what',q:'三会局里谁最重要？',
+  opts:['干部——平级推动','将星——定方向','群众——执行','老板'], ans:0,
+  exp:'三会局没有严格的领导关系，由干部推动为主——所以干部最重要。'}),
+Q({t:'judge',tag:'hui.what',q:'三会局内部有严格的上下级领导关系。',
+  ans:false, exp:'错。三会没有严格的领导关系，是平级推动。'}),
+Q({t:'judge',tag:'hui.what',q:'三会局的人往往同时有几套管理机制并行，这很正常。',
+  ans:true, exp:'对。三会有共同平台，但互不参与管理、各有各的管理机制。'})
+];
+
+/* ---------- 伍 · 四个三会局 ---------- */
+const B5 = [
+Q({t:'match',tag:'hui.four',q:'把三会局连到它的五行与季节方位。',
+  pairs:[['寅卯辰','会木（春·东）'],['巳午未','会火（夏·南）'],['申酉戌','会金（秋·西）'],['亥子丑','会水（冬·北）']],
+  exp:'寅卯辰会木、巳午未会火、申酉戌会金、亥子丑会水——都是同一季度的三个地支。'}),
+Q({t:'single',tag:'hui.four',q:'寅卯辰三会木局的行业像？',
+  opts:['动物园、植物园、慈善基金会——主仁、拓展、扩张','珠宝展、科研中心','水产市场、众筹','时装发布会'], ans:0,
+  exp:'寅卯辰会木：主仁、拓展、扩张、加盟；行业如动物园、植物园、慈善基金会。'}),
+Q({t:'single',tag:'hui.four',q:'巳午未三会火局的行业像？',
+  opts:['时装发布会、研讨会、相亲大会——主礼、文化、服务、展现','高科技园区','基金、众筹','木材行业'], ans:0,
+  exp:'巳午未会火：主礼、文化、服务、展现；巳表演宣传、午主持方向、未观众成本。'}),
+Q({t:'single',tag:'hui.four',q:'申酉戌三会金局的行业像？',
+  opts:['高科技园区、特种部队、珠宝展、科研中心——主革新','动物园、植物园','水产市场','时装发布会'], ans:0,
+  exp:'申酉戌会金：主革新、核心科技理念、创造变革；精英集结、最讲质、门槛高。'}),
+Q({t:'single',tag:'hui.four',q:'亥子丑三会水局的行业像？',
+  opts:['基金、众筹、私董会、水产市场——主智、模式、脱困','科研中心','时装发布','慈善基金会'], ans:0,
+  exp:'亥子丑会水：主智、模式、脱困、危机处理；流动性超好，但保密性要求高。'}),
+Q({t:'single',tag:'hui.four',q:'亥子丑三会水局里，子、丑、亥分别像什么角色？',
+  opts:['子＝天使投资、丑＝A轮、亥＝B轮C轮','子＝员工、丑＝经理、亥＝老板','子＝产品、丑＝渠道、亥＝客户','没有区分'], ans:0,
+  exp:'子：天使投资；丑：A轮；亥：B轮、C轮——都是资金链条上的不同阶段。'}),
+Q({t:'single',tag:'hui.four',q:'寅卯辰三会木局里，哪个字最重要？',
+  opts:['寅（高）','卯（渠道）','辰（外延）','都一样'], ans:0,
+  exp:'寅卯辰：寅为高、卯为渠道、辰为渠道外延；全局中寅最重要。'}),
+Q({t:'single',tag:'hui.four',q:'申酉戌三会金局里，酉、戌、申分别对应？',
+  opts:['酉创新变革、戌资源、申落地执行','酉执行、戌创新、申资源','没有分工','都是资源'], ans:0,
+  exp:'申酉戌：酉＝创新变革；戌＝资源；申＝落地执行。'}),
+Q({t:'single',tag:'hui.four',q:'三会金局为什么「门槛高」？',
+  opts:['因为「最讲质」——精英集结、靠品质立身','因为人少','因为要考试','因为要牌照'], ans:0,
+  exp:'申酉戌会金：精英集结、最讲质、门槛高。'}),
+Q({t:'judge',tag:'hui.four',q:'三会局的三字，一定是同一个季度的三个地支。',
+  ans:true, exp:'对。三会都是同季度：春寅卯辰、夏巳午未、秋申酉戌、冬亥子丑。'})
+];
+
+/* ---------- 陆 · 半合与拱合 ---------- */
+const B6 = [
+Q({t:'multi',tag:'ban.he',q:'「墓地半合」是哪四组？（多选）',
+  opts:['午戌','酉丑','卯未','子辰','寅午'], ans:[0,1,2,3],
+  exp:'墓地半合：午戌、酉丑、卯未、子辰——只有将星和群众能组成。'}),
+Q({t:'multi',tag:'ban.he',q:'「生地半合」是哪四组？（多选）',
+  opts:['寅午','巳酉','亥卯','申子','申辰'], ans:[0,1,2,3],
+  exp:'生地半合：寅午、巳酉、亥卯、申子——只有干部和将星能组成。'}),
+Q({t:'multi',tag:'ban.he',q:'「拱合」是哪四组？（多选）',
+  opts:['寅戌','巳丑','亥未','申辰','卯未'], ans:[0,1,2,3],
+  exp:'拱合：寅戌、巳丑、亥未、申辰——只有干部和群众，无法成局，称为拱合。'}),
+Q({t:'single',tag:'ban.he',q:'为什么「卯未」是墓地半合，而不是拱合？',
+  opts:['因为卯是将星、未是群众，将星＋群众＝墓地半合','因为卯未关系好','因为都是木','因为没有原因'], ans:0,
+  exp:'判断半合看组合：将星（子午卯酉）＋群众（辰戌丑未）＝墓地半合。'}),
+Q({t:'single',tag:'ban.he',q:'「申子」属于哪一类？',
+  opts:['生地半合（干部＋将星）','墓地半合','拱合','三合局'], ans:0,
+  exp:'申是干部、子是将星——干部＋将星＝生地半合。'}),
+Q({t:'single',tag:'ban.he',q:'「申辰」属于哪一类？',
+  opts:['拱合（干部＋群众，不成局）','墓地半合','生地半合','三合局'], ans:0,
+  exp:'申是干部、辰是群众——干部＋群众不成局，叫拱合。'}),
+Q({t:'single',tag:'ban.he',q:'半合局的本质，课件里怎么说？',
+  opts:['找别人合作、缺啥补啥——没有哪个局天生有优势','天生比三合强','一定离婚','一定发财'], ans:0,
+  exp:'半合局是找别人合作、缺啥补啥；没有啥局具备天生优势，阴阳互有。'}),
+Q({t:'single',tag:'ban.he',q:'为什么「没有哪个局天生有优势」？',
+  opts:['因为阴阳互有——缺的可以补，多的可以给','因为都一样','因为运气','因为命好'], ans:0,
+  exp:'半合是互补逻辑：缺啥补啥。所以没有绝对好的局，只有配得对不对。'}),
+Q({t:'judge',tag:'ban.he',q:'六合局的要求最高，必须三字齐全才能成局。',
+  ans:false, exp:'错。六合局要求最低——只要同时具备两个字，就能成局。'}),
+Q({t:'judge',tag:'ban.he',q:'三合局和三会局跟「做人做事的能力」无关，只是形式不同。',
+  ans:true, exp:'对。原局三合、三会跟做事无关，只是形式不同；成就是另一回事。'})
+];
+
+/* ---------- 柒 · 旺衰 ---------- */
+const B7 = [
+Q({t:'multi',tag:'wang.shu',q:'判断旺衰的四个「得」是？（多选）',
+  opts:['得令（看月支）','得地（地支见同类五行）','得生（四柱有生本我的）','得助（四柱见同类）','得钱'], ans:[0,1,2,3],
+  exp:'旺衰四看：得令、得地、得生、得助——都从本我天干出发。'}),
+Q({t:'single',tag:'wang.shu',q:'「得令」看的是哪一个字？',
+  opts:['月支','年干','日支','时干'], ans:0,
+  exp:'得令：根据月支来定——月令是当令之气。'}),
+Q({t:'single',tag:'wang.shu',q:'「得地」是什么意思？',
+  opts:['在地支里见到同类的五行','有房子','有土地','有资源'], ans:0,
+  exp:'得地：在地支见到同类五行——地支里有根。'}),
+Q({t:'single',tag:'wang.shu',q:'「得生」与「得助」的区别是？',
+  opts:['得生是有人生我（四柱有生本我的）；得助是四柱见到同类','得生是自己生别人','得助是有人送我钱','没有区别'], ans:0,
+  exp:'得生：四柱有生本我的；得助：本我在四柱见到同类的。'}),
+Q({t:'single',tag:'wang.shu',q:'土日元「得令」的月份是？',
+  opts:['巳午未月加戌月','只有辰月','只有丑月','全年'], ans:0,
+  exp:'土日元得令：巳午未月加戌月。'}),
+Q({t:'single',tag:'wang.shu',q:'判断旺衰的出发点是？',
+  opts:['本我天干（日干）','年干','月支','随便一个'], ans:0,
+  exp:'旺衰初步评定标准，从本我天干出发——先定「我是谁」，再看它强不强。'}),
+Q({t:'single',tag:'wang.shu',q:'一个人的局「得令、得地、得生、得助」全都有，说明什么？',
+  opts:['本我非常强旺——有力气扛事，也要注意过犹不及','一定发财','一定当官','没有影响'], ans:0,
+  exp:'四项全得＝身强。身强能扛财官，但也要看有没有出口，否则容易过刚。'}),
+Q({t:'judge',tag:'wang.shu',q:'旺衰讲的是「时间局中每一个字的强弱」，也讲「个人的身心强弱」。',
+  ans:true, exp:'对。强弱旺衰既看个人身心，也看局中每个字的力量。'})
+];
+
+/* ---------- 捌 · 地基 ---------- */
+const B8 = [
+Q({t:'single',tag:'base5.yj',q:'三合与三会，最本质的区别是？',
+  opts:['三合是「不同阶层为共同使命」，三会是「同类人因共同兴趣」','三合人少','三会更大','没有区别'], ans:0,
+  exp:'三合：不同阶层、共同理念与使命、组织紧密；三会：同一类人、共同背景与兴趣、组织松散。'}),
+Q({t:'single',tag:'base5.yj',q:'三合局里，将星、干部、群众各自的作用是？',
+  opts:['将星定方向、干部做管理、群众做执行','将星执行、干部定方向','都一样','只有将星有用'], ans:0,
+  exp:'将星＝一家之长（气专、中正、静定、性阴）；干部＝高管经理；群众＝基层员工。'}),
+Q({t:'single',tag:'base5.yj',q:'三会局的推动力量主要来自？',
+  opts:['干部（平级推动）','将星','群众','外部'], ans:0,
+  exp:'三会没有严格的领导关系，由干部推动为主——所以干部最重要。'}),
+Q({t:'single',tag:'base5.yj',q:'半合局中，「将星＋群众」构成哪一种？',
+  opts:['墓地半合','生地半合','拱合','三合'], ans:0,
+  exp:'将星＋群众＝墓地半合；干部＋将星＝生地半合；干部＋群众＝拱合（不成局）。'}),
+Q({t:'single',tag:'base5.yj',q:'判断一个人旺不旺，先看什么？',
+  opts:['月令（得令），再看得地、得生、得助','先看有没有钱','先看属相','先看名字'], ans:0,
+  exp:'旺衰四看，第一是得令（月支），因为它最有力。'}),
+Q({t:'single',tag:'base5.yj',q:'为什么说「无局的人也能做大领导」？',
+  opts:['因为成就与有没有合局无关，局只是形式','因为无局更自由','因为合局没用','因为没有道理'], ans:0,
+  exp:'课件明确：一个人的成就大小与有没有合局无关。有局只是结构不同，不等于成功。'}),
+Q({t:'judge',tag:'base5.yj',q:'三合、三会、半合、六合，要求的门槛从高到低是：三合 > 三会 > 半合 > 六合。',
+  ans:true, exp:'对。六合要求最低（两字即可），三合/三会要求最高（结构完整）。'}),
+Q({t:'judge',tag:'base5.yj',q:'一个人同时有三合与三会，做事一定比别人强。',
+  ans:false, exp:'错。局只是形式，跟做事能力无关；能不能成，还要看旺衰、十神与修养。'})
+];
+
+/* ---------- 认局 ---------- */
+const HE3 = {'申子辰':['三合局','合水'],'亥卯未':['三合局','合木'],'寅午戌':['三合局','合火'],'巳酉丑':['三合局','合金']};
+const HUI3 = {'寅卯辰':['三会局','会木'],'巳午未':['三会局','会火'],'申酉戌':['三会局','会金'],'亥子丑':['三会局','会水']};
+const BAN_A = {'寅午':'生地半合','巳酉':'生地半合','亥卯':'生地半合','申子':'生地半合'};
+const BAN_B = {'午戌':'墓地半合','酉丑':'墓地半合','卯未':'墓地半合','子辰':'墓地半合'};
+const GONG  = {'寅戌':'拱合','巳丑':'拱合','亥未':'拱合','申辰':'拱合'};
+function juKey(a,b,c){ return [a,b,c].sort().join(''); }
+const JU3_MAP = {};
+Object.keys(HE3).forEach(function(k){ JU3_MAP[k.split('').sort().join('')] = HE3[k]; });
+Object.keys(HUI3).forEach(function(k){ JU3_MAP[k.split('').sort().join('')] = HUI3[k]; });
+const BAN_A_S = {}, BAN_B_S = {}, GONG_S = {};
+function sk(a,b){ return [a,b].sort().join(''); }
+Object.keys(BAN_A).forEach(function(k){ BAN_A_S[sk(k[0],k[1])] = BAN_A[k]; });
+Object.keys(BAN_B).forEach(function(k){ BAN_B_S[sk(k[0],k[1])] = BAN_B[k]; });
+Object.keys(GONG).forEach(function(k){ GONG_S[sk(k[0],k[1])] = GONG[k]; });
+function pairRel(a,b){
+  const k = sk(a,b);
+  return BAN_A_S[k] || BAN_B_S[k] || GONG_S[k] || null;
+}
+const ALLZ = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+function genJu(n){
+  const out = [], seen = {};
+  let guard = 0;
+  while(out.length < n && guard++ < 1500){
+    if(Math.random() < 0.55){
+      const m = Math.random();
+      let trio;
+      if(m < 0.7){
+        const keys = Object.keys(HE3).concat(Object.keys(HUI3));
+        trio = keys[Math.floor(Math.random()*keys.length)].split('');
+      }else{
+        trio = shuffle(ALLZ).slice(0,3);
+      }
+      const key = juKey(trio[0],trio[1],trio[2]);
+      if(seen[key]) continue; seen[key] = 1;
+      const hit = JU3_MAP[key];
+      const label = hit ? hit[0] : '不成局';
+      const opts = shuffle(['三合局','三会局','不成局']);
+      out.push(Q({t:'single',tag:'rel5',k:'p',
+        q:'「'+trio.join('')+'」这三个地支，构成什么？',
+        opts:opts, ans:opts.indexOf(label),
+        exp: hit ? trio.join('')+'属于'+label+'，'+hit[1]+'。' : trio.join('')+'三个字凑不成三合，也凑不成三会。'}));
+    }else{
+      const pairPool = Object.keys(BAN_A).concat(Object.keys(BAN_B), Object.keys(GONG));
+      const p = pairPool[Math.floor(Math.random()*pairPool.length)];
+      const arr = p.split('');
+      if(seen['2'+p]) continue; seen['2'+p] = 1;
+      const label = pairRel(arr[0],arr[1]);
+      const opts = shuffle(['生地半合','墓地半合','拱合','不成局']);
+      out.push(Q({t:'single',tag:'rel5',k:'p',
+        q:'「'+arr.join('')+'」这两个地支，属于哪一类？',
+        opts:opts, ans:opts.indexOf(label),
+        exp:arr.join('')+'：'+label+'（看组合：干部＋将星＝生地、将星＋群众＝墓地、干部＋群众＝拱合）。'}));
+    }
+  }
+  return out;
+}
+
+/* ---------- 关卡 ---------- */
+function tagsOf(list){ const s=[]; list.forEach(q=>{ if(q.tag && s.indexOf(q.tag)<0) s.push(q.tag); }); return s; }
+const PRACTICAL_TAGS = {'he3.what':1,'he3.four':1,'he3.firm':1,'hui.what':1,'hui.four':1,
+  'ban.he':1,'rel5':1,'wang.shu':1};
+function kindOf(q){ return q.k || (PRACTICAL_TAGS[q.tag] ? 'p' : 't'); }
+let RATIO = null;
+function practicalRatio(){
+  if(RATIO) return RATIO;
+  let p = 0, t = 0;
+  LEVELS.forEach(function(L){ L.pool().forEach(function(q){ if(kindOf(q)==='p') p++; else t++; }); });
+  RATIO = {p:p, t:t, pct: Math.round(p/(p+t)*100)};
+  return RATIO;
+}
+
+const LEVELS = [
+  {id:'H1', no:'壹', name:'用人·三合局怎么搭班子', sub:'将星定方向 · 干部做管理 · 群众做执行', pool:()=>B1},
+  {id:'H2', no:'贰', name:'识人·四个三合局的人', sub:'寅午戌 · 亥卯未 · 巳酉丑 · 申子辰', pool:()=>B2},
+  {id:'H3', no:'叁', name:'用人·四类公司怎么打', sub:'时间轴 · 市场占有率 · 空间轴 · 闷声发财', pool:()=>B3},
+  {id:'H4', no:'肆', name:'相处·三会局是什么', sub:'同类人 · 平级推动 · 与三合的区别', pool:()=>B4},
+  {id:'H5', no:'伍', name:'用人·四个三会局', sub:'寅卯辰 · 巳午未 · 申酉戌 · 亥子丑', pool:()=>B5},
+  {id:'H6', no:'陆', name:'实战·半合与拱合', sub:'生地 · 墓地 · 拱合，看组合定性质', pool:()=>B6},
+  {id:'H7', no:'柒', name:'实战·认局', sub:'随手三个字，判断是三合、三会还是不成局', pool:()=>genJu(12)},
+  {id:'H8', no:'捌', name:'断事·旺衰怎么看', sub:'得令 · 得地 · 得生 · 得助', pool:()=>B7},
+  {id:'H9', no:'玖', name:'地基·三合三会（够用就行）', sub:'两种局 · 半合 · 与成就无关', pool:()=>B8}
+];
+LEVELS.forEach(function(L){ L.tagList = tagsOf(L.pool()); });
+
+function buildBoss(){
+  const take=(arr,n)=>shuffle(arr).slice(0,n);
+  let list = []
+    .concat(take(B1,2), take(B2,3), take(B3,2), take(B4,2), take(B5,3),
+            take(B6,3), genJu(4), take(B7,2), take(B8,2));
+  const seen={}, out=[];
+  list.forEach(function(q){ const k=q.q.slice(0,22); if(seen[k]) return; seen[k]=1; out.push(q); });
+  return shuffle(out).slice(0,25);
+}
+const BOSS = {id:'HZ', no:'终', name:'总考·通关', sub:'第五讲混考 25 题 · 限时八分钟 · 过线九成', boss:true, limitSec:480, pool:()=>buildBoss()};
+BOSS.tagList = TAG_KEYS.slice();
+const ALL_LEVELS = LEVELS.concat([BOSS]);
+
+
+
+
+
+/* ---------- 器具阁数据 ---------- */
+const GAN_INFO = {
+  甲:{wx:'木',yy:'阳',yang:'老大、高大上、速度快、积极努力、标杆榜样、目标专一、敢打敢冲、领袖气质、直肠子、独立自强',yin:'说话直接、不考虑他人感受、容易得罪人；只看上面忘了脚下、喜欢说教、发号施令',note:'甲木公司讲究排名'},
+  乙:{wx:'木',yy:'阴',yang:'老二、全面细致、温婉柔和、有韧性、能屈能伸、动手能力强、有情怀、有谋略、同理心好、链接能量强',yin:'无界限、喜欢勾肩搭背、绕、说不到重点、马后炮、选择综合症、没主见、心软、慕强',note:'甲木是直接关系，乙木是间接关系、靠情感链接'},
+  丙:{wx:'火',yy:'阳',yang:'热情似火、能量爆棚、主动付出、霸气英雄形象、大局观、做事高效、乐观激情、感染力强、礼数好、品牌推广强',yin:'火急火燎、暴脾气、霸道、好大喜功、虚幻、吹牛、持续性差、三分钟热度、爱面子',note:'丙：火热、梦想、愿景'},
+  丁:{wx:'火',yy:'阴',yang:'温暖、走心、专注、暖心、层层深入、穿透性持续性强、重细节、好奇、专研、亲切、孝顺、察言观色强',yin:'爱得瑟、爱展现、求关注、求点赞、钻牛角尖',note:'丁：温暖、持续性、层层深入'},
+  戊:{wx:'土',yy:'阳',yang:'老实、包容心、踏实稳重、谨开口慢开言、诚信、用实力说话、乐于助人、不卑不亢、考虑全面、重契约',yin:'行动迟缓慢半拍、死记硬背、太容易相信别人、略显木纳，但内涵丰富、爱好广泛',note:'戊土：静待花开，诚信'},
+  己:{wx:'土',yy:'阴',yang:'谦卑、低调、不张扬、多才多艺、注重内涵、放低自己做高目标的事、绝佳的辅助、适应力强、默默奉献、持家',yin:'隐忍、容易自卑、自我否定、被动承载、缺乏表达、自我委屈',note:'己土：在原有基础上再开发'},
+  庚:{wx:'金',yy:'阳',yang:'坚硬、坚强、讲义气、讲原则、规章制度、执行力强、公平公正、黑白分明、有底线有边界、思想纯粹、喜欢简单',yin:'容易一根筋、不变通、太求真、有暴力性破坏力、冲动、不细心、率直',note:'庚金是梁山好汉'},
+  辛:{wx:'金',yy:'阴',yang:'心思细腻、注重细节、要求高、精致、干净、求真、追求完美、核心竞争力、精准、聚焦、研发、直击要害、眼光锐利',yin:'敏感、高冷、挑剔、洁癖、道理之王、距离感',note:'辛金公司注重核心竞争力、利润高'},
+  壬:{wx:'水',yy:'阳',yang:'宽广、随心奔放、无拘无束、洒脱大方、有激情、融入性强、喜欢自由、性情活泼、爱社交、应变适应强、会顺势而为、豁达大气',yin:'方向感不强、容易迷茫、随大流、内心情绪不稳定、易波动、无所谓',note:'壬水公司注重资金流、流量大'},
+  癸:{wx:'水',yy:'阴',yang:'内在闭藏、安静、智慧、第六感强、性感、风控能力强、默默推动、谨慎、做最坏打算、默默奉献、善于思考、表面柔弱内心坚强、后发制人',yin:'容易担心太多、不安全感、不信任、疑心重、不喜表达',note:'癸水公司注重冷门、安全、危机处理'}
+};
+
+
+/* ==================================================================
+   应用层
+   ================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const SAVE_KEY = 'sx_l2_v1';
+const DAY = 86400000;
+
+function defaultState(){
+  return { v:1, xp:0, tags:{}, wrong:[], levels:{}, sound:true,
+           plays:0, bestCombo:0, cert:null, pos:{}, createdAt:Date.now() };
+}
+let S = defaultState();
+function load(){
+  try{
+    let raw = localStorage.getItem(SAVE_KEY);
+    if(!raw){
+      /* 老版本三讲共用一个存档键：若旧档里有本游戏的关卡，就认领过来 */
+      const legacy = localStorage.getItem('ssxs_tongguan_v1');
+      if(legacy){
+        try{
+          const o = JSON.parse(legacy), ids = {};
+          ALL_LEVELS.forEach(function(L){ ids[L.id] = 1; });
+          const mine = o.levels && Object.keys(o.levels).some(function(k){ return ids[k]; });
+          if(mine){ raw = legacy; localStorage.setItem(SAVE_KEY, legacy); }
+        }catch(e){}
+      }
+    }
+    if(raw){ const o = JSON.parse(raw); S = Object.assign(defaultState(), o); }
+  }catch(e){ /* 忽略：file:// 下可能不可用 */ }
+}
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
+}
+
+/* ---------- 小工具 ---------- */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+let toastTimer = null;
+function toast(msg, ms){
+  const t = $('#toast'); t.innerHTML = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('on'), ms||1800);
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec/60), s = sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+
+/* ---------- 音效（WebAudio 合成，无外部文件） ---------- */
+let AC = null;
+function ac(){
+  if(!AC){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ AC = null; } }
+  return AC;
+}
+function tone(freq, dur, type, vol, delay){
+  if(!S.sound) return;
+  const c = ac(); if(!c) return;
+  try{
+    const t0 = c.currentTime + (delay||0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.05, t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0+dur+0.02);
+  }catch(e){}
+}
+const SFX = {
+  tap(){ tone(520,0.06,'triangle',0.035); },
+  ok(){ tone(660,0.10,'sine',0.055); tone(880,0.13,'sine',0.05,0.07); },
+  no(){ tone(180,0.20,'sawtooth',0.045); tone(130,0.22,'sawtooth',0.04,0.05); },
+  win(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.20,'sine',0.05,i*0.09)); },
+  lose(){ [330,262].forEach((f,i)=>tone(f,0.28,'triangle',0.05,i*0.16)); },
+  level(){ [392,523,659].forEach((f,i)=>tone(f,0.16,'triangle',0.05,i*0.08)); }
+};
+
+/* ---------- 纸屑特效 ---------- */
+const FX = $('#fx');
+const fctx = FX.getContext('2d');
+let fparts = [], fxRun = false;
+function fxSize(){ FX.width = innerWidth*devicePixelRatio; FX.height = innerHeight*devicePixelRatio;
+  FX.style.width = innerWidth+'px'; FX.style.height = innerHeight+'px';
+  fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+fxSize(); addEventListener('resize', fxSize);
+const FCOLOR = ['#d8ab55','#c0392b','#e3bb6a','#4f9d8a','#f2d99b','#e0604f'];
+function burst(x, y, n){
+  for(let i=0;i<(n||26);i++){
+    const a = Math.random()*Math.PI*2, sp = 2+Math.random()*7;
+    fparts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,
+      g:0.14+Math.random()*0.1,life:1,dec:0.012+Math.random()*0.014,
+      w:3+Math.random()*5,h:3+Math.random()*7,rot:Math.random()*6,vr:(Math.random()-0.5)*0.3,
+      c:FCOLOR[Math.floor(Math.random()*FCOLOR.length)]});
+  }
+  if(!fxRun){ fxRun = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop(){
+  fctx.clearRect(0,0,innerWidth,innerHeight);
+  for(let i=fparts.length-1;i>=0;i--){
+    const p = fparts[i];
+    p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.vx*=0.99; p.life-=p.dec; p.rot+=p.vr;
+    if(p.life<=0 || p.y>innerHeight+40){ fparts.splice(i,1); continue; }
+    fctx.save(); fctx.globalAlpha = Math.max(0,p.life); fctx.translate(p.x,p.y); fctx.rotate(p.rot);
+    fctx.fillStyle = p.c; fctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); fctx.restore();
+  }
+  if(fparts.length){ requestAnimationFrame(fxLoop); } else { fxRun = false; fctx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* ---------- 掌握度模型 ---------- */
+function tagRec(k){
+  if(!S.tags[k]) S.tags[k] = {m:0,seen:0,ok:0,bad:0,streak:0,due:0,last:0};
+  return S.tags[k];
+}
+function bumpTag(k, ok){
+  if(!k || !TAGS[k]) return;
+  const t = tagRec(k);
+  t.seen++;
+  if(ok){
+    t.ok++; t.streak++;
+    t.m = Math.min(100, t.m + (100-t.m)*0.38 + 8);
+    t.due = Date.now() + (t.m>=90 ? 7*DAY : t.m>=70 ? 3*DAY : 12*3600000);
+  }else{
+    t.bad++; t.streak = 0;
+    t.m = Math.max(0, t.m - (t.m*0.30 + 8));
+    t.due = Date.now() + 5*60000;
+  }
+  t.last = Date.now();
+}
+function masteryOf(k){ const t = S.tags[k]; return t ? t.m : 0; }
+function groupMastery(g){
+  const ks = TAG_KEYS.filter(k=>TAGS[k].g===g);
+  if(!ks.length) return 0;
+  return ks.reduce((s,k)=>s+masteryOf(k),0)/ks.length;
+}
+function overallMastery(){
+  return TAG_KEYS.reduce((s,k)=>s+masteryOf(k),0)/TAG_KEYS.length;
+}
+function masteredCount(){ return TAG_KEYS.filter(k=>masteryOf(k)>=90).length; }
+function dueTags(){ return TAG_KEYS.filter(k=>S.tags[k] && S.tags[k].due <= Date.now() && masteryOf(k) < 92); }
+function weakTags(){ return TAG_KEYS.filter(k=>masteryOf(k) < 70); }
+
+/* ---------- 关卡进度 ---------- */
+function cleared(id){ const r = S.levels[id]; return !!(r && r.stars>0); }
+function starsOf(id){ const r = S.levels[id]; return r ? r.stars : 0; }
+function unlocked(id){
+  if(cleared(id)) return true;          /* 老存档：已通关的关卡永远可进 */
+  const i = ALL_LEVELS.findIndex(l=>l.id===id);
+  if(i<=0) return true;
+  if(ALL_LEVELS[i].boss){
+    return LEVELS.every(l=>cleared(l.id));
+  }
+  return cleared(ALL_LEVELS[i-1].id);
+}
+function nextLevel(){
+  for(let i=0;i<ALL_LEVELS.length;i++){
+    const l = ALL_LEVELS[i];
+    if(unlocked(l.id) && starsOf(l.id) < 3) return l;
+  }
+  return null;
+}
+
+/* ---------- 顶部状态 ---------- */
+function refreshTop(){
+  const m = Math.round(overallMastery());
+  $('#topMastery').textContent = m + '%';
+  $('#topXp').textContent = S.xp;
+  const len = 314;
+  $('#gaugeArc').setAttribute('stroke-dasharray', (len*m/100).toFixed(1)+' '+len);
+  $('#mPct').textContent = m + '%';
+  $('#btnSound').classList.toggle('off', !S.sound);
+}
+
+/* ---------- 屏幕切换 ---------- */
+let curScreen = 'scHome';
+function show(id){
+  if(id !== 'scQuiz' && QZ && QZ.timer){ clearInterval(QZ.timer); QZ.timer = null; }
+  if(id !== 'scQuiz' && RUN && RUN.timer){ clearInterval(RUN.timer); RUN.timer = null; }
+  $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+  curScreen = id;
+  $$('#tabbar button').forEach(b=>{
+    const map = {home:'scHome',review:'scReview',dex:'scDex',report:'scReport',tool:'scTool'};
+    b.classList.toggle('on', map[b.dataset.tab]===id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ==================================================================
+   首页
+   ================================================================== */
+function renderMap(){
+  const wrap = $('#mapNodes');
+  wrap.innerHTML = ALL_LEVELS.map((L,i)=>{
+    const st = starsOf(L.id), un = unlocked(L.id), cl = cleared(L.id);
+    const cls = ['node'];
+    if(L.boss) cls.push('boss');
+    if(!un) cls.push('lock');
+    else if(cl) cls.push('done');
+    else if(nextLevel() && nextLevel().id===L.id) cls.push('cur');
+    const starStr = un ? ('★★★'.slice(0,st) + '☆☆☆'.slice(0,3-st)).split('').map((c,j)=>
+        '<span style="color:'+(j<st?'#d8ab55':'#3a3a35')+'">'+c+'</span>').join('') : '🔒';
+    const side = (i%2===1) ? ' r' : '';
+    return '<div class="mrow'+side+'">'
+      + '<button class="'+cls.join(' ')+'" data-lv="'+L.id+'">'
+      +   '<span class="nno">'+L.no+'</span>'
+      +   '<span class="ntx"><b>'+L.name+'</b><i>'+L.sub+'</i></span>'
+      +   '<span class="nst" style="letter-spacing:1px">'+starStr+'</span>'
+      + '</button></div>';
+  }).join('');
+  drawMapPath();
+}
+function drawMapPath(){
+  const box = $('.map'), svg = $('#mapSvg');
+  if(!box) return;
+  const R = box.getBoundingClientRect();
+  svg.setAttribute('viewBox', '0 0 '+R.width+' '+R.height);
+  svg.setAttribute('width', R.width); svg.setAttribute('height', R.height);
+  const pts = $$('#mapNodes .node').map(n=>{
+    const r = n.getBoundingClientRect();
+    return {x: r.left - R.left + r.width/2, y: r.top - R.top + r.height/2};
+  });
+  if(pts.length<2){ svg.innerHTML=''; return; }
+  let d = '';
+  for(let i=0;i<pts.length-1;i++){
+    const a = pts[i], b = pts[i+1], my = (a.y+b.y)/2;
+    d += (i===0 ? 'M'+a.x+' '+a.y : '') + ' C'+a.x+' '+my+','+b.x+' '+my+','+b.x+' '+b.y;
+  }
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="rgba(216,171,85,.20)" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/>';
+}
+addEventListener('resize', ()=>{ if(curScreen==='scHome') drawMapPath(); });
+
+function renderHome(){
+  refreshTop();
+  const m = overallMastery();
+  $('#mapProg').textContent = ALL_LEVELS.filter(l=>cleared(l.id)).length + ' / ' + ALL_LEVELS.length;
+  const nx = nextLevel();
+  const hint = $('#heroHint');
+  if(m >= 98){
+    hint.innerHTML = '全章已通，<b style="color:#f2d99b">掌握度 '+Math.round(m)+'%</b>。可去「器具阁」反复推演，或再战总考。';
+  }else if(nx){
+    const RT = practicalRatio();
+    hint.innerHTML = '下一步：<b style="color:#f2d99b">'+nx.name+'</b>　·　已精通 <b style="color:#f2d99b">'
+      + masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点　·　实战 <b style="color:#f2d99b">'+RT.pct+'%</b>';
+  }else{
+    hint.innerHTML = '全部关卡已过，总考开启——<b style="color:#f2d99b">限时八分钟，过线九成</b>。';
+  }
+  $('#btnContinue').textContent = nx ? ('继续闯关 · '+nx.name+' →') : '再战总考 →';
+  $('#dueN').textContent = dueTags().length;
+  $('#miniStats').innerHTML = [
+    ['通关', ALL_LEVELS.filter(l=>cleared(l.id)).length+' / '+ALL_LEVELS.length],
+    ['错题', S.wrong.length],
+    ['最高连对', S.bestCombo]
+  ].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  renderMap();
+}
+
+/* ==================================================================
+   答题引擎
+   ================================================================== */
+let QZ = null;
+
+function startQuiz(opts){
+  /* opts: {id,name,sub,qs,limitSec,backTo} */
+  stopTimer();
+  if(RUN && RUN.timer){ clearInterval(RUN.timer); } RUN = null;
+  QZ = {
+    id: opts.id, name: opts.name, sub: opts.sub || '',
+    qs: opts.qs, idx: 0, correct: 0, combo: 0, maxCombo: 0,
+    answers: [], checked: false, limitSec: opts.limitSec || 0,
+    t0: Date.now(), left: opts.limitSec || 0, timer: null,
+    backTo: opts.backTo || 'home', wrongList: []
+  };
+  $('#combo').textContent = '🔥0';
+  $('#combo').classList.remove('hot');
+  $('#timer').className = 'timer';
+  $('#timer').textContent = QZ.limitSec ? fmtTime(QZ.limitSec) : '00:00';
+  QZ.timer = setInterval(tickTimer, 250);
+  show('scQuiz');
+  renderQuestion();
+}
+function tickTimer(){
+  if(!QZ) return;
+  const el = $('#timer');
+  if(QZ.limitSec){
+    QZ.left = QZ.limitSec - (Date.now()-QZ.t0)/1000;
+    el.textContent = fmtTime(QZ.left);
+    el.classList.toggle('warn', QZ.left <= 60);
+    if(QZ.left <= 0){ clearInterval(QZ.timer); finishQuiz(true); }
+  }else{
+    el.textContent = fmtTime((Date.now()-QZ.t0)/1000);
+  }
+}
+function stopTimer(){ if(QZ && QZ.timer){ clearInterval(QZ.timer); QZ.timer = null; } }
+
+function curQ(){ return QZ.qs[QZ.idx]; }
+
+/* ---------- 选项编排 ----------
+   目标：每次出现都随机，且同一道题不会连续两次把正确项放在同一格。
+   生成题（推算/地支）题干每次都不同，无需记录。 */
+function posKey(q){ return q.q.slice(0, 30); }
+function trackable(q){ return !(q.tag && q.tag.indexOf('calc.') === 0); }
+function prevPosOf(q){ return S.pos ? S.pos[posKey(q)] : undefined; }
+function rememberPos(q, v){
+  if(!trackable(q)) return;
+  if(!S.pos) S.pos = {};
+  S.pos[posKey(q)] = v;
+  if(Object.keys(S.pos).length > 400) S.pos = {};
+}
+
+function buildView(q){
+  const n = q.opts.length;
+  const all = q.opts.map((_, i) => i);
+  const prev = prevPosOf(q);
+
+  if(q.t === 'single'){
+    if(prev !== undefined && n > 1){
+      /* 先随机挑一个「不是上次」的位置，把正确项放进去，其余随机排 */
+      const free = [];
+      for(let i = 0; i < n; i++) if(i !== prev) free.push(i);
+      const target = free[Math.floor(Math.random() * free.length)];
+      const rest = shuffle(all.filter(i => i !== q.ans));
+      const order = new Array(n);
+      order[target] = q.ans;
+      let k = 0;
+      for(let i = 0; i < n; i++) if(i !== target) order[i] = rest[k++];
+      return { order: order, opts: order.map(i => q.opts[i]), ans: target };
+    }
+    const order = shuffle(all);
+    return { order: order, opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans) };
+  }
+
+  /* 多选：保证正确项的位置组合与上次不同 */
+  let order = shuffle(all);
+  let ans = q.ans.map(a => order.indexOf(a));
+  const sig = ans.slice().sort().join(',');
+  if(prev !== undefined && prev === sig){
+    for(let t = 0; t < 8 && ans.slice().sort().join(',') === prev; t++){
+      order = shuffle(all);
+      ans = q.ans.map(a => order.indexOf(a));
+    }
+  }
+  return { order: order, opts: order.map(i => q.opts[i]), ans: ans };
+}
+
+/* ==================================================================
+   挑战模式：限时闯关 / 生命模式 / 无限模式
+   共同点：题目从全章随机抽，答错同样记入错题本与掌握度
+   ================================================================== */
+const RUN_MODES = {
+  timed:   {id:'timed',   name:'限时闯关', icon:'⚡', limit:180, desc:'3 分钟倒计时。答对加分，答错扣 8 秒。时间归零即结束——看你在三分钟内能答对多少。'},
+  lives:   {id:'lives',   name:'生命模式', icon:'♥', hearts:3,  desc:'3 条命。答错扣 1 条，命尽即止。稳扎稳打，看你能过几关。'},
+  endless: {id:'endless', name:'无限模式', icon:'∞', hearts:1,  desc:'一命通关。答错即止，一题都不能错——挑战你的最高连对关数。'}
+};
+const RUN_STEP = 5;
+let RUN = null;
+
+function runBest(m){ return (S.runBest && S.runBest[m]) || 0; }
+function setRunBest(m, v){
+  if(!S.runBest) S.runBest = {};
+  if(v > (S.runBest[m]||0)){ S.runBest[m] = v; save(); return true; }
+  return false;
+}
+
+function buildRunPool(){
+  let pool = [];
+  LEVELS.forEach(function(L){ try{ pool = pool.concat(L.pool()); }catch(e){} });
+  return shuffle(pool);
+}
+
+function startRun(modeId){
+  const M = RUN_MODES[modeId];
+  if(!M) return;
+  if(RUN && RUN.timer){ clearInterval(RUN.timer); }
+  RUN = {
+    mode: M, correct:0, wrong:0, streak:0, maxStreak:0, level:0,
+    pool: buildRunPool(), idx:0,
+    hearts: M.hearts || 0, timeLeft: M.limit || 0,
+    startedAt: Date.now(), ended:false, timer:null
+  };
+  stopTimer();
+  QZ = { id:'RUN', name:M.name, sub:M.desc, qs:[], idx:0, correct:0, combo:0, maxCombo:0,
+         answers:[], checked:false, limitSec:0, t0:Date.now(), left:0, timer:null,
+         backTo:'home', wrongList:[], run:RUN };
+  $('#combo').textContent = '🔥0';
+  $('#timer').className = 'timer';
+  show('scQuiz');
+  nextRunQuestion();
+  runTick();
+  RUN.timer = setInterval(runTick, 250);
+}
+
+function nextRunQuestion(){
+  if(!RUN) return;
+  if(RUN.idx >= RUN.pool.length){ RUN.pool = shuffle(RUN.pool); RUN.idx = 0; }
+  QZ.qs = [RUN.pool[RUN.idx]];
+  QZ.idx = 0;
+  QZ.checked = false;
+  renderQuestion();
+}
+
+function runTick(){
+  if(!RUN || RUN.ended) return;
+  const el = $('#timer');
+  if(RUN.mode.limit){
+    RUN.timeLeft = RUN.mode.limit - (Date.now() - RUN.startedAt)/1000;
+    if(el){ el.textContent = fmtTime(RUN.timeLeft); el.classList.toggle('warn', RUN.timeLeft <= 20); }
+    if(RUN.timeLeft <= 0){
+      RUN.timeLeft = 0;
+      if(QZ && !QZ.checked){ finishRun('时间到'); return; }
+      RUN.ended = true;
+      $('#qNext').disabled = false;
+      $('#qNext').textContent = '查看成绩 →';
+    }
+  }else{
+    if(el) el.textContent = fmtTime((Date.now() - RUN.startedAt)/1000);
+  }
+}
+
+function updateRunHud(){
+  if(!RUN) return;
+  const lv = Math.floor(RUN.correct / RUN_STEP);
+  RUN.level = lv;
+  const fill = $('#qFill');
+  if(fill) fill.style.width = ((RUN.correct % RUN_STEP) / RUN_STEP * 100) + '%';
+  const cb = $('#combo');
+  if(cb) cb.textContent = '🔥' + RUN.streak;
+  const h = $('#hearts');
+  if(!h) return;
+  h.style.display = 'flex';
+  if(RUN.mode.hearts){
+    let s = '';
+    for(let i=0;i<RUN.mode.hearts;i++) s += '<span class="' + (i < RUN.hearts ? '' : 'off') + '">♥</span>';
+    h.innerHTML = s + '<span class="hlv">第 ' + (lv+1) + ' 关</span>';
+  }else{
+    h.innerHTML = '<span class="hlv">第 ' + (lv+1) + ' 关　·　连对 ' + RUN.streak + '　·　剩余 ' + Math.max(0,Math.ceil(RUN.timeLeft)) + ' 秒</span>';
+  }
+}
+
+function runAfterAnswer(ok){
+  if(!RUN) return;
+  if(ok){
+    RUN.correct++; RUN.streak++;
+    if(RUN.streak > RUN.maxStreak) RUN.maxStreak = RUN.streak;
+    if(RUN.streak >= 2 && RUN.streak % RUN_STEP === 0) SFX.level();
+  }else{
+    RUN.wrong++; RUN.streak = 0;
+    if(RUN.mode.hearts){
+      RUN.hearts--;
+      if(RUN.hearts <= 0){ RUN.ended = true; SFX.lose(); }
+    }else{
+      RUN.timeLeft -= 8;
+      if(RUN.timeLeft <= 0){ RUN.timeLeft = 0; RUN.ended = true; SFX.lose(); }
+    }
+  }
+  updateRunHud();
+  $('#qNext').disabled = false;
+  $('#qNext').textContent = RUN.ended ? '查看成绩 →' : '继 续 →';
+}
+
+function finishRun(reason){
+  if(!RUN) return;
+  const R = RUN;
+  R.ended = true;
+  if(R.timer){ clearInterval(R.timer); R.timer = null; }
+  const lv = Math.floor(R.correct / RUN_STEP);
+  const secs = Math.round((Date.now() - R.startedAt)/1000);
+  const isNew = setRunBest(R.mode.id, lv);
+  const total = R.correct + R.wrong;
+  const acc = total ? Math.round(R.correct/total*100) : 0;
+
+  $('#runEmoji').textContent = R.mode.icon;
+  $('#runTitle').textContent = reason && reason.indexOf('时间') >= 0 ? '时 间 到' : (R.mode.hearts && R.hearts <= 0 ? '命 用 完 了' : '挑 战 结 束');
+  $('#runSub').innerHTML = R.mode.name + '　·　' + (isNew ? '<b style="color:#f2d99b">新纪录！</b>' : '最高纪录 ' + runBest(R.mode.id) + ' 关');
+  $('#runGrid').innerHTML = [
+    ['已达关卡', (lv+1) + ' 关'],
+    ['答对', R.correct + ' 题'],
+    ['正确率', acc + '%'],
+    ['最高连对', R.maxStreak],
+    ['用时', fmtTime(secs)]
+  ].map(function(x){ return '<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'; }).join('');
+  $('#runBest').innerHTML = '<div style="font-size:12px;color:#8d8676;line-height:1.8">'
+    + '本模式历史最高：<b style="color:#f2d99b">' + runBest(R.mode.id) + ' 关</b>'
+    + '　·　每答对 ' + RUN_STEP + ' 题升 1 关</div>';
+
+  if(lv >= 3){ SFX.win(); for(let i=0;i<2;i++) setTimeout(function(){ burst(innerWidth*Math.random(), innerHeight*0.3, 22); }, i*180); }
+
+  $('#runAgain').onclick = function(){ startRun(R.mode.id); };
+  $('#runHome').onclick = function(){ go('home'); };
+  $('#runModeBack').onclick = function(){ go('mode'); };
+  show('scRunEnd');
+}
+
+function renderMode(){
+  const box = $('#modeList');
+  if(!box) return;
+  box.innerHTML = Object.keys(RUN_MODES).map(function(k){
+    const M = RUN_MODES[k];
+    return '<button class="li modecard" data-mode="'+k+'">'
+      + '<div class="mt"><b>'+M.icon+'　'+M.name+'</b>'
+      + '<span class="mb">最高 '+runBest(k)+' 关</span></div>'
+      + '<p>'+M.desc+'</p></button>';
+  }).join('');
+  $$('#modeList .modecard').forEach(function(b){
+    b.onclick = function(){ SFX.level(); startRun(b.dataset.mode); };
+  });
+}
+
+function renderQuestion(){
+  const q = curQ();
+  QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {}; QZ.view = null;
+  $('#qNext').disabled = true;
+  $('#qNext').textContent = '确 认';
+  const meta = TAGS[q.tag] ? (TAGS[q.tag].g+' · '+TAGS[q.tag].n) : '综合';
+  if(QZ.run){
+    updateRunHud();
+    $('#qmeta').innerHTML = '第 <b>'+(Math.floor(RUN.correct/RUN_STEP)+1)+'</b> 关　·　'+meta;
+  }else{
+    $('#qFill').style.width = (QZ.idx/QZ.qs.length*100) + '%';
+    $('#qmeta').innerHTML = '第 <b>'+(QZ.idx+1)+'</b> / '+QZ.qs.length+' 题　·　'+meta;
+  }
+
+  let body = '';
+  const kp = kindOf(q) === 'p';
+  const tagChip = '<span class="qtag">'+(TAGS[q.tag]?TAGS[q.tag].g:'综合')+'</span>'
+    + '<span class="qtag" style="margin-left:6px;background:'+(kp?'#dff0e6':'#efe9d9')+';color:'+(kp?'#1f7a52':'#8a6a2e')+'">'+(kp?'实战':'理论')+'</span>';
+  const typ = {single:'单选',multi:'多选',judge:'判断',match:'连线',classify:'归位'}[q.t] || '';
+
+  if(q.t === 'single' || q.t === 'multi'){
+    QZ.view = buildView(q);
+    rememberPos(q, q.t === 'single' ? QZ.view.ans : QZ.view.ans.slice().sort().join(','));
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">'+typ+'</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="opts'+(q.grid?' grid':'')+'" id="opts" style="'+(q.grid?'grid-template-columns:repeat('+(q.cols||5)+',1fr)':'')+'">'
+      + QZ.view.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+'ABCDEFG'[i]+'</span><span>'+o+'</span></button>').join('')
+      + '</div></div>';
+  }else if(q.t === 'judge'){
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">判断</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="judge" id="judge">'
+      + '<button class="jbtn" data-v="1">正 确</button>'
+      + '<button class="jbtn" data-v="0">错 误</button>'
+      + '</div></div>';
+  }else if(q.t === 'match'){
+    const L = q.pairs.map(p=>p[0]);
+    const R = shuffle(q.pairs.map(p=>p[1]));
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">连线</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="match" id="match">'
+      + '<div class="mcol">'+L.map((x,i)=>'<button class="mitem" data-side="l" data-i="'+i+'">'+x+'</button>').join('')+'</div>'
+      + '<div class="mcol">'+R.map((x,i)=>'<button class="mitem" data-side="r" data-i="'+i+'">'+x+'</button>').join('')+'</div>'
+      + '</div>'
+      + '<div class="mhint">先点左边一项，再点右边与它相配的一项</div></div>';
+    QZ._r = R;
+  }else if(q.t === 'classify'){
+    const items = shuffle(q.items.map((it,i)=>({t:it[0],c:it[1],id:i})));
+    QZ._items = items;
+    body = '<div class="qcard">'+tagChip+'<span class="qtype">归位</span>'
+      + '<p class="qtext">'+q.q+'</p>'
+      + '<div class="pool" id="pool">'+items.map((it,i)=>'<button class="chip" data-i="'+i+'">'+it.t+'</button>').join('')+'</div>'
+      + '<div class="bins" id="bins">'+q.cats.map(function(c){
+          var m = CAT_META[c];
+          return '<div class="bin" data-cat="'+c+'">'
+            + '<div class="bh">'+c+(m?('（'+m.key+'）'):'')+'</div><div class="bl"></div></div>';
+        }).join('')
+      + '</div>'
+      + '<div class="mhint">点词条选中，再点下方分类；点已放入的词条可退回</div></div>';
+  }
+  $('#stage').innerHTML = body + '<div class="fb" id="fb"></div>';
+  $('#stage').scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+/* 选择状态 -> 更新确认按钮 */
+function syncNext(){
+  const q = curQ();
+  let ok = false;
+  if(q.t==='single' || q.t==='judge') ok = QZ.sel !== null && QZ.sel !== undefined;
+  else if(q.t==='multi') ok = (QZ.sel||[]).length>0;
+  else if(q.t==='match') ok = Object.keys(QZ.pairs).length === q.pairs.length;
+  else if(q.t==='classify') ok = Object.keys(QZ.place).length === q.items.length;
+  $('#qNext').disabled = !ok;
+}
+
+/* 用户作答 -> 判分 */
+function checkAnswer(){
+  const q = curQ();
+  let ok = false, partial = '';
+
+  if(q.t==='single'){ ok = QZ.sel === QZ.view.ans; }
+  else if(q.t==='judge'){ ok = (QZ.sel===1) === q.ans; }
+  else if(q.t==='multi'){
+    const a = (QZ.sel||[]).slice().sort().join(',');
+    const b = QZ.view.ans.slice().sort().join(',');
+    ok = a===b;
+  }else if(q.t==='match'){
+    let good = 0;
+    const Ls = $$('#match [data-side=l]'), Rs = $$('#match [data-side=r]');
+    q.pairs.forEach((p,li)=>{
+      const ri = QZ.pairs[li];
+      const okOne = ri!==undefined && QZ._r[ri] === p[1];
+      if(okOne) good++;
+      Ls[li].classList.add(okOne?'linked':'bad');
+      if(ri!==undefined){ Rs[ri].classList.add(okOne?'linked':'bad'); Rs[ri].classList.remove('sel'); }
+      Ls[li].classList.remove('sel','linked');
+      if(okOne) Ls[li].classList.add('linked');
+    });
+    ok = good === q.pairs.length;
+    if(!ok) partial = '（连对 '+good+' / '+q.pairs.length+' 组）';
+  }else if(q.t==='classify'){
+    let good = 0;
+    $$('#bins .chip').forEach(ch=>{
+      const it = QZ._items[+ch.dataset.i];
+      const okOne = it.c === ch.dataset.cat;
+      if(okOne) good++;
+      ch.classList.add(okOne?'ok':'no');
+    });
+    ok = good === q.items.length;
+    if(!ok) partial = '（归对 '+good+' / '+q.items.length+' 个）';
+  }
+
+  QZ.checked = true;
+  const fb = $('#fb');
+  fb.className = 'fb show ' + (ok?'good':'bad');
+  fb.innerHTML = (ok?'<b>✓ 正确'+(QZ.combo>0?'　连对 '+QZ.combo+' → '+(QZ.combo+1):'')+'</b>':'<b>✗ 再想想'+partial+'</b>')
+    + '<span class="exp">' + q.exp + '</span>';
+
+  if(ok){
+    QZ.correct++; QZ.combo++; QZ.maxCombo = Math.max(QZ.maxCombo, QZ.combo);
+    S.bestCombo = Math.max(S.bestCombo, QZ.combo);
+    const gain = 10 + Math.min(20, QZ.combo*2);
+    S.xp += gain; QZ.xpGain = (QZ.xpGain||0) + gain;
+    resolveWrong(q);
+    SFX.ok();
+    const r = fb.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + 20, 20);
+  }else{
+    QZ.combo = 0; SFX.no();
+    q.__answerHint = answerTextOf(q);
+    QZ.wrongList.push(q);
+    addWrong(q);
+  }
+  bumpTag(q.tag, ok);
+  QZ.answers.push(ok);
+  $('#combo').textContent = '🔥'+QZ.combo;
+  if(ok && QZ.combo>=2){ const c=$('#combo'); c.classList.remove('hot'); void c.offsetWidth; c.classList.add('hot'); }
+
+  /* 揭晓正确答案 */
+  if(q.t==='single' || q.t==='multi'){
+    $$('#opts .opt').forEach((b,i)=>{
+      b.setAttribute('disabled','');
+      const isAns = q.t==='single' ? (i===QZ.view.ans) : QZ.view.ans.indexOf(i)>=0;
+      const picked = q.t==='single' ? (i===QZ.sel) : (QZ.sel||[]).indexOf(i)>=0;
+      if(isAns) b.classList.add('ok');
+      else if(picked) b.classList.add('no');
+      else b.classList.add('dim');
+    });
+  }else if(q.t==='judge'){
+    $$('#judge .jbtn').forEach(b=>{
+      b.setAttribute('disabled','');
+      const v = +b.dataset.v===1;
+      if(v===q.ans) b.classList.add('ok');
+      else if((QZ.sel===1)===v) b.classList.add('no');
+    });
+  }
+
+  if(QZ.run){
+    runAfterAnswer(ok);
+  }else{
+    $('#qNext').disabled = false;
+    $('#qNext').textContent = (QZ.idx >= QZ.qs.length-1) ? '查看结果' : '下一题 →';
+  }
+  save(); refreshTop();
+  fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+function answerTextOf(q){
+  if(q.t==='single') return q.opts[q.ans];
+  if(q.t==='multi') return q.ans.map(i=>q.opts[i]).join('；');
+  if(q.t==='judge') return q.ans ? '正确' : '错误';
+  if(q.t==='match') return q.pairs.map(p=>p[0]+'→'+p[1]).join('　');
+  if(q.t==='classify') return q.items.map(p=>p[0]+'→'+p[1]).join('　');
+  return '';
+}
+
+function nextQ(){
+  if(QZ && QZ.run){
+    if(RUN.ended){ finishRun(''); return; }
+    RUN.idx++;
+    nextRunQuestion();
+    return;
+  }
+  if(QZ.idx >= QZ.qs.length-1){ finishQuiz(false); return; }
+  QZ.idx++;
+  renderQuestion();
+}
+
+/* 错题本 */
+function addWrong(q){
+  const key = q.q.slice(0,26);
+  const found = S.wrong.find(w=>w.q.q.slice(0,26)===key);
+  if(found){ found.streak = 0; found.ts = Date.now(); found.q = q; }
+  else { S.wrong.push({q:q, ts:Date.now(), streak:0}); }
+  if(S.wrong.length>120) S.wrong.shift();
+  save();
+}
+function resolveWrong(q){
+  const key = q.q.slice(0,26);
+  const i = S.wrong.findIndex(w=>w.q.q.slice(0,26)===key);
+  if(i < 0) return;
+  S.wrong[i].streak = (S.wrong[i].streak||0) + 1;
+  if(S.wrong[i].streak >= 3) S.wrong.splice(i,1);
+  save();
+}
+
+/* ---------- 结算 ---------- */
+function finishQuiz(timeUp){
+  stopTimer();
+  const total = QZ.qs.length;
+  const done = QZ.answers.length;
+  const acc = done ? QZ.correct/done : 0;
+  const pct = Math.round(acc*100);
+  let stars = 0;
+  if(timeUp) stars = 0;
+  else if(pct>=95) stars = 3;
+  else if(pct>=85) stars = 2;
+  else if(pct>=70) stars = 1;
+  if(QZ.id==='AB' && !timeUp && pct>=90) stars = Math.max(stars,3);
+
+  S.plays++;
+  if(['RV','WR','WK'].indexOf(QZ.id) < 0){
+    const prev = S.levels[QZ.id] || {stars:0, best:0, plays:0};
+    S.levels[QZ.id] = { stars: Math.max(prev.stars, stars),
+                        best: Math.max(prev.best, pct),
+                        plays: prev.plays+1 };
+    if(stars>0 && prev.stars===0) S.xp += 60;
+  }
+  save(); refreshTop();
+
+  const pass = stars>0;
+  $('#resEmoji').textContent = timeUp ? '⏰' : (pass ? (stars===3?'🏆':'🎉') : '😣');
+  $('#resTitle').textContent = timeUp ? '时间到' : (pass ? (QZ.id==='AB'?'通 关 大 吉':'过 关') : '再 来 一 次');
+  $('#resStars').innerHTML = [0,1,2].map(i=>'<span class="'+(i<stars?'':'off')+'">★</span>').join('');
+  $('#resSub').innerHTML = '本关答对 <b style="color:#f2d99b">'+QZ.correct+' / '+done+'</b> 题，正确率 <b style="color:#f2d99b">'+pct+'%</b>'
+    + '　·　最高连对 <b style="color:#f2d99b">'+QZ.maxCombo+'</b>'
+    + (QZ.id==='AB' ? '<br>过线标准：正确率 90% 且限时内完成' : '');
+  $('#resGrid').innerHTML = [
+    ['正确率', pct+'%'],
+    ['本关修为', '+'+(QZ.xpGain||0)],
+    ['全书掌握', Math.round(overallMastery())+'%']
+  ].map(x=>'<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+
+  if(QZ.wrongList.length){
+    $('#resWrong').innerHTML = '<div style="margin-top:16px;text-align:left;font-size:12px;color:#8d8676;letter-spacing:.1em">本关错题 · 已入错题本</div>'
+      + QZ.wrongList.slice(0,6).map(q=>'<div class="wline"><i>✗</i><div><b style="color:#ffc4b8">'+esc(q.q)+'</b><br>'
+        + '<span style="color:#8fd5bf">正解：'+esc(answerTextOf(q))+'</span></div></div>').join('');
+  }else{
+    $('#resWrong').innerHTML = '<div style="margin-top:14px;color:#8fd5bf;font-size:13px">'
+      + (done===QZ.qs.length ? '全部答对，无错题。' : '') + '</div>';
+  }
+
+  if(pass){ SFX.win(); for(let i=0;i<3;i++) setTimeout(()=>burst(innerWidth*Math.random(), innerHeight*0.32, 26), i*180); }
+  else { SFX.lose(); }
+
+  /* 按钮 */
+  const nextBtn = $('#resNext'), nextL = ALL_LEVELS[ALL_LEVELS.findIndex(l=>l.id===QZ.id)+1];
+  nextBtn.disabled = false;
+  if(['RV','WR','WK'].indexOf(QZ.id) >= 0){
+    nextBtn.textContent = '返回复习堂';
+    nextBtn.onclick = ()=>go('review');
+  }else if(QZ.id==='AB' && QZ.correct/QZ.qs.length>=0.9 && !timeUp){
+    nextBtn.textContent = '领取结业证书 🏵';
+    nextBtn.onclick = ()=>showCert();
+  }else if(nextL && unlocked(nextL.id)){
+    nextBtn.textContent = '进入 ' + nextL.name + ' →';
+    nextBtn.onclick = ()=>{ SFX.level(); startQuizForLevel(nextL.id); };
+  }else if(nextL && pass){
+    nextBtn.textContent = '下一关（未解锁）';
+    nextBtn.disabled = true; nextBtn.onclick = null;
+  }else{
+    const nx = nextLevel();
+    nextBtn.textContent = nx ? ('继续 · ' + nx.name + ' →') : '返回闯关图';
+    nextBtn.onclick = nx ? (()=>startQuizForLevel(nx.id)) : (()=>go('home'));
+  }
+
+  show('scResult');
+}
+
+function startQuizForLevel(id){
+  const L = ALL_LEVELS.find(x=>x.id===id);
+  if(!L) return;
+  if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
+  let qs = L.pool();
+  /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
+  const prev = S.levels[L.id];
+  if(!L.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
+  startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
+}
+
+/* ==================================================================
+   交互事件
+   ================================================================== */
+function onNextClick(){
+  if(!QZ) return;
+  if(!QZ.checked){ checkAnswer(); }
+  else { nextQ(); }
+}
+
+function renderMatchState(){
+  const Ls = $$('#match [data-side=l]'), Rs = $$('#match [data-side=r]');
+  Ls.forEach(b=>b.classList.remove('sel','linked'));
+  Rs.forEach(b=>{ b.classList.remove('sel','linked'); b.style.outline=''; });
+  Object.keys(QZ.pairs).forEach(k=>{
+    Ls[+k].classList.add('linked');
+    Rs[QZ.pairs[k]].classList.add('linked');
+  });
+  if(QZ.mSel!==null && QZ.mSel!==undefined && Ls[QZ.mSel]) Ls[QZ.mSel].classList.add('sel');
+  syncNext();
+}
+
+document.addEventListener('click', function(e){
+  const tn = e.target;
+
+  /* 底栏 */
+  const tab = tn.closest('#tabbar button');
+  if(tab){ go(tab.dataset.tab); SFX.tap(); return; }
+
+  /* 关卡节点 */
+  const node = tn.closest('.node');
+  if(node){
+    const id = node.dataset.lv;
+    if(!unlocked(id)){ toast('先通过上一关，才能进入「'+(ALL_LEVELS.find(l=>l.id===id)||{}).name+'」'); SFX.no(); return; }
+    SFX.level(); startQuizForLevel(id); return;
+  }
+
+  if(tn.closest('#qNext')){ onNextClick(); return; }
+  if(tn.closest('#qBack')){
+    if(QZ && QZ.answers.length && !confirm('离开本题组？已答对的进度会保留，但本关不计星。')) return;
+    stopTimer(); QZ=null; go('home'); return;
+  }
+  if(tn.closest('#btnSound')){
+    S.sound = !S.sound; save(); refreshTop(); if(S.sound) SFX.tap(); return;
+  }
+
+  /* ===== 答题交互 ===== */
+  if(!QZ || QZ.checked) return;
+
+  const opt = tn.closest('.opt');
+  if(opt){
+    const q = curQ(), i = +opt.dataset.i;
+    if(q.t==='multi'){
+      QZ.sel = QZ.sel || [];
+      const p = QZ.sel.indexOf(i);
+      if(p>=0) QZ.sel.splice(p,1); else QZ.sel.push(i);
+      $$('#opts .opt').forEach((b,k)=>b.classList.toggle('sel', QZ.sel.indexOf(k)>=0));
+    }else{
+      QZ.sel = i;
+      $$('#opts .opt').forEach((b,k)=>b.classList.toggle('sel', k===i));
+    }
+    SFX.tap(); syncNext(); return;
+  }
+  const jb = tn.closest('.jbtn');
+  if(jb){
+    QZ.sel = +jb.dataset.v;
+    $$('#judge .jbtn').forEach(b=>b.classList.toggle('sel', b===jb));
+    SFX.tap(); syncNext(); return;
+  }
+  const mi = tn.closest('.mitem');
+  if(mi){
+    const side = mi.dataset.side, i = +mi.dataset.i;
+    if(side==='l'){
+      if(QZ.pairs[i]!==undefined){ delete QZ.pairs[i]; }
+      QZ.mSel = i;
+    }else if(QZ.mSel!==null && QZ.mSel!==undefined){
+      Object.keys(QZ.pairs).forEach(k=>{ if(QZ.pairs[k]===i) delete QZ.pairs[k]; });
+      QZ.pairs[QZ.mSel] = i;
+      QZ.mSel = null;
+    }
+    SFX.tap(); renderMatchState(); return;
+  }
+  const chip = tn.closest('.chip');
+  if(chip){
+    if(chip.classList.contains('placed')){
+      const i = chip.dataset.i;
+      delete QZ.place[i];
+      delete chip.dataset.cat;
+      chip.classList.remove('placed','sel');
+      $('#pool').appendChild(chip);
+    }else{
+      const was = chip.classList.contains('sel');
+      $$('.chip').forEach(c=>c.classList.remove('sel'));
+      if(!was){ chip.classList.add('sel'); QZ.chipSel = +chip.dataset.i; }
+      else QZ.chipSel = null;
+    }
+    SFX.tap(); syncNext(); return;
+  }
+  const bin = tn.closest('.bin');
+  if(bin && QZ.chipSel!==null && QZ.chipSel!==undefined){
+    const chipEl = $('.chip[data-i="'+QZ.chipSel+'"]');
+    if(chipEl){
+      Object.keys(QZ.place).forEach(k=>{ if(k===String(QZ.chipSel)) delete QZ.place[k]; });
+      QZ.place[QZ.chipSel] = bin.dataset.cat;
+      chipEl.dataset.cat = bin.dataset.cat;
+      chipEl.classList.remove('sel');
+      chipEl.classList.add('placed');
+      bin.querySelector('.bl').appendChild(chipEl);
+      QZ.chipSel = null;
+    }
+    SFX.tap(); syncNext(); return;
+  }
+});
+
+/* 首页主按钮等 */
+function bindHome(){
+  $('#btnContinue').onclick = ()=>{
+    const nx = nextLevel();
+    if(nx){ startQuizForLevel(nx.id); }
+    else { const b = ALL_LEVELS.find(l=>l.boss); if(b) startQuizForLevel(b.id); }
+  };
+  $('#btnReview2').onclick = ()=>{ go('review'); };
+  $('#resAgain').onclick = ()=>{
+    if(!QZ) return;
+    const id = QZ.id;
+    if(id==='RV') startReview();
+    else if(id==='WR') startWrongRetrain();
+    else startQuizForLevel(id);
+  };
+  $('#resHome').onclick = ()=>go('home');
+  $('#btnTool2').onclick = ()=>go('tool');
+  $('#btnCert2').onclick = ()=>showCert();
+  $('#btnRun').onclick = ()=>go('mode');
+}
+
+/* 导航 */
+function go(tab){
+  const map = {home:'scHome',review:'scReview',dex:'scDex',report:'scReport',tool:'scTool',cert:'scCert',mode:'scMode',runend:'scRunEnd'};
+  if(tab==='home'){ renderHome(); }
+  if(tab==='review'){ renderReview(); }
+  if(tab==='dex'){ renderDex(); }
+  if(tab==='report'){ renderReport(); }
+  if(tab==='tool'){ renderTool(); }
+  if(tab==='mode'){ renderMode(); }
+  show(map[tab]||'scHome');
+}
+
+/* ==================================================================
+   复习堂
+   ================================================================== */
+function questionsForTag(tag){
+  if(tag==='calc.gan') return genCalcGan(8);
+  if(tag==='calc.zhi') return genCalcZhi(8);
+  const all = [].concat(L1,L2,L3,L4,L5,L6,L7,L10,L11);
+  const arr = all.filter(q=>q.tag===tag);
+  return shuffle(arr);
+}
+function startReview(){
+  const due = dueTags();
+  let qs = [];
+  due.slice(0,10).forEach(t=>{ const a = questionsForTag(t); if(a.length) qs.push(a[0]); });
+  if(qs.length<4){
+    weakTags().slice(0,6).forEach(t=>{ const a=questionsForTag(t); if(a.length) qs=qs.concat(a.slice(0,2)); });
+  }
+  if(!qs.length){ toast('暂无到期知识点，先去闯关吧'); return; }
+  qs = shuffle(qs).slice(0,12);
+  startQuiz({id:'RV', name:'复习堂', sub:'间隔重复 · 温故知新', qs:qs});
+}
+function startWrongRetrain(){
+  if(!S.wrong.length){ toast('错题本是空的'); return; }
+  const qs = shuffle(S.wrong.map(w=>w.q)).slice(0,15);
+  startQuiz({id:'WR', name:'错题重练', sub:'把旧伤一处处补上', qs:qs});
+}
+function startWeakDrill(){
+  const weak = weakTags();
+  if(!weak.length){ toast('暂无弱项，全部知识点都在 70 分以上'); return; }
+  let qs = [];
+  weak.slice(0,8).forEach(t=>{ qs = qs.concat(questionsForTag(t).slice(0,2)); });
+  if(!qs.length){ toast('弱项知识点暂时没有对应题目'); return; }
+  startQuiz({id:'WK', name:'弱项专攻', sub:'哪里不会点哪里', qs:shuffle(qs).slice(0,14)});
+}
+
+function bar(label, val, extra){
+  const v = Math.round(val);
+  return '<div class="bar'+(v>=90?' full':'')+'"><div class="bh"><span>'+label+'</span><b>'+v+'%'+(extra||'')+'</b></div>'
+    + '<div class="bt"><div class="bf" style="width:'+v+'%"></div></div></div>';
+}
+
+function renderReview(){
+  const due = dueTags(), wrong = S.wrong, weak = weakTags();
+  let h = '';
+
+  h += '<div class="li" style="padding:16px">'
+     + '<h4>⏰ 间隔复习 <span class="tag">'+(due.length||'0')+' 个知识点到期</span></h4>'
+     + '<p>系统按掌握度安排复习：刚学会的隔几小时、熟练的隔几天。到期的知识点会优先出现在这里。</p>'
+     + '<div style="display:flex;gap:9px;margin-top:12px">'
+     + '<button class="btn primary" id="btnStartReview" style="flex:1;justify-content:center">开始复习</button>'
+     + '<button class="btn ghost" id="btnWeak" style="flex:1;justify-content:center">专攻弱项 '+weak.length+'</button>'
+     + '</div></div>';
+
+  h += '<div class="secttl"><h3>错 题 本</h3><span>共 '+wrong.length+' 题</span></div>';
+  if(!wrong.length){
+    h += '<div class="li"><p>还没有错题。闯关时答错的题会自动收进这里，重练答对三次即可移除。</p></div>';
+  }else{
+    h += '<div class="list">'+wrong.slice().reverse().slice(0,10).map(w=>{
+      return '<div class="li"><h4>✗ '+esc(w.q.q)+'</h4>'
+        + '<p style="color:#8fd5bf">正解：'+esc(answerTextOf(w.q))+'</p>'
+        + (w.q.exp?'<p style="margin-top:5px;font-size:11.5px;opacity:.8">'+w.q.exp+'</p>':'')
+        + '</div>';
+    }).join('')+'</div>';
+    if(wrong.length>10) h += '<p style="font-size:12px;color:#8d8676;text-align:center;margin:9px 0">仅显示最近 10 题</p>';
+    h += '<button class="btn gold block" style="margin-top:12px" id="btnWrongTrain">重练全部错题（'+wrong.length+'）</button>';
+  }
+
+  if(due.length){
+    h += '<div class="secttl"><h3>到 期 知 识 点</h3><span>'+due.length+' 个</span></div>';
+    h += '<div class="list">'+due.slice(0,12).map(k=>{
+      const t = tagRec(k);
+      return '<div class="li"><h4>'+TAGS[k].n+' <span class="tag">'+TAGS[k].g+'</span></h4>'
+        + '<p>掌握度 '+Math.round(t.m)+'%　·　累计作答 '+t.seen+' 次</p></div>';
+    }).join('')+'</div>';
+  }
+
+  $('#revCount').textContent = '到期 '+due.length+' · 错题 '+wrong.length;
+  $('#reviewList').innerHTML = h;
+  const b1 = $('#btnStartReview'); if(b1) b1.onclick = startReview;
+  const b2 = $('#btnWeak'); if(b2) b2.onclick = startWeakDrill;
+  const b3 = $('#btnWrongTrain'); if(b3) b3.onclick = startWrongRetrain;
+}
+
+/* ==================================================================
+   图鉴
+   ================================================================== */
+function renderDex(){
+  $('#dexList').innerHTML = DEX.map((d,i)=>{
+    return '<details class="dex"'+(i===0?' open':'')+'>'
+      + '<summary><span class="ic">'+d.ic+'</span><b>'+d.title+'</b><span class="ar">▶</span></summary>'
+      + '<div class="body">'+d.rows.map(r=>'<div class="row"><i>'+r[0]+'</i><div>'+r[1]+'</div></div>').join('')+'</div>'
+      + '</details>';
+  }).join('');
+}
+
+/* ==================================================================
+   报告
+   ================================================================== */
+function renderReport(){
+  const m = overallMastery();
+  const d = new Date();
+  $('#repDate').textContent = d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
+  let h = '';
+
+  h += '<div class="li" style="text-align:center;padding:20px">'
+     + '<div style="font:700 46px/1.1 ui-monospace,Menlo,monospace;color:#f2d99b;text-shadow:0 0 24px rgba(216,171,85,.5)">'
+     + Math.round(m)+'%</div>'
+     + '<p style="margin-top:8px">全书掌握度 · 已精通 <b style="color:#8fd5bf">'+masteredCount()+'</b> / '+TAG_KEYS.length+' 个知识点</p>'
+     + '<p style="font-size:11.5px;margin-top:4px;opacity:.75">'
+     + (m>=98?'已近圆满，可反复推演求稳。': m>=80?'再过几轮，就能把整章拿下。':'继续闯关，把空白的格子填满。')+'</p>'
+     + '</div>';
+
+  h += '<div class="li" style="padding:14px 16px;border-color:rgba(143,213,191,.36);'
+     + 'background:linear-gradient(160deg,rgba(79,157,138,.14),rgba(255,255,255,.012))">'
+     + '<h4>🌱 修养进度 <span class="tag" style="background:rgba(143,213,191,.16);color:#8fd5bf;border-color:rgba(143,213,191,.35)">老师最看重</span></h4>'
+     + bar('十神修养（印·食伤·财·官杀·比劫）', groupMastery('修养'))
+     + '<p style="font-size:11.5px;margin-top:4px">十神不是标签，是「这一星该怎么用」。手册在「器具」页。</p>'
+     + '</div>';
+
+  h += '<div class="secttl"><h3>分 项 掌 握</h3><span>低于 70% 即为弱项</span></div>';
+  h += '<div class="li">'+TAG_GROUPS.map(g=>bar(g, groupMastery(g))).join('')+'</div>';
+
+  const weak = weakTags();
+  h += '<div class="secttl"><h3>弱 项 清 单</h3><span>'+weak.length+' 个</span></div>';
+  if(!weak.length){
+    h += '<div class="li"><p>没有弱项。所有知识点都在 70% 以上。</p></div>';
+  }else{
+    h += '<div class="list">'+weak.slice(0,12).map(k=>{
+      return '<div class="li"><h4>'+TAGS[k].n+' <span class="tag">'+TAGS[k].g+'</span></h4>'
+        + bar('掌握度', masteryOf(k))+'</div>';
+    }).join('')+'</div>';
+    h += '<button class="btn gold block" style="margin-top:12px" id="btnWeak2">一键专攻弱项</button>';
+  }
+
+  const totalSeen = TAG_KEYS.reduce((s,k)=>s+((S.tags[k]&&S.tags[k].seen)||0),0);
+  const totalOk = TAG_KEYS.reduce((s,k)=>s+((S.tags[k]&&S.tags[k].ok)||0),0);
+  h += '<div class="secttl"><h3>修 学 记 录</h3><span></span></div>';
+  h += '<div class="mini" style="margin-top:0">'
+     + '<div><b>'+(totalSeen?Math.round(totalOk/totalSeen*100):0)+'%</b><span>总正确率</span></div>'
+     + '<div><b>'+S.xp+'</b><span>修为值</span></div>'
+     + '<div><b>'+S.bestCombo+'</b><span>最高连对</span></div>'
+     + '</div>';
+  h += '<div style="display:flex;gap:9px;margin:14px 0 26px">'
+     + '<button class="btn ghost" style="flex:1;justify-content:center" id="btnReset">重置全部进度</button>'
+     + '</div>';
+
+  $('#reportBody').innerHTML = h;
+  const b2 = $('#btnWeak2'); if(b2) b2.onclick = startWeakDrill;
+  const br = $('#btnReset'); if(br) br.onclick = ()=>{
+    openModal('<div class="em">⚠️</div><h3>重置全部进度？</h3><p>掌握度、错题本、关卡星级都会清空，且无法恢复。</p>'
+      + '<div class="acts"><button class="btn ghost" id="mNo">取消</button><button class="btn primary" id="mYes">确定重置</button></div>');
+    $('#mNo').onclick = closeModal;
+    $('#mYes').onclick = ()=>{ S = defaultState(); save(); closeModal(); refreshTop(); go('home'); toast('已重置'); };
+  };
+}
+
+/* ==================================================================
+   器具阁（第五讲版）
+   ================================================================== */
+const HE3_ROWS = [
+  {p:'寅午戌', wx:'合火', name:'社会名流', note:'讲理想、谈未来、靠利润；阿里；午火会示弱，员工比老大牛'},
+  {p:'亥卯未', wx:'合木', name:'劳动人民', note:'重视渠道与发展、连锁加盟、抢地盘；万达；卯木既是领导也是执行'},
+  {p:'巳酉丑', wx:'合金', name:'核心竞争力', note:'干部不太服将星；变革精神；酉金凝练，别人无法模仿'},
+  {p:'申子辰', wx:'合水', name:'闷声发大财', note:'以解决他人解决不了的问题为荣'}
+];
+const HUI3_ROWS = [
+  {p:'寅卯辰', wx:'会木（春·东）', name:'主仁 · 拓展', note:'寅高、卯渠道、辰外延，寅最重要；动物园、慈善基金会'},
+  {p:'巳午未', wx:'会火（夏·南）', name:'主礼 · 文化', note:'巳宣传、午主持、未成本；时装发布、研讨会、相亲大会'},
+  {p:'申酉戌', wx:'会金（秋·西）', name:'主革新', note:'酉创新、戌资源、申落地；高科技园区、珠宝展、科研中心'},
+  {p:'亥子丑', wx:'会水（冬·北）', name:'主智 · 脱困', note:'子天使、丑A轮、亥B/C轮；基金、众筹、私董会'}
+];
+let TC = { a:'寅', b:'午', c:'戌' };
+
+function juLabelOf(a,b,c){
+  if(!c) return pairRel(a,b);
+  const k = [a,b,c].sort().join('');
+  const hit = JU3_MAP[k];
+  return hit ? hit[0] : null;
+}
+
+function renderTool(){
+  let label = null, detail = '';
+  if(TC.c){
+    const k = [TC.a,TC.b,TC.c].sort().join('');
+    const hit = JU3_MAP[k];
+    label = hit ? hit[0] : null;
+    if(hit) detail = '合化：' + hit[1] + '　·　三字齐全才成局';
+    else if(TC.a === TC.b || TC.b === TC.c || TC.a === TC.c) detail = '有重复的地支，凑不成三合或三会';
+    else detail = '这三个字凑不成三合，也凑不成三会';
+  }else{
+    label = pairRel(TC.a, TC.b);
+    detail = label ? '两字成局：看组合定性质' : (TC.a === TC.b ? '同一个字' : '这两个字不成半合，也不成拱合');
+  }
+
+  const big = label || ('不成局');
+  let tip = '';
+  if(label === '三合局') tip = '不同阶层、共同使命：将星定方向、干部做管理、群众做执行。';
+  else if(label === '三会局') tip = '同类人、共同兴趣：组织松散、平级推动、干部最重要。';
+  else if(label === '生地半合') tip = '干部＋将星：找别人合作，缺啥补啥。';
+  else if(label === '墓地半合') tip = '将星＋群众：能落地的组合。';
+  else if(label === '拱合') tip = '干部＋群众：能拱不能成局——差一个将星。';
+  else tip = '不成局不代表不好：成就与有没有合局无关。';
+
+  let h = '';
+  h += '<div class="toolbox"><h4><s></s>局查询器（三合 · 三会 · 半合）</h4>'
+     + '<div class="lbl">① 第一个字</div>'
+     + '<div class="pickrow" id="pkA">' + ALLZ.map(function(z){
+         return '<button class="pk' + (z===TC.a?' on':'') + '" data-a="' + z + '">' + z + '</button>';
+       }).join('') + '</div>'
+     + '<div class="lbl">② 第二个字</div>'
+     + '<div class="pickrow" id="pkB">' + ALLZ.map(function(z){
+         return '<button class="pk' + (z===TC.b?' on':'') + '" data-b="' + z + '">' + z + '</button>';
+       }).join('') + '</div>'
+     + '<div class="lbl">③ 第三个字（不选＝只看半合）</div>'
+     + '<div class="pickrow" id="pkC">'
+     +   '<button class="pk' + (!TC.c?' on':'') + '" data-c="">—</button>'
+     +   ALLZ.map(function(z){
+         return '<button class="pk' + (z===TC.c?' on':'') + '" data-c="' + z + '">' + z + '</button>';
+       }).join('') + '</div>'
+     + '<div class="result-panel"><div class="sub" style="margin-bottom:6px">「' + TC.a + '」「' + TC.b + '」'
+     + (TC.c ? '「' + TC.c + '」' : '') + '</div>'
+     + '<div class="big">' + big + '</div>'
+     + '<div class="sub">' + detail + '</div>'
+     + '<div class="sub" style="margin-top:8px;color:#b3aa96">' + tip + '</div></div></div>';
+
+  h += '<div class="toolbox"><h4><s></s>三合局 · 四个</h4>'
+     + HE3_ROWS.map(function(x){
+         return '<div style="margin-bottom:11px;padding-bottom:9px;border-bottom:1px dashed rgba(255,255,255,.08)">'
+           + '<div style="display:flex;align-items:baseline;gap:8px">'
+           +   '<span style="font:700 15px/1 Songti SC,serif;color:#f2d99b">' + x.p + '</span>'
+           +   '<span style="font-size:11px;color:#8d8676">' + x.wx + '</span>'
+           +   '<span style="margin-left:auto;font-size:11.5px;color:#8fd5bf">' + x.name + '</span>'
+           + '</div>'
+           + '<div style="font-size:11.5px;line-height:1.75;color:#a9a08d;margin-top:3px">' + x.note + '</div>'
+           + '</div>';
+       }).join('')
+     + '<p style="font-size:11px;color:#8d8676;line-height:1.7;margin:4px 0 0">将星定方向 · 干部做管理 · 群众做执行；选对人比做对事更重要。</p></div>';
+
+  h += '<div class="toolbox"><h4><s></s>三会局 · 四个</h4>'
+     + HUI3_ROWS.map(function(x){
+         return '<div style="margin-bottom:11px;padding-bottom:9px;border-bottom:1px dashed rgba(255,255,255,.08)">'
+           + '<div style="display:flex;align-items:baseline;gap:8px">'
+           +   '<span style="font:700 15px/1 Songti SC,serif;color:#f2d99b">' + x.p + '</span>'
+           +   '<span style="font-size:11px;color:#8d8676">' + x.wx + '</span>'
+           +   '<span style="margin-left:auto;font-size:11.5px;color:#8fd5bf">' + x.name + '</span>'
+           + '</div>'
+           + '<div style="font-size:11.5px;line-height:1.75;color:#a9a08d;margin-top:3px">' + x.note + '</div>'
+           + '</div>';
+       }).join('')
+     + '<p style="font-size:11px;color:#8d8676;line-height:1.7;margin:4px 0 0">三会：组织松散、平级推动、干部最重要、共同背景与兴趣。</p></div>';
+
+  h += '<div class="toolbox"><h4><s></s>旺衰 · 四看</h4>'
+     + '<div style="font-size:12px;line-height:2;color:#b3aa96">'
+     + '<b style="color:#e7dcc4">得令</b>　看月支（最有力）<br>'
+     + '<b style="color:#e7dcc4">得地</b>　地支见同类五行<br>'
+     + '<b style="color:#e7dcc4">得生</b>　四柱有生本我的<br>'
+     + '<b style="color:#e7dcc4">得助</b>　四柱见到同类'
+     + '</div>'
+     + '<p style="font-size:11px;color:#8d8676;line-height:1.7;margin:8px 0 0">土日元得令＝巳午未月加戌月。四项全得＝身强。</p></div>';
+
+  $('#toolBody').innerHTML = h;
+  bindTool();
+}
+
+function bindTool(){
+  ['A','B','C'].forEach(function(side){
+    const row = $('#pk' + side);
+    if(!row) return;
+    row.querySelectorAll('.pk').forEach(function(b){
+      b.onclick = function(){
+        const key = side.toLowerCase();
+        TC[key] = b.dataset[key] || '';
+        SFX.tap(); renderTool();
+      };
+    });
+  });
+}
+
+/* ==================================================================
+   结业证书
+   ================================================================== */
+function showCert(){
+  const boss = S.levels['AB'];
+  const m = Math.round(overallMastery());
+  const passed = boss && boss.stars>=3 && boss.best>=90;
+  const box = $('#certBody');
+  if(!passed){
+    box.innerHTML = '<div class="li" style="text-align:center;padding:26px">'
+      + '<div style="font-size:44px;margin-bottom:10px">🏵</div>'
+      + '<h4 style="justify-content:center;font-size:15px">证书尚未解锁</h4>'
+      + '<p style="margin-top:8px">通关总考（正确率 ≥ 90%，限时八分钟内）即可领取书院结业证书。</p>'
+      + '<div style="margin-top:14px">'+bar('当前掌握度', m)+'</div>'
+      + '<p style="font-size:11.5px;margin-top:10px">已通关 '+LEVELS.filter(l=>cleared(l.id)).length+' / '+LEVELS.length+' 关</p>'
+      + '</div>';
+    show('scCert'); return;
+  }
+  if(!S.cert) S.cert = { name:'', date:Date.now() };
+  const name = S.cert.name || '旭宏同修';
+  const d = new Date(S.cert.date);
+  box.innerHTML = '<div class="cert">'
+    + '<div class="ch">旭 宏 国 学 文 化 书 院</div>'
+    + '<h2>结 业 证 书</h2>'
+    + '<div class="nm">'+esc(name)+'</div>'
+    + '<div class="txt">'
+    + '　　《五行文化·第二讲　十二地支》全章研习完毕。于全章 '+LEVELS.length+' 关考核中，以 <em>'+Math.round(m)+'%</em> 之掌握度通过总考，'
+    + '通晓十神之生克、六亲之指代、宫位星位之切换，能于不同时间场合学明相位、立德业。'
+    + '<br>　　特此证明，以资鼓励。'
+    + '</div>'
+    + '<div class="seal-box">'
+    +   '<div class="date">'+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日<br>旭宏国学文化书院 · 印</div>'
+    +   '<div class="seal2">旭宏<br>书院</div>'
+    + '</div>'
+    + '</div>'
+    + '<button class="btn ghost block" style="margin-top:14px" id="btnRename">✎ 修改署名</button>'
+    + '<p style="text-align:center;font-size:11px;color:#8d8676;margin-top:10px;line-height:1.8">证书依据已完成的闯关成绩生成，重置进度后需重新通关。</p>';
+  show('scCert');
+  const rb = $('#btnRename');
+  if(rb) rb.onclick = ()=>{
+    openModal('<h3>署名</h3><p>写下你想印在证书上的名字</p>'
+      + '<input class="txt" id="certName" maxlength="12" value="'+esc(S.cert.name||'')+'" placeholder="例如：李明">'
+      + '<div class="acts"><button class="btn ghost" id="mNo">取消</button><button class="btn primary" id="mOk">确定</button></div>');
+    $('#mOk').onclick = ()=>{
+      S.cert.name = ($('#certName').value || '').trim().slice(0,12); save(); closeModal(); showCert();
+    };
+    $('#mNo').onclick = closeModal;
+  };
+}
+
+/* ==================================================================
+   弹窗
+   ================================================================== */
+function openModal(html){ $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); }
+function closeModal(){ $('#modal').classList.remove('on'); }
+document.addEventListener('click', e=>{
+  if(e.target.id==='modal') closeModal();
+});
+
+/* ==================================================================
+   启动
+   ================================================================== */
+function welcome(){
+  openModal(
+    '<div class="em">🏮</div><h3>入 书 院</h3>'
+    + '<p style="text-align:left">这一讲讲<strong style="color:#f2d99b">十二地支</strong>：先看十干的性格诗，再逐支认识寅卯辰…的子丑，最后把天干与地支的<strong style="color:#f2d99b">六种相处模式</strong>认熟——你看人，会准得多。'
+    + '<br><br>全书拆成 <strong style="color:#f2d99b">'+TAG_KEYS.length+' 个知识点</strong>、<strong style="color:#f2d99b">'+ALL_LEVELS.length+' 道关</strong>。每答对一次，知识点就亮一点；三次答对即为「精通」。'
+    + '<br><br>目标：把 36 格全部点亮到 90% 以上，再以九成正确率通过总考，领取结业证书。</p>'
+    + '<p style="text-align:left;font-size:11.5px;color:#8d8676;margin-top:10px">进度自动存在本机，下次打开继续。<br>想把这一关分享给同修：点右上角 ··· → 发送给朋友。</p>'
+    + '<div class="acts"><button class="btn ghost" id="mNo">先看看</button><button class="btn primary" id="mGo">开始闯关</button></div>');
+  $('#mGo').onclick = ()=>{ closeModal(); const nx = nextLevel(); if(nx) startQuizForLevel(nx.id); };
+  $('#mNo').onclick = closeModal;
+}
+
+/* 切到后台（微信里收到消息）时暂停计时，回来继续 */
+document.addEventListener('visibilitychange', function(){
+  if(!QZ) return;
+  if(document.hidden){ QZ.hiddenAt = Date.now(); }
+  else if(QZ.hiddenAt){ QZ.t0 += (Date.now() - QZ.hiddenAt); QZ.hiddenAt = 0; }
+});
+
+function boot(){
+  load();
+  bindHome();
+  TC.dayWx = '木';
+  renderHome();
+  refreshTop();
+  show('scHome');
+  setTimeout(drawMapPath, 60);
+  if(!Object.keys(S.tags).length && !Object.keys(S.levels).length) setTimeout(welcome, 420);
+  addEventListener('resize', ()=>{ if(curScreen==='scHome') drawMapPath(); });
+  /* 键盘快捷键：1-5 选项，空格下一题 */
+  document.addEventListener('keydown', e=>{
+    if(curScreen!=='scQuiz' || !QZ) return;
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(!$('#qNext').disabled) onNextClick(); return; }
+    const n = parseInt(e.key,10);
+    if(n>=1 && n<=6){
+      const opts = $$('#opts .opt');
+      if(opts.length>=n) opts[n-1].click();
+      else { const js = $$('#judge .jbtn'); if(js.length>=n) js[n-1].click(); }
+    }
+  });
+}
+boot();
+</script>
+</body>
+</html>
