@@ -428,6 +428,24 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 #btnRun{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700;
   box-shadow:0 10px 24px -10px rgba(216,171,85,.85),inset 0 1px 0 rgba(255,255,255,.45)}
 #btnRun:active{transform:scale(.985)}
+
+/* ===== 关卡要点卡 ===== */
+.precard{padding:26px 18px 22px;border-radius:22px;margin-top:8px;
+  background:linear-gradient(170deg,rgba(255,252,244,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(216,171,85,.22)}
+.pren span{font-size:11px;letter-spacing:.22em;color:#c99b45;border:1px solid rgba(216,171,85,.38);
+  padding:4px 11px;border-radius:20px}
+.precard h2{font:700 26px/1.35 "Songti SC",serif;color:#f4ece0;margin:14px 0 6px;letter-spacing:.04em}
+.presub{font-size:12.5px;color:#9c937f;line-height:1.75;margin-bottom:20px}
+.prelbl{font-size:11.5px;color:#c99b45;letter-spacing:.14em;margin-bottom:12px}
+.prelbl:before{content:'';display:inline-block;width:3px;height:11px;background:#d8ab55;border-radius:2px;
+  vertical-align:-1px;margin-right:7px}
+.prelist{list-style:none;padding:0;margin:0 0 22px}
+.prelist li{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;
+  border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.prelist li b{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(216,171,85,.18);
+  color:#f2d99b;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.prelist li span{font-size:13.5px;line-height:1.85;color:#ddd3c0}
 </style>
 </head>
 <body>
@@ -528,6 +546,21 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <button class="btn primary" id="runHome">返回首页</button>
       </div>
       <button class="btn ghost block" style="margin-top:9px" id="runModeBack">换个模式</button>
+    </div>
+  </section>
+
+  <!-- ============ 关卡要点卡 ============ -->
+  <section class="screen" id="scPre">
+    <div class="precard">
+      <div class="pren"><span id="preNo">第 一 关</span></div>
+      <h2 id="preTitle">——</h2>
+      <div class="presub" id="preSub"></div>
+      <div class="prelbl">开始前，先记住这三条</div>
+      <ul class="prelist" id="preList"></ul>
+      <div class="resacts">
+        <button class="btn ghost" id="preSkip">跳 过</button>
+        <button class="btn primary" id="preGo">开始答题 →</button>
+      </div>
     </div>
   </section>
 
@@ -1936,15 +1969,105 @@ function finishQuiz(timeUp){
   show('scResult');
 }
 
+
+/* ==================================================================
+   关卡要点卡（首次进入一关时，先看 30 秒）
+   ================================================================== */
+let PRE_LEVEL = null;
+function showPre(L, cb){
+  PRE_LEVEL = {L:L, cb:cb};
+  $('#preNo').textContent = '第 ' + L.no + ' 关';
+  $('#preTitle').textContent = L.name;
+  $('#preSub').textContent = L.sub || '';
+  $('#preList').innerHTML = (L.pre||[]).map(function(t,i){
+    return '<li><b>' + (i+1) + '</b><span>' + t + '</span></li>';
+  }).join('');
+  $('#preGo').onclick = function(){ SFX.tap(); runPre(); };
+  $('#preSkip').onclick = function(){ SFX.tap(); runPre(); };
+  show('scPre');
+  window.scrollTo(0,0);
+}
+function runPre(){
+  if(!PRE_LEVEL) return;
+  const job = PRE_LEVEL; PRE_LEVEL = null;
+  job.cb(job.L);
+}
+
+
+const PRE = {
+ "G1": [
+  "穿＝意外，害＝结果——它是一种「背后看不见的力」。",
+  "核心病因：信息不全、不对称，主观认知与客观有出入。",
+  "平时藏着不说，一逢合就爆发，这叫「逢合论穿」。"
+ ],
+ "G2": [
+  "六穿：子未、丑午、寅巳、卯辰、申亥、酉戌。",
+  "解法各位记一个：子未用申、丑午用寅、寅巳用午。",
+  "卯辰用寅（或申）、申亥用子、酉戌用申。"
+ ],
+ "G3": [
+  "七条解法：包容＋背后说好话、多核对、面对面。",
+  "守正用奇：配角就是配角，有建议权、没有决策权。",
+  "核心一句：把「穿」变成「冲」——把背后的事摆到台面上。"
+ ],
+ "G4": [
+  "寅巳申＝无恩之刑：一心多用、多面手；解：愿意做配角。",
+  "丑未戌＝持势之刑：库之间的资源互换，能开库。",
+  "子卯＝无礼之刑：90度拐弯、不拘礼数，相声就是它。"
+ ],
+ "G5": [
+  "原局出现两个以上辰、午、酉、亥，就是自刑。",
+  "自刑是「主观干扰」：自己跟自己过不去、强迫症、纠结。",
+  "解法：把选择权交出去（朋友、硬币、专业人士）。"
+ ],
+ "G6": [
+  "四同宫：戌亥、寅丑、巳辰、未申。",
+  "同宫无合无冲无害、无利益，偏精神层面——像知己。",
+  "戌亥积极向上、寅丑承前启后、巳辰互相启发、未申共同承担。"
+ ],
+ "G7": [
+  "暗合：只有使用权、没有所有权，是手段不是目的。",
+  "三组暗合：申卯、午亥、寅丑；阶段性、私下、经不起冲击。",
+  "三组破：午卯（传承与理想）、子酉（现实与结果）、午酉（结果与理想）。"
+ ],
+ "G8": [
+  "禄＝身体：亲历亲为、独立、寿命、财富，也代表控制欲。",
+  "禄受伤（被冲穿）对身体影响大；天干禄看得见，地支禄自己知道。",
+  "阳刃只有阳日干有：做事过头、有魄力，但必伤身。"
+ ],
+ "G9": [
+  "先查六合六对，再查六冲六对。",
+  "再查六穿（子未丑午寅巳卯辰申亥酉戌）、同宫、暗合、相刑。",
+  "都不是＝没有直接关系，要看它与其他字的关系。"
+ ],
+ "G10": [
+  "同等强度下，刑、冲、穿害的力量比合局更大。",
+  "论人脉以和为贵（有刑冲破害要加强修养）；论做事，这类人格局更大。",
+  "穿在暗处、冲在明处——所以要把穿变成冲。"
+ ],
+ "GZ": [
+  "穿＝信息不全；刑＝侧面干扰；同宫＝精神知己。",
+  "暗合＝只有使用权；破＝理想与现实错位。",
+  "解法共性：补信息、分清主次、把暗的摆到明处。"
+ ]
+};
+LEVELS.forEach(function(L){ if(PRE[L.id]) L.pre = PRE[L.id]; });
+if(PRE['GZ']) BOSS.pre = PRE['GZ'];
+
 function startQuizForLevel(id){
   const L = ALL_LEVELS.find(x=>x.id===id);
   if(!L) return;
   if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
-  let qs = L.pool();
-  /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
-  const prev = S.levels[L.id];
-  if(!L.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
-  startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
+  const go = function(LL){
+    let qs = LL.pool();
+    /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
+    const prev = S.levels[LL.id];
+    if(!LL.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
+    startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+  };
+  /* 第一次进这一关：先看要点卡 */
+  if(L.pre && L.pre.length && !S.levels[L.id]){ showPre(L, go); return; }
+  go(L);
 }
 
 /* ==================================================================
