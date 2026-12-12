@@ -3036,6 +3036,54 @@ const DJ_GAN_YANG = {
   壬:'宽广随性、融入性强、应变强、豁达大气',
   癸:'内在闭藏、安静智慧、第六感强、后发制人'
 };
+
+/* ---------- 旺衰（得令 · 得地 · 得生 · 得助） ---------- */
+const WS_SHENG = {木:'火', 火:'土', 土:'金', 金:'水', 水:'木'};
+const WS_KE    = {木:'土', 土:'水', 水:'火', 火:'金', 金:'木'};
+function wsRel(me, other){
+  if(me === other) return '同我';
+  if(WS_SHENG[other] === me) return '生我';
+  if(WS_SHENG[me] === other) return '我生';
+  if(WS_KE[me] === other) return '我克';
+  if(WS_KE[other] === me) return '克我';
+  return '';
+}
+function wangShuai(r){
+  const dg = r.day[0], me = DJ_WX[dg];
+  const yueWx = ZMAP[r.month[1]].wx;
+  const relYue = wsRel(me, yueWx);
+  const S_YUE = {'同我':3, '生我':2, '我生':-1, '我克':-2, '克我':-3};
+  let score = S_YUE[relYue] || 0;
+
+  const zhiItems = [];
+  [['年', r.year[1]], ['日', r.day[1]], ['时', r.hour[1]]].forEach(function(x){
+    const zx = ZMAP[x[1]].wx;
+    const rel = wsRel(me, zx);
+    const w = {'同我':1, '生我':0.5, '我生':0, '我克':-0.5, '克我':-1}[rel] || 0;
+    score += w;
+    zhiItems.push({pos:x[0], zhi:x[1], wx:zx, rel:rel, w:w});
+  });
+
+  const ganItems = [];
+  [['年', r.year[0]], ['月', r.month[0]], ['时', r.hour[0]]].forEach(function(x){
+    const gx = DJ_WX[x[1]];
+    const rel = wsRel(me, gx);
+    const w = {'同我':1, '生我':0.8, '我生':0, '我克':-0.4, '克我':-0.6}[rel] || 0;
+    score += w;
+    ganItems.push({pos:x[0], gan:x[1], wx:gx, rel:rel, w:w});
+  });
+
+  score = Math.round(score * 10) / 10;
+  let level, note;
+  if(score >= 3.5){ level = '身强'; note = '本气有力，能扛财官；但要防过刚，得给个出口。'; }
+  else if(score >= 1){ level = '身强'; note = '有根有助，做事有底气，宜多担事。'; }
+  else if(score > -1){ level = '中和'; note = '不偏不倚，看大运流年往哪边走。'; }
+  else if(score > -3.5){ level = '身弱'; note = '根基略薄，遇事先补人、借力，别硬扛。'; }
+  else { level = '身弱'; note = '克泄太重，最忌单打独斗；先补印与比劫。'; }
+  return {score:score, level:level, note:note, relYue:relYue, yueWx:yueWx,
+          zhiItems:zhiItems, ganItems:ganItems};
+}
+
 let DJ = null;
 function djStart(){
   const r = ppPaipan(PP_ST.y, PP_ST.m, PP_ST.d, PP_ST.h, PP_ST.mi);
@@ -3055,6 +3103,11 @@ function djStart(){
   const missing = Object.keys(cnt).filter(function(k){ return cnt[k] === 0; });
 
   const allSS = Object.keys(DJ_GROUP);
+  const ws = wangShuai(r);
+  const wsLine = '得令：月支「' + r.month[1] + '」属' + ws.yueWx + '，对日元是「' + ws.relYue + '」<br>'
+    + '得地：' + ws.zhiItems.map(function(x){ return x.pos + x.zhi + '（' + x.rel + '）'; }).join('　') + '<br>'
+    + '得生 / 得助：' + ws.ganItems.map(function(x){ return x.gan + '（' + x.rel + '）'; }).join('　')
+    + '<br>综合：' + (ws.score > 0 ? '+' : '') + ws.score + ' 分';
   const steps = [
     { q: '第 1 步 · 定本我：日柱天干（日元）是哪个？',
       opts: djMix([dg].concat(djPick(DJ_GI, dg, 3))), ans: dg,
@@ -3065,10 +3118,13 @@ function djStart(){
     { q: '第 3 步 · 看夫妻宫：日支「' + r.day[1] + '」（本气' + ZMAP[r.day[1]].ben + '）对日元是什么十神？',
       opts: djMix([dzSS].concat(djPick(allSS, dzSS, 3))), ans: dzSS,
       exp: '日支＝夫妻宫；看它本气对日元的十神，就知道伴侣在这个局里的「作用」。' },
-    { q: '第 4 步 · 看结构：这个局里，哪一类十神最多？',
+    { q: '第 4 步 · 看旺衰：这个局，日元是身强还是身弱？<br><small style="color:#9c937f;font-size:11.5px;line-height:1.9">' + wsLine + '</small>',
+      opts: ['身强', '中和', '身弱'], ans: ws.level,
+      exp: ws.level + '（' + ws.score + ' 分）——' + ws.note },
+    { q: '第 5 步 · 看结构：这个局里，哪一类十神最多？',
       opts: ['印', '食伤', '财', '官杀', '比劫'], ans: dom,
       exp: '统计三干＋三支本气：' + Object.keys(cnt).map(function(k){ return k + cnt[k]; }).join('　') },
-    { q: '第 5 步 · 下结论：这个局最像下面哪一段？',
+    { q: '第 6 步 · 下结论：这个局最像下面哪一段？',
       opts: djMix([
         DJ_GAN_YANG[dg].split('、').slice(0,4).join('、') + '——而全局以' + DJ_GROUP_TXT[dom] + '为最显',
         DJ_GAN_YANG[djPick(DJ_GI, dg, 1)[0]].split('、').slice(0,4).join('、') + '——而全局以' + DJ_GROUP_TXT[dom] + '为最显',
@@ -3078,7 +3134,7 @@ function djStart(){
   ];
   DJ = {date:{y:PP_ST.y,m:PP_ST.m,d:PP_ST.d,h:PP_ST.h,mi:PP_ST.mi}, res:r, steps:steps,
         step:0, wrong:0, done:false, dg:dg, ygSS:ygSS, mSS:mSS, hSS:hSS, dzSS:dzSS,
-        dom:dom, cnt:cnt, missing:missing};
+        dom:dom, cnt:cnt, missing:missing, ws:ws};
 }
 function djReport(){
   const r = DJ.res, dg = DJ.dg;
@@ -3088,8 +3144,14 @@ function djReport(){
   lines.push('夫妻宫：日支' + r.day[1] + '＝' + DJ.dzSS + '——伴侣在局里的作用偏「' + DJ_GROUP[DJ.dzSS] + '」');
   lines.push('结构：' + Object.keys(DJ.cnt).map(function(k){ return k + '×' + DJ.cnt[k]; }).join('　')
     + (DJ.missing.length ? '；缺 ' + DJ.missing.join('、') : ''));
-  lines.push('建议：最显的是「' + DJ_GROUP_TXT[DJ.dom] + '」，先把这一类用对地方；'
-    + (DJ.missing.length ? '缺的「' + DJ.missing[0] + '」可以找人补，不必硬修。' : '五类俱全，注意别互相打架。'));
+  lines.push('旺衰：' + DJ.ws.level + '（' + DJ.ws.score + ' 分）——' + DJ.ws.note);
+  const adv = DJ.ws.level === '身弱'
+    ? '身弱先补根：多用「' + (DJ.cnt.印 > 0 ? '印' : '比劫') + '」的路子——靠人、靠专业、靠伙伴，别一个人硬扛财官。'
+    : DJ.ws.level === '身强'
+      ? '身强要出口：把力气往「' + (DJ.cnt.食伤 > 0 ? '食伤（做作品）' : '财（做结果）') + '」上使，别只在原地打转。'
+      : '中和最好办：看大运流年往哪边推，顺势补一补就行。';
+  lines.push('建议：' + adv + '　全局最显的是「' + DJ_GROUP_TXT[DJ.dom] + '」；'
+    + (DJ.missing.length ? '缺的「' + DJ.missing[0] + '」可以找人补。' : '五类俱全，注意别互相打架。'));
   return lines;
 }
 function djHtml(){
