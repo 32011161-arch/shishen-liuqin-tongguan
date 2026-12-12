@@ -78,7 +78,7 @@ LECS.forEach(function(L){
   const pct = st ? st.pct : 0;
   totalPctSum += pct * L.tg; totalTg += L.tg;
   if(st){ totalMast += st.mast; totalWrong += st.wrong; }
-  if(st && st.played && (!worst || pct < worst.pct)) worst = {name: L.name, pct: pct, url: L.url};
+  if(st && st.played){ started++; if(!worst || pct < worst.pct) worst = {name: L.name, pct: pct, url: L.url}; }
   html += '<a class="lec" href="../' + L.url + '/">'
     + '<div class="top"><div class="no">' + L.num + '</div><div class="nm">' + L.name + '</div>'
     + '<div class="pc">' + pct + '%</div></div>'
@@ -97,6 +97,10 @@ if(totalMast === 0){
   adv.innerHTML = '<div class="empty"><b>还没有学习记录</b>'
     + '<p>从任意一讲开始，做过的题会自动记在这里。</p>'
     + '<a class="btn" href="../quanlan/">看看全部关卡 →</a></div>';
+}else if(started === 1){
+  adv.innerHTML = '<div class="tip">已经开始了 <b>' + worst.name + '</b>（' + worst.pct + '%）。'
+    + '把它推到 90% 以上就算这一讲拿下；也可以去别的讲换换脑子，知识点之间有呼应。'
+    + '<br><a class="btn" style="margin-top:10px" href="../' + worst.url + '/">继续 ' + worst.name + ' →</a></div>';
 }else if(!worst){
   adv.innerHTML = '<div class="tip">还没有开始任何一讲的练习。'
     + '从 <b>识人</b> 那种「看行为认人」的关卡入手最轻松——做错也没关系，错题会自动进错题本。'
