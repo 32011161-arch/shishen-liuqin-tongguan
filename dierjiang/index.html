@@ -428,6 +428,24 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 #btnRun{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700;
   box-shadow:0 10px 24px -10px rgba(216,171,85,.85),inset 0 1px 0 rgba(255,255,255,.45)}
 #btnRun:active{transform:scale(.985)}
+
+/* ===== 关卡要点卡 ===== */
+.precard{padding:26px 18px 22px;border-radius:22px;margin-top:8px;
+  background:linear-gradient(170deg,rgba(255,252,244,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(216,171,85,.22)}
+.pren span{font-size:11px;letter-spacing:.22em;color:#c99b45;border:1px solid rgba(216,171,85,.38);
+  padding:4px 11px;border-radius:20px}
+.precard h2{font:700 26px/1.35 "Songti SC",serif;color:#f4ece0;margin:14px 0 6px;letter-spacing:.04em}
+.presub{font-size:12.5px;color:#9c937f;line-height:1.75;margin-bottom:20px}
+.prelbl{font-size:11.5px;color:#c99b45;letter-spacing:.14em;margin-bottom:12px}
+.prelbl:before{content:'';display:inline-block;width:3px;height:11px;background:#d8ab55;border-radius:2px;
+  vertical-align:-1px;margin-right:7px}
+.prelist{list-style:none;padding:0;margin:0 0 22px}
+.prelist li{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;
+  border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.prelist li b{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(216,171,85,.18);
+  color:#f2d99b;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.prelist li span{font-size:13.5px;line-height:1.85;color:#ddd3c0}
 </style>
 </head>
 <body>
@@ -528,6 +546,21 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <button class="btn primary" id="runHome">返回首页</button>
       </div>
       <button class="btn ghost block" style="margin-top:9px" id="runModeBack">换个模式</button>
+    </div>
+  </section>
+
+  <!-- ============ 关卡要点卡 ============ -->
+  <section class="screen" id="scPre">
+    <div class="precard">
+      <div class="pren"><span id="preNo">第 一 关</span></div>
+      <h2 id="preTitle">——</h2>
+      <div class="presub" id="preSub"></div>
+      <div class="prelbl">开始前，先记住这三条</div>
+      <ul class="prelist" id="preList"></ul>
+      <div class="resacts">
+        <button class="btn ghost" id="preSkip">跳 过</button>
+        <button class="btn primary" id="preGo">开始答题 →</button>
+      </div>
     </div>
   </section>
 
@@ -2058,15 +2091,100 @@ function finishQuiz(timeUp){
   show('scResult');
 }
 
+
+/* ==================================================================
+   关卡要点卡（首次进入一关时，先看 30 秒）
+   ================================================================== */
+let PRE_LEVEL = null;
+function showPre(L, cb){
+  PRE_LEVEL = {L:L, cb:cb};
+  $('#preNo').textContent = '第 ' + L.no + ' 关';
+  $('#preTitle').textContent = L.name;
+  $('#preSub').textContent = L.sub || '';
+  $('#preList').innerHTML = (L.pre||[]).map(function(t,i){
+    return '<li><b>' + (i+1) + '</b><span>' + t + '</span></li>';
+  }).join('');
+  $('#preGo').onclick = function(){ SFX.tap(); runPre(); };
+  $('#preSkip').onclick = function(){ SFX.tap(); runPre(); };
+  show('scPre');
+  window.scrollTo(0,0);
+}
+function runPre(){
+  if(!PRE_LEVEL) return;
+  const job = PRE_LEVEL; PRE_LEVEL = null;
+  job.cb(job.L);
+}
+
+
+const PRE = {
+ "D1": [
+  "四柱排定看日干——日干＝本我，先定这个人是谁。",
+  "十干各有性格诗，也各有代表人物与公司特点。",
+  "看人先听「怎么说」：说教的是甲，绕的是乙，造梦的是丙。"
+ ],
+ "D2": [
+  "寅卯辰＝春天：生发、扩张；巳午未＝夏天：热情、展现。",
+  "每个地支记三样：藏干、性格阳面阴面、适合做什么。",
+  "季支（辰未戌丑）是库，力量大、性子慢。"
+ ],
+ "D3": [
+  "申酉戌＝秋天：收敛、精准；亥子丑＝冬天：收藏、深潜。",
+  "申＝执行、酉＝挑剔、戌＝综合实力、亥＝军师。",
+  "子＝风控与冒险、丑＝数据与严谨。"
+ ],
+ "D4": [
+  "将星＝子午卯酉：魅力、口才好、方向坚定。",
+  "干部＝寅申巳亥：干活能力、行动力、驿马。",
+  "群众＝辰戌丑未：资源多、慢、主管理。"
+ ],
+ "D5": [
+  "六型：付出、享受、否定要求、责任、一致、比较。",
+  "每型的「不足之处」就是修法：否定型学表扬，责任型学认可自己。",
+  "对方是哪型，决定你该「给什么」。"
+ ],
+ "D6": [
+  "先定六型（天干与地支谁生谁、谁克谁）。",
+  "再定强弱：将星多＝魅力强，干部多＝行动强，群众多＝资源多。",
+  "两字齐全，就能判断一段关系怎么处。"
+ ],
+ "D7": [
+  "天干四冲：甲庚、乙辛、壬丙、癸丁。",
+  "冲的人是战略型、复合型人才——但容易硬碰硬。",
+  "解法：找生我的（贵人）、找我生的（实力）、找同类的（朋友）。"
+ ],
+ "D8": [
+  "开拓派寅、守成派申、谈判派巳、军师派亥。",
+  "建标准用酉、管成本用丑、点灯用午、唱黑脸用申酉。",
+  "选人先看长处放哪，再看短板不能放哪。"
+ ],
+ "D9": [
+  "地支是本质与过程，天干是外在与结果。",
+  "藏干分本气、中气、余气，本气力量最大。",
+  "地支分三类：将星、干部、群众。"
+ ],
+ "BZ": [
+  "看人：先日干，再地支，再类型。",
+  "相处：六型各有其法，冲要「逢冲论合」。",
+  "用人：将星给方向、干部给执行、群众给资源。"
+ ]
+};
+LEVELS.forEach(function(L){ if(PRE[L.id]) L.pre = PRE[L.id]; });
+if(PRE['BZ']) BOSS.pre = PRE['BZ'];
+
 function startQuizForLevel(id){
   const L = ALL_LEVELS.find(x=>x.id===id);
   if(!L) return;
   if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
-  let qs = L.pool();
-  /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
-  const prev = S.levels[L.id];
-  if(!L.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
-  startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
+  const go = function(LL){
+    let qs = LL.pool();
+    /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
+    const prev = S.levels[LL.id];
+    if(!LL.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
+    startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+  };
+  /* 第一次进这一关：先看要点卡 */
+  if(L.pre && L.pre.length && !S.levels[L.id]){ showPre(L, go); return; }
+  go(L);
 }
 
 /* ==================================================================
