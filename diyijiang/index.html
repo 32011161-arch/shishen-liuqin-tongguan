@@ -446,6 +446,18 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 .prelist li b{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(216,171,85,.18);
   color:#f2d99b;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .prelist li span{font-size:13.5px;line-height:1.85;color:#ddd3c0}
+
+.ppform{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.ppform label{font-size:10.5px;color:#8d8676;display:flex;flex-direction:column;gap:4px}
+.ppform input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:9px;color:#f2ece0;font-size:14px;padding:8px 6px;text-align:center;font-family:inherit}
+.ppform input:focus{outline:none;border-color:rgba(216,171,85,.55)}
+.ppcols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ppcol{text-align:center;padding:12px 4px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08)}
+.ppk{font-size:10.5px;color:#8d8676;letter-spacing:.12em;margin-bottom:7px}
+.ppv{font:700 22px/1 "Songti SC",serif;color:#f2d99b;letter-spacing:.04em}
+.ppp{font-size:10px;color:#7d7462;margin-top:7px}
 </style>
 </head>
 <body>
@@ -2646,6 +2658,165 @@ function renderReport(){
 }
 
 /* ==================================================================
+   排盘内核（干支 + 节气）
+   ================================================================== */
+
+const PP_GAN='甲乙丙丁戊己庚辛壬癸', PP_ZHI='子丑寅卯辰巳午未申酉戌亥';
+const PP_JIE=[[315,'寅'],[345,'卯'],[15,'辰'],[45,'巳'],[75,'午'],[105,'未'],
+                 [135,'申'],[165,'酉'],[195,'戌'],[225,'亥'],[255,'子'],[285,'丑']];
+
+function ppJdOf(y,m,d,h,mi){
+  let dd = d + ((h||0) + (mi||0)/60)/24;
+  if(m <= 2){ y -= 1; m += 12; }
+  const a = Math.floor(y/100), b = 2 - a + Math.floor(a/4);
+  return Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + dd + b - 1524.5;
+}
+function ppDateOfJd(jd){
+  jd += 0.5;
+  let z = Math.floor(jd), f = jd - z, A;
+  if(z < 2299161) A = z;
+  else { const al = Math.floor((z-1867216.25)/36524.25); A = z + 1 + al - Math.floor(al/4); }
+  const B = A + 1524, C = Math.floor((B-122.1)/365.25), D = Math.floor(365.25*C);
+  const E = Math.floor((B-D)/30.6001);
+  const day = B - D - Math.floor(30.6001*E) + f;
+  const mo = E < 14 ? E-1 : E-13;
+  const yr = mo > 2 ? C-4716 : C-4715;
+  const di = Math.floor(day), fr = day - di;
+  const h = fr*24, hh = Math.floor(h), mm = Math.floor((h-hh)*60);
+  return {y:yr, m:mo, d:di, h:hh, mi:mm};
+}
+function ppSolarLon(jd){
+  const T = (jd - 2451545.0)/36525.0;
+  const L0 = 280.46646 + 36000.76983*T + 0.0003032*T*T;
+  const M = 357.52911 + 35999.05029*T - 0.0001537*T*T;
+  const Mr = M*Math.PI/180;
+  const C = (1.914602 - 0.004817*T - 0.000014*T*T)*Math.sin(Mr)
+          + (0.019993 - 0.000101*T)*Math.sin(2*Mr)
+          + 0.000289*Math.sin(3*Mr);
+  const om = (125.04 - 1934.136*T)*Math.PI/180;
+  let lam = L0 + C - 0.00569 - 0.00478*Math.sin(om);
+  lam = lam % 360; if(lam < 0) lam += 360;
+  return lam;
+}
+function ppTermJd(y, deg, gm, gd){
+  let jd = ppJdOf(y, gm, gd, 12, 0);
+  for(let i=0;i<6;i++){
+    const diff = ((deg - ppSolarLon(jd) + 180) % 360 + 360) % 360 - 180;
+    jd += diff/0.9856;
+  }
+  return jd;
+}
+const PP_TERM_CACHE = {};
+function ppJieOfYear(y){
+  if(PP_TERM_CACHE[y]) return PP_TERM_CACHE[y];
+  const arr = [];
+  for(let i=0;i<12;i++){
+    const deg = PP_JIE[i][0], zhi = PP_JIE[i][1];
+    /* 估算月份：节气对应的公历月份 */
+    const approx = [[2,4],[3,6],[4,5],[5,6],[6,6],[7,7],[8,8],[9,8],[10,8],[11,7],[12,7],[1,6]][i];
+    for(const yy of [y-1, y, y+1]){
+      const jd = ppTermJd(yy, deg, approx[0], approx[1]);
+      const bj = ppDateOfJd(jd + 8/24);
+      if(bj.y === yy) arr.push({t: Date.UTC(bj.y, bj.m-1, bj.d, bj.h, bj.mi), zhi, y: bj.y, m: bj.m, d: bj.d, h: bj.h, mi: bj.mi});
+    }
+  }
+  arr.sort(function(a,b){ return a.t - b.t; });
+  PP_TERM_CACHE[y] = arr;
+  return arr;
+}
+function ppPaipan(y, m, d, h, mi){
+  const born = Date.UTC(y, m-1, d, h, mi);
+  /* 日柱：23 点后算次日 */
+  const shift = h >= 23 ? 1 : 0;
+  const jdn = Math.floor(ppJdOf(y,m,d,0,0) + 0.5) + shift;
+  const di = ((jdn + 49) % 60 + 60) % 60;
+  const dayGz = PP_GAN[di%10] + PP_ZHI[di%12];
+
+  /* 年柱：立春为界 */
+  const terms = ppJieOfYear(y);
+  let lichun = null, firstYi = null;
+  terms.forEach(function(t){
+    if(t.zhi !== '寅') return;
+    if(!firstYi) firstYi = t;
+    if(born >= t.t) lichun = t;
+  });
+  if(!lichun) lichun = firstYi;
+  const yIdx = lichun.y;
+  const yg = PP_GAN[((yIdx-4)%10+10)%10], yz = PP_ZHI[((yIdx-4)%12+12)%12];
+
+  /* 月柱：按节 */
+  let mz = '丑';
+  terms.forEach(function(t){ if(born >= t.t) mz = t.zhi; });
+  const starts = {0:2,5:2,1:4,6:4,2:6,7:6,3:8,8:8,4:0,9:0};
+  const base = starts[PP_GAN.indexOf(yg)];
+  const mIdx = ((PP_ZHI.indexOf(mz) - 2) % 12 + 12) % 12;
+  const mg = PP_GAN[(base + mIdx) % 10];
+
+  /* 时柱：五鼠遁 */
+  const hz = PP_ZHI[Math.floor(((h+1)%24)/2) % 12];
+  const rStarts = {0:0,5:0,1:2,6:2,2:4,7:4,3:6,8:6,4:8,9:8};
+  const rb = rStarts[PP_GAN.indexOf(dayGz[0])];
+  const hg = PP_GAN[(rb + PP_ZHI.indexOf(hz)) % 10];
+
+  /* 交界提示 */
+  let warn = '';
+  terms.forEach(function(t){
+    const gap = Math.abs(born - t.t)/60000;
+    if(gap <= 30 && warn === '') warn = '出生时间距「' + t.zhi + '月节」只有 ' + Math.round(gap) + ' 分钟，年柱/月柱可能有偏差，建议找老师核对。';
+  });
+
+  /* 最近一个节 */
+  let lastTerm = null;
+  terms.forEach(function(t){ if(born >= t.t) lastTerm = t; });
+
+  return {year: yg+yz, month: mg+mz, day: dayGz, hour: hg+hz,
+          yIdx, dayIdx: di, lastTerm, lichun, warn};
+}
+
+
+/* ---------- 排盘台 ---------- */
+let PP_ST = {y:1990, m:6, d:15, h:8, mi:30};
+function ppPanel(){
+  const r = ppPaipan(PP_ST.y, PP_ST.m, PP_ST.d, PP_ST.h, PP_ST.mi);
+  const cols = [
+    {k:'year', t:'年柱', p:'祖辈 · 早年', v:r.year},
+    {k:'month',t:'月柱', p:'父母 · 成长', v:r.month},
+    {k:'day',  t:'日柱', p:'本我 · 夫妻', v:r.day},
+    {k:'hour', t:'时柱', p:'孩子 · 晚年', v:r.hour}
+  ];
+  const lt = r.lastTerm;
+  const lc = r.lichun;
+  const fmt = function(t){ return t ? (t.m + '月' + t.d + '日 ' + (t.h<10?'0':'') + t.h + ':' + (t.mi<10?'0':'') + t.mi) : '—'; };
+  return '<div class="toolbox"><h4><s></s>排盘台 · 输入生日，排出四柱</h4>'
+    + '<p style="font-size:11.5px;color:#8d8676;line-height:1.75;margin:0 0 12px">'
+    + '年柱以<strong style="color:#e7dcc4">立春</strong>为界（不是元旦、也不是正月初一）；'
+    + '月柱以<strong style="color:#e7dcc4">节</strong>为界。按北京时间，未做真太阳时校正。</p>'
+    + '<div class="ppform">'
+    +   '<label>年<input id="ppY" type="number" min="1900" max="2050" value="' + PP_ST.y + '"></label>'
+    +   '<label>月<input id="ppM" type="number" min="1" max="12" value="' + PP_ST.m + '"></label>'
+    +   '<label>日<input id="ppD" type="number" min="1" max="31" value="' + PP_ST.d + '"></label>'
+    +   '<label>时<input id="ppH" type="number" min="0" max="23" value="' + PP_ST.h + '"></label>'
+    +   '<label>分<input id="ppMi" type="number" min="0" max="59" value="' + PP_ST.mi + '"></label>'
+    + '</div>'
+    + '<button class="btn primary block" id="ppGo" style="margin:12px 0 14px">排　盘</button>'
+    + '<div class="ppcols">'
+    + cols.map(function(c){
+        return '<div class="ppcol"><div class="ppk">' + c.t + '</div>'
+             + '<div class="ppv">' + c.v + '</div>'
+             + '<div class="ppp">' + c.p + '</div></div>';
+      }).join('')
+    + '</div>'
+    + '<div style="font-size:11.5px;line-height:1.95;color:#a9a08d;margin-top:12px">'
+    + '· 年柱：' + r.yIdx + ' 年，立春在 ' + fmt(lc) + '（' + (r.yIdx) + '年）<br>'
+    + '· 月柱：现在在「' + r.month[1] + '」月——上一个节是 ' + (lt ? fmt(lt) + '（' + lt.zhi + '月）' : '—') + '<br>'
+    + '· 日柱：六十甲子逐日推，23 点后算次日<br>'
+    + '· 时柱：五鼠遁——日干「' + r.day[0] + '」→ 子时起「' + PP_GAN[(function(){var m={0:0,5:0,1:2,6:2,2:4,7:4,3:6,8:6,4:8,9:8};return m[PP_GAN.indexOf(r.day[0])];})()] + '子」'
+    + '</div>'
+    + (r.warn ? '<div style="margin-top:10px;padding:10px 12px;border-radius:11px;background:rgba(216,171,85,.10);border:1px solid rgba(216,171,85,.30);font-size:11.5px;line-height:1.7;color:#e0c48a">⚠ ' + r.warn + '</div>' : '')
+    + '</div>';
+}
+
+/* ==================================================================
    器具阁（第一讲版）
    ================================================================== */
 let TC = { gan:'甲' };
@@ -2674,7 +2845,7 @@ const CHONG_ROW = [
 ];
 
 function renderTool(){
-  let h = '';
+  let h = ppPanel();
 
   /* 十天干性格卡 */
   const g = TC.gan, info = GAN_INFO[g];
@@ -2739,6 +2910,12 @@ function renderTool(){
 }
 
 function bindTool(){
+  const goBtn = $('#ppGo');
+  if(goBtn) goBtn.onclick = function(){
+    const v = function(id, def){ const el = $('#'+id); const n = parseInt(el.value, 10); return isNaN(n) ? def : n; };
+    PP_ST = {y: v('ppY',1990), m: v('ppM',6), d: v('ppD',15), h: v('ppH',8), mi: v('ppMi',30)};
+    SFX.tap(); renderTool();
+  };
   const row = $('#pkGan');
   if(row) row.querySelectorAll('.pk').forEach(b=>{
     b.onclick = ()=>{ TC.gan = b.dataset.gan; SFX.tap(); renderTool(); window.scrollTo({top:0,behavior:'smooth'}); };
