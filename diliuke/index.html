@@ -428,6 +428,24 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 #btnRun{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700;
   box-shadow:0 10px 24px -10px rgba(216,171,85,.85),inset 0 1px 0 rgba(255,255,255,.45)}
 #btnRun:active{transform:scale(.985)}
+
+/* ===== 关卡要点卡 ===== */
+.precard{padding:26px 18px 22px;border-radius:22px;margin-top:8px;
+  background:linear-gradient(170deg,rgba(255,252,244,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(216,171,85,.22)}
+.pren span{font-size:11px;letter-spacing:.22em;color:#c99b45;border:1px solid rgba(216,171,85,.38);
+  padding:4px 11px;border-radius:20px}
+.precard h2{font:700 26px/1.35 "Songti SC",serif;color:#f4ece0;margin:14px 0 6px;letter-spacing:.04em}
+.presub{font-size:12.5px;color:#9c937f;line-height:1.75;margin-bottom:20px}
+.prelbl{font-size:11.5px;color:#c99b45;letter-spacing:.14em;margin-bottom:12px}
+.prelbl:before{content:'';display:inline-block;width:3px;height:11px;background:#d8ab55;border-radius:2px;
+  vertical-align:-1px;margin-right:7px}
+.prelist{list-style:none;padding:0;margin:0 0 22px}
+.prelist li{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;
+  border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.prelist li b{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(216,171,85,.18);
+  color:#f2d99b;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.prelist li span{font-size:13.5px;line-height:1.85;color:#ddd3c0}
 </style>
 </head>
 <body>
@@ -528,6 +546,21 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <button class="btn primary" id="runHome">返回首页</button>
       </div>
       <button class="btn ghost block" style="margin-top:9px" id="runModeBack">换个模式</button>
+    </div>
+  </section>
+
+  <!-- ============ 关卡要点卡 ============ -->
+  <section class="screen" id="scPre">
+    <div class="precard">
+      <div class="pren"><span id="preNo">第 一 关</span></div>
+      <h2 id="preTitle">——</h2>
+      <div class="presub" id="preSub"></div>
+      <div class="prelbl">开始前，先记住这三条</div>
+      <ul class="prelist" id="preList"></ul>
+      <div class="resacts">
+        <button class="btn ghost" id="preSkip">跳 过</button>
+        <button class="btn primary" id="preGo">开始答题 →</button>
+      </div>
     </div>
   </section>
 
@@ -2412,15 +2445,105 @@ function finishQuiz(timeUp){
   show('scResult');
 }
 
+
+/* ==================================================================
+   关卡要点卡（首次进入一关时，先看 30 秒）
+   ================================================================== */
+let PRE_LEVEL = null;
+function showPre(L, cb){
+  PRE_LEVEL = {L:L, cb:cb};
+  $('#preNo').textContent = '第 ' + L.no + ' 关';
+  $('#preTitle').textContent = L.name;
+  $('#preSub').textContent = L.sub || '';
+  $('#preList').innerHTML = (L.pre||[]).map(function(t,i){
+    return '<li><b>' + (i+1) + '</b><span>' + t + '</span></li>';
+  }).join('');
+  $('#preGo').onclick = function(){ SFX.tap(); runPre(); };
+  $('#preSkip').onclick = function(){ SFX.tap(); runPre(); };
+  show('scPre');
+  window.scrollTo(0,0);
+}
+function runPre(){
+  if(!PRE_LEVEL) return;
+  const job = PRE_LEVEL; PRE_LEVEL = null;
+  job.cb(job.L);
+}
+
+
+const PRE = {
+ "E1": [
+  "印＝安全感与面子；食伤＝表达与锋利。",
+  "财＝目标与结果；官杀＝规矩与压力；比劫＝同行与竞争。",
+  "看一个人做事的样子，比听他说什么准。"
+ ],
+ "E2": [
+  "印旺的人：在意评价、怕丢面子、容易自我束缚。",
+  "对他先给安全感与体面，再谈事——讲道理没用。",
+  "修法：从「记录我做成了什么」开始，学会认可自己。"
+ ],
+ "E3": [
+  "食伤＝表达与输出；伤官＝用力过猛、锋利。",
+  "带食伤型下属：给舞台、给作品、给节点，别管太细。",
+  "对伤官型同事：请他直接改一版，用作品对话，别跟他辩。"
+ ],
+ "E4": [
+  "财＝结果、目标、欲望；正财求稳，偏财敢搏。",
+  "对财旺的人：先给结论和数字，再讲过程。",
+  "对财旺的伴侣：把「陪家人」变成看得见的目标与时间表。"
+ ],
+ "E5": [
+  "官＝规矩与名分；杀＝压力与挑战，越压越强。",
+  "对官杀型上司：守规矩、给确定性、别越权。",
+  "攻坚任务派给七杀型，是物尽其用。"
+ ],
+ "E6": [
+  "比肩＝并肩、可借力；劫财＝比较、竞争。",
+  "比劫多的团队：先把分工和分账讲清楚，再谈感情。",
+  "遇到比自己强的比肩：合作，别硬比。"
+ ],
+ "E7": [
+  "年柱祖辈、月柱父母、日柱本我＋夫妻、时柱孩子。",
+  "男命：正印＝母亲、偏财＝父亲；女命看六亲图另有一套。",
+  "断事先问「这件事落在谁身上」，再看十神。"
+ ],
+ "E8": [
+  "十颗星各有一颗的修法：印学接受、食伤学落地、财学知足。",
+  "官学变通、杀学松手、比劫学合作。",
+  "修不是「去掉」，是「用对地方」。"
+ ],
+ "E9": [
+  "日元 × 天干 → 十神：看生克与阴阳定正偏。",
+  "生我者印、我生者食伤、我克者财、克我者官杀、同我者比劫。",
+  "阴阳相同为偏，阴阳不同为正（同性为偏、异性为正）。"
+ ],
+ "E10": [
+  "十神＝五行与日主的关系，不是十种人，是十种「作用」。",
+  "同性为偏、异性为正；正偏没有好坏，只是方式不同。",
+  "宫位定「落在谁身上」，十神定「是什么关系」。"
+ ],
+ "L12": [
+  "认人：看做事的样子认十神，别只看他说。",
+  "相处：给对的东西——印要安全感，财要结果，官要规矩。",
+  "断事：先定宫位，再定十神；修己：把星用对地方。"
+ ]
+};
+LEVELS.forEach(function(L){ if(PRE[L.id]) L.pre = PRE[L.id]; });
+if(PRE['L12']) BOSS.pre = PRE['L12'];
+
 function startQuizForLevel(id){
   const L = ALL_LEVELS.find(x=>x.id===id);
   if(!L) return;
   if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
-  let qs = L.pool();
-  /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
-  const prev = S.levels[L.id];
-  if(!L.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
-  startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
+  const go = function(LL){
+    let qs = LL.pool();
+    /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
+    const prev = S.levels[LL.id];
+    if(!LL.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
+    startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+  };
+  /* 第一次进这一关：先看要点卡 */
+  if(L.pre && L.pre.length && !S.levels[L.id]){ showPre(L, go); return; }
+  go(L);
 }
 
 /* ==================================================================
