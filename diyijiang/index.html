@@ -2815,6 +2815,45 @@ function djMix(list){
   return a;
 }
 
+
+/* ---------- 旺衰（得令 · 得地 · 得生 · 得助） ---------- */
+const WS_SHENG = {木:'火', 火:'土', 土:'金', 金:'水', 水:'木'};
+const WS_KE    = {木:'土', 土:'水', 水:'火', 火:'金', 金:'木'};
+function wsRel(me, other){
+  if(me === other) return '同我';
+  if(WS_SHENG[other] === me) return '生我';
+  if(WS_SHENG[me] === other) return '我生';
+  if(WS_KE[me] === other) return '我克';
+  if(WS_KE[other] === me) return '克我';
+  return '';
+}
+function wangShuai(r){
+  const dg = r.day[0], me = DJ_WX[dg];
+  const yueWx = ZMAP[r.month[1]].wx;
+  const relYue = wsRel(me, yueWx);
+  const S_YUE = {'同我':3, '生我':2, '我生':-1, '我克':-2, '克我':-3};
+  let score = S_YUE[relYue] || 0;
+  const zhiItems = [], ganItems = [];
+  [['年', r.year[1]], ['日', r.day[1]], ['时', r.hour[1]]].forEach(function(x){
+    const rel = wsRel(me, ZMAP[x[1]].wx);
+    const w = {'同我':1, '生我':0.5, '我生':0, '我克':-0.5, '克我':-1}[rel] || 0;
+    score += w; zhiItems.push({pos:x[0], zhi:x[1], rel:rel});
+  });
+  [['年', r.year[0]], ['月', r.month[0]], ['时', r.hour[0]]].forEach(function(x){
+    const rel = wsRel(me, DJ_WX[x[1]]);
+    const w = {'同我':1, '生我':0.8, '我生':0, '我克':-0.4, '克我':-0.6}[rel] || 0;
+    score += w; ganItems.push({pos:x[0], gan:x[1], rel:rel});
+  });
+  score = Math.round(score * 10) / 10;
+  let level, note;
+  if(score >= 3.5){ level = '身强'; note = '本气有力，能扛财官；但要防过刚，得给个出口。'; }
+  else if(score >= 1){ level = '身强'; note = '有根有助，做事有底气，宜多担事。'; }
+  else if(score > -1){ level = '中和'; note = '不偏不倚，看大运流年往哪边走。'; }
+  else if(score > -3.5){ level = '身弱'; note = '根基略薄，遇事先补人、借力，别硬扛。'; }
+  else { level = '身弱'; note = '克泄太重，最忌单打独斗；先补印与比劫。'; }
+  return {score:score, level:level, note:note, relYue:relYue, yueWx:yueWx, zhiItems:zhiItems, ganItems:ganItems};
+}
+
 let DJ = null;
 function djStart(){
   const r = ppPaipan(PP_ST.y, PP_ST.m, PP_ST.d, PP_ST.h, PP_ST.mi);
@@ -2829,6 +2868,11 @@ function djStart(){
     return zx === wx || zx === DJ_SHENG[wx];
   });
   const helped = helpGan || helpZhi;
+  const ws = wangShuai(r);
+  const wsLine = '得令：月支「' + r.month[1] + '」属' + ws.yueWx + '，对日元是「' + ws.relYue + '」<br>'
+    + '得地：' + ws.zhiItems.map(function(x){ return x.pos + x.zhi + '（' + x.rel + '）'; }).join('　') + '<br>'
+    + '得生 / 得助：' + ws.ganItems.map(function(x){ return x.gan + '（' + x.rel + '）'; }).join('　')
+    + '<br>综合：' + (ws.score > 0 ? '+' : '') + ws.score + ' 分';
 
   const steps = [
     { q: '第 1 步 · 定本我：这个人的日柱天干是哪个？',
@@ -2843,7 +2887,10 @@ function djStart(){
     { q: '第 4 步 · 看地支：日支「' + dz + '」与时支「' + hz + '」，是什么关系？',
       opts: ['合','冲','无关'], ans: zhiRel,
       exp: '六合：子丑、寅亥、午未、巳申、辰酉、卯戌；六冲：子午、丑未、寅申、卯酉、辰戌、巳亥。' },
-    { q: '第 5 步 · 下结论：这个局的人，最像下面哪一段？',
+    { q: '第 5 步 · 看旺衰：这个局，日元是身强还是身弱？<br><small style="color:#9c937f;font-size:11.5px;line-height:1.9">' + wsLine + '</small>',
+      opts: ['身强', '中和', '身弱'], ans: ws.level,
+      exp: ws.level + '（' + ws.score + ' 分）——' + ws.note },
+    { q: '第 6 步 · 下结论：这个局的人，最像下面哪一段？',
       opts: djMix([
         GAN_INFO[dg].yang.slice(0, 34),
         GAN_INFO[djPick(DJ_GI, dg, 1)[0]].yang.slice(0, 34),
@@ -2854,7 +2901,7 @@ function djStart(){
 
   DJ = {date: {y:PP_ST.y, m:PP_ST.m, d:PP_ST.d, h:PP_ST.h, mi:PP_ST.mi},
         res: r, steps: steps, step: 0, wrong: 0, done: false,
-        ganRel: ganRel, zhiRel: zhiRel, helped: helped};
+        ganRel: ganRel, zhiRel: zhiRel, helped: helped, ws: ws};
 }
 
 function djReport(){
@@ -2867,10 +2914,12 @@ function djReport(){
   const line3 = z === '合' ? '与孩子：日支与时支相合，亲近，能待在一处。'
              : z === '冲' ? '与孩子：日支与时支相冲，容易起冲突——逢冲论合，先想清楚要什么。'
              : '与孩子：日支与时支无直接关系，各管各的。';
-  const line4 = DJ.helped
-      ? '强弱：本局对「我」有生助，做事有底气——但要留意过刚易折。'
-      : '强弱：本局对「我」的帮扶不多，遇事多找人搭把手，别硬扛。';
-  return [line1, line2, line3, line4];
+  const line4 = '旺衰：' + DJ.ws.level + '（' + DJ.ws.score + ' 分）——' + DJ.ws.note;
+  const line5 = '建议：' + (DJ.ws.level === '身弱'
+      ? '先补根——靠人、靠专业、靠伙伴，别一个人硬扛。'
+      : DJ.ws.level === '身强' ? '找出口——把力气使在作品和结果上，别只在原地打转。'
+      : '顺势而为，看大运流年往哪边推。');
+  return [line1, line2, line3, line4, line5];
 }
 
 function djHtml(){
@@ -2889,7 +2938,7 @@ function djHtml(){
   if(DJ.done){
     h += '<div style="padding:14px;border-radius:14px;background:rgba(216,171,85,.09);border:1px solid rgba(216,171,85,.26);margin-bottom:12px">'
       + '<div style="font-size:12px;color:#c99b45;letter-spacing:.1em;margin-bottom:9px">读 局 报 告　'
-      + (DJ.wrong === 0 ? '<span style="color:#8fd5bf">五步全对</span>' : '<span style="color:#e8c88a">错了 ' + DJ.wrong + ' 步</span>')
+      + (DJ.wrong === 0 ? '<span style="color:#8fd5bf">六步全对</span>' : '<span style="color:#e8c88a">错了 ' + DJ.wrong + ' 步</span>')
       + '</div>'
       + djReport().map(function(t){ return '<div style="font-size:12px;line-height:1.9;color:#ddd3c0;margin-bottom:5px">· ' + t + '</div>'; }).join('')
       + '</div>'
