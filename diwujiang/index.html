@@ -428,6 +428,24 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 #btnRun{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700;
   box-shadow:0 10px 24px -10px rgba(216,171,85,.85),inset 0 1px 0 rgba(255,255,255,.45)}
 #btnRun:active{transform:scale(.985)}
+
+/* ===== 关卡要点卡 ===== */
+.precard{padding:26px 18px 22px;border-radius:22px;margin-top:8px;
+  background:linear-gradient(170deg,rgba(255,252,244,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(216,171,85,.22)}
+.pren span{font-size:11px;letter-spacing:.22em;color:#c99b45;border:1px solid rgba(216,171,85,.38);
+  padding:4px 11px;border-radius:20px}
+.precard h2{font:700 26px/1.35 "Songti SC",serif;color:#f4ece0;margin:14px 0 6px;letter-spacing:.04em}
+.presub{font-size:12.5px;color:#9c937f;line-height:1.75;margin-bottom:20px}
+.prelbl{font-size:11.5px;color:#c99b45;letter-spacing:.14em;margin-bottom:12px}
+.prelbl:before{content:'';display:inline-block;width:3px;height:11px;background:#d8ab55;border-radius:2px;
+  vertical-align:-1px;margin-right:7px}
+.prelist{list-style:none;padding:0;margin:0 0 22px}
+.prelist li{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;
+  border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.prelist li b{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(216,171,85,.18);
+  color:#f2d99b;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.prelist li span{font-size:13.5px;line-height:1.85;color:#ddd3c0}
 </style>
 </head>
 <body>
@@ -528,6 +546,21 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <button class="btn primary" id="runHome">返回首页</button>
       </div>
       <button class="btn ghost block" style="margin-top:9px" id="runModeBack">换个模式</button>
+    </div>
+  </section>
+
+  <!-- ============ 关卡要点卡 ============ -->
+  <section class="screen" id="scPre">
+    <div class="precard">
+      <div class="pren"><span id="preNo">第 一 关</span></div>
+      <h2 id="preTitle">——</h2>
+      <div class="presub" id="preSub"></div>
+      <div class="prelbl">开始前，先记住这三条</div>
+      <ul class="prelist" id="preList"></ul>
+      <div class="resacts">
+        <button class="btn ghost" id="preSkip">跳 过</button>
+        <button class="btn primary" id="preGo">开始答题 →</button>
+      </div>
     </div>
   </section>
 
@@ -1899,15 +1932,100 @@ function finishQuiz(timeUp){
   show('scResult');
 }
 
+
+/* ==================================================================
+   关卡要点卡（首次进入一关时，先看 30 秒）
+   ================================================================== */
+let PRE_LEVEL = null;
+function showPre(L, cb){
+  PRE_LEVEL = {L:L, cb:cb};
+  $('#preNo').textContent = '第 ' + L.no + ' 关';
+  $('#preTitle').textContent = L.name;
+  $('#preSub').textContent = L.sub || '';
+  $('#preList').innerHTML = (L.pre||[]).map(function(t,i){
+    return '<li><b>' + (i+1) + '</b><span>' + t + '</span></li>';
+  }).join('');
+  $('#preGo').onclick = function(){ SFX.tap(); runPre(); };
+  $('#preSkip').onclick = function(){ SFX.tap(); runPre(); };
+  show('scPre');
+  window.scrollTo(0,0);
+}
+function runPre(){
+  if(!PRE_LEVEL) return;
+  const job = PRE_LEVEL; PRE_LEVEL = null;
+  job.cb(job.L);
+}
+
+
+const PRE = {
+ "H1": [
+  "三合局：不同阶层、共同使命——将星定方向、干部做管理、群众做执行。",
+  "将星四条：气专、中正、静定、性阴（先做再说）。",
+  "选对人比做对事更重要；效率是六合的千倍级。"
+ ],
+ "H2": [
+  "申子辰合水、亥卯未合木、寅午戌合火、巳酉丑合金。",
+  "寅午戌＝社会名流（造梦）；亥卯未＝劳动人民（渠道与连锁）。",
+  "巳酉丑＝核心竞争力；申子辰＝闷声发大财。"
+ ],
+ "H3": [
+  "寅午戌：时间轴、讲未来、虚的。",
+  "亥卯未：市场占有率、大众化；巳酉丑：空间轴、讲现在、具化。",
+  "申子辰：解决别人解决不了的问题。"
+ ],
+ "H4": [
+  "三会：同一类人、共同兴趣（行业协会、车友会）。",
+  "组织松散、平级推动、干部最重要；周期 3 年。",
+  "三合看使命，三会看背景与兴趣。"
+ ],
+ "H5": [
+  "寅卯辰会木（春·东）：拓展、扩张；寅最重要。",
+  "巳午未会火（夏·南）：文化、服务、展现。",
+  "申酉戌会金（秋·西）：革新、科技；亥子丑会水（冬·北）：模式、脱困。"
+ ],
+ "H6": [
+  "生地半合（干部＋将星）：寅午、巳酉、亥卯、申子。",
+  "墓地半合（将星＋群众）：午戌、酉丑、卯未、子辰。",
+  "拱合（干部＋群众）：寅戌、巳丑、亥未、申辰——能拱不能成局。"
+ ],
+ "H7": [
+  "三字齐全、同季度＝三会；三字互补成球面＝三合。",
+  "两字看组合：谁是将星、谁是干部、谁是群众。",
+  "凑不齐就看半合或拱合，别硬套三合。"
+ ],
+ "H8": [
+  "得令（月支）最有力，其次得地、得生、得助。",
+  "四项都从「本我天干」出发。",
+  "土日元得令＝巳午未月加戌月。"
+ ],
+ "H9": [
+  "三合＝不同阶层为使命；三会＝同类人因兴趣。",
+  "半合：将星＋群众＝墓地，干部＋将星＝生地，干部＋群众＝拱合。",
+  "成就与有没有合局无关——局只是形式。"
+ ],
+ "HZ": [
+  "三合搭班子：将星定方向、干部做管理、群众做执行。",
+  "四个局：申子辰水、亥卯未木、寅午戌火、巳酉丑金。",
+  "半合看组合，旺衰看四得。"
+ ]
+};
+LEVELS.forEach(function(L){ if(PRE[L.id]) L.pre = PRE[L.id]; });
+if(PRE['HZ']) BOSS.pre = PRE['HZ'];
+
 function startQuizForLevel(id){
   const L = ALL_LEVELS.find(x=>x.id===id);
   if(!L) return;
   if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
-  let qs = L.pool();
-  /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
-  const prev = S.levels[L.id];
-  if(!L.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
-  startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
+  const go = function(LL){
+    let qs = LL.pool();
+    /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
+    const prev = S.levels[LL.id];
+    if(!LL.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
+    startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+  };
+  /* 第一次进这一关：先看要点卡 */
+  if(L.pre && L.pre.length && !S.levels[L.id]){ showPre(L, go); return; }
+  go(L);
 }
 
 /* ==================================================================
