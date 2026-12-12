@@ -3315,6 +3315,20 @@ function boot(){
     }
   });
 }
+
+/* ---------- 深链：?l=关卡ID 直接进那关 ---------- */
+(function(){
+  var m = (location.search || '').match(/[?&]l=([A-Za-z0-9]+)/);
+  if(!m) return;
+  var L = null;
+  for(var i=0;i<ALL_LEVELS.length;i++){ if(ALL_LEVELS[i].id === m[1]){ L = ALL_LEVELS[i]; break; } }
+  if(!L) return;
+  setTimeout(function(){
+    if(unlocked(L.id)){ startQuizForLevel(L.id); }
+    else { go('home'); toast('「' + L.name + '」还没解锁，先过前面的关'); }
+  }, 360);
+})();
+
 boot();
 </script>
 </body>
