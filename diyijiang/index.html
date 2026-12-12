@@ -458,6 +458,8 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 .ppk{font-size:10.5px;color:#8d8676;letter-spacing:.12em;margin-bottom:7px}
 .ppv{font:700 22px/1 "Songti SC",serif;color:#f2d99b;letter-spacing:.04em}
 .ppp{font-size:10px;color:#7d7462;margin-top:7px}
+
+.djopt{white-space:normal;word-break:break-word}
 </style>
 </head>
 <body>
@@ -2775,6 +2777,145 @@ function ppPaipan(y, m, d, h, mi){
 
 
 
+
+/* ---------- 读局向导 ---------- */
+const DJ_GI = '甲乙丙丁戊己庚辛壬癸';
+const DJ_ZI = '子丑寅卯辰巳午未申酉戌亥';
+const DJ_GAN_HE = ['甲己','乙庚','丙辛','丁壬','戊癸'];
+const DJ_GAN_CH = ['甲庚','乙辛','壬丙','癸丁'];
+const DJ_ZHI_HE = ['子丑','寅亥','午未','巳申','辰酉','卯戌'];
+const DJ_ZHI_CH = ['子午','丑未','寅申','卯酉','辰戌','巳亥'];
+const DJ_WX = {甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'};
+const DJ_SHENG = {木:'火',火:'土',土:'金',金:'水',水:'木'};
+function djKey(a, b, order){
+  const i = order.indexOf(a), j = order.indexOf(b);
+  return i < j ? a+b : b+a;
+}
+function djRelGan(a, b){
+  const k = djKey(a, b, DJ_GI);
+  if(DJ_GAN_HE.some(function(p){ return djKey(p[0],p[1],DJ_GI) === k; })) return '合';
+  if(DJ_GAN_CH.some(function(p){ return djKey(p[0],p[1],DJ_GI) === k; })) return '冲';
+  return '无关';
+}
+function djRelZhi(a, b){
+  const k = djKey(a, b, DJ_ZI);
+  if(DJ_ZHI_HE.some(function(p){ return djKey(p[0],p[1],DJ_ZI) === k; })) return '合';
+  if(DJ_ZHI_CH.some(function(p){ return djKey(p[0],p[1],DJ_ZI) === k; })) return '冲';
+  return '无关';
+}
+function djPick(arr, exclude, n){
+  const src = Array.isArray(arr) ? arr : String(arr).split('');
+  const pool = src.filter(function(x){ return x !== exclude; });
+  for(let i = pool.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); const t = pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  return pool.slice(0, n);
+}
+function djMix(list){
+  const a = list.slice();
+  for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+let DJ = null;
+function djStart(){
+  const r = ppPaipan(PP_ST.y, PP_ST.m, PP_ST.d, PP_ST.h, PP_ST.mi);
+  const dg = r.day[0], yg = r.year[0], dz = r.day[1], hz = r.hour[1];
+  const ganRel = djRelGan(yg, dg);
+  const zhiRel = djRelZhi(dz, hz);
+  const others = [r.year[0], r.month[0], r.hour[0]];
+  const wx = DJ_WX[dg];
+  const helpGan = others.some(function(g){ return g === dg || DJ_WX[g] === DJ_SHENG[wx]; });
+  const helpZhi = [r.year[1], r.month[1], r.hour[1]].some(function(z){
+    const zx = {'子':'水','丑':'土','寅':'木','卯':'木','辰':'土','巳':'火','午':'火','未':'土','申':'金','酉':'金','戌':'土','亥':'水'}[z];
+    return zx === wx || zx === DJ_SHENG[wx];
+  });
+  const helped = helpGan || helpZhi;
+
+  const steps = [
+    { q: '第 1 步 · 定本我：这个人的日柱天干是哪个？',
+      opts: djMix([dg].concat(djPick(DJ_GI, dg, 3))), ans: dg,
+      exp: dg + '（' + DJ_WX[dg] + '）：' + GAN_INFO[dg].yang },
+    { q: '第 2 步 · 定宫位：这个人的「夫妻」看哪一柱？',
+      opts: ['年柱','月柱','日柱','时柱'], ans: '日柱',
+      exp: '年＝祖辈，月＝父母，日＝本我·夫妻，时＝孩子。' },
+    { q: '第 3 步 · 看天干：年干「' + yg + '」与日干「' + dg + '」，是什么关系？',
+      opts: ['合','冲','无关'], ans: ganRel,
+      exp: '天干五合：甲己、乙庚、丙辛、丁壬、戊癸；天干四冲：甲庚、乙辛、壬丙、癸丁。' },
+    { q: '第 4 步 · 看地支：日支「' + dz + '」与时支「' + hz + '」，是什么关系？',
+      opts: ['合','冲','无关'], ans: zhiRel,
+      exp: '六合：子丑、寅亥、午未、巳申、辰酉、卯戌；六冲：子午、丑未、寅申、卯酉、辰戌、巳亥。' },
+    { q: '第 5 步 · 下结论：这个局的人，最像下面哪一段？',
+      opts: djMix([
+        GAN_INFO[dg].yang.slice(0, 34),
+        GAN_INFO[djPick(DJ_GI, dg, 1)[0]].yang.slice(0, 34),
+        GAN_INFO[djPick(DJ_GI, dg, 2)[1]].yang.slice(0, 34)
+      ]), ans: GAN_INFO[dg].yang.slice(0, 34),
+      exp: '日干是' + dg + '，所以最像「' + GAN_INFO[dg].yang.slice(0, 18) + '…」这一段。' }
+  ];
+
+  DJ = {date: {y:PP_ST.y, m:PP_ST.m, d:PP_ST.d, h:PP_ST.h, mi:PP_ST.mi},
+        res: r, steps: steps, step: 0, wrong: 0, done: false,
+        ganRel: ganRel, zhiRel: zhiRel, helped: helped};
+}
+
+function djReport(){
+  const r = DJ.res, dg = r.day[0], info = GAN_INFO[dg];
+  const g = DJ.ganRel, z = DJ.zhiRel;
+  const line1 = '本我：' + dg + DJ_WX[dg] + '（' + info.yy + '）——' + info.yang.split('、').slice(0,4).join('、');
+  const line2 = g === '合' ? '与长辈：年干与日干相合，缘分深，容易得到庇护。'
+             : g === '冲' ? '与长辈：年干与日干相冲，容易顶牛——少争对错，多给面子。'
+             : '与长辈：年干与日干无直接关系，各有各的路，不必强求。';
+  const line3 = z === '合' ? '与孩子：日支与时支相合，亲近，能待在一处。'
+             : z === '冲' ? '与孩子：日支与时支相冲，容易起冲突——逢冲论合，先想清楚要什么。'
+             : '与孩子：日支与时支无直接关系，各管各的。';
+  const line4 = DJ.helped
+      ? '强弱：本局对「我」有生助，做事有底气——但要留意过刚易折。'
+      : '强弱：本局对「我」的帮扶不多，遇事多找人搭把手，别硬扛。';
+  return [line1, line2, line3, line4];
+}
+
+function djHtml(){
+  let h = '<div class="toolbox" id="djBox"><h4><s></s>读局向导 · 用排盘台的生日，一步步读</h4>';
+  if(!DJ){
+    h += '<p style="font-size:11.5px;color:#8d8676;line-height:1.8;margin:0 0 12px">'
+      + '五步：定本我 → 定宫位 → 看天干 → 看地支 → 下结论。走完给出一份读局报告。</p>'
+      + '<button class="btn primary block" id="djStart">开始读局 →</button></div>';
+    return h;
+  }
+  const d = DJ.date;
+  h += '<div style="font-size:12px;color:#a9a08d;margin-bottom:10px">这个局：'
+    + '<b style="color:#f2d99b">' + DJ.res.year + ' · ' + DJ.res.month + ' · ' + DJ.res.day + ' · ' + DJ.res.hour + '</b>'
+    + '<span style="color:#7d7462">（' + d.y + '-' + d.m + '-' + d.d + ' ' + d.h + ':' + (d.mi<10?'0':'') + d.mi + '）</span></div>';
+
+  if(DJ.done){
+    h += '<div style="padding:14px;border-radius:14px;background:rgba(216,171,85,.09);border:1px solid rgba(216,171,85,.26);margin-bottom:12px">'
+      + '<div style="font-size:12px;color:#c99b45;letter-spacing:.1em;margin-bottom:9px">读 局 报 告　'
+      + (DJ.wrong === 0 ? '<span style="color:#8fd5bf">五步全对</span>' : '<span style="color:#e8c88a">错了 ' + DJ.wrong + ' 步</span>')
+      + '</div>'
+      + djReport().map(function(t){ return '<div style="font-size:12px;line-height:1.9;color:#ddd3c0;margin-bottom:5px">· ' + t + '</div>'; }).join('')
+      + '</div>'
+      + '<button class="btn primary block" id="djAgain">再读一个局 →</button></div>';
+    return h;
+  }
+
+  const st = DJ.steps[DJ.step];
+  h += '<div style="font-size:11px;color:#c99b45;letter-spacing:.1em;margin-bottom:8px">第 '
+    + (DJ.step+1) + ' / ' + DJ.steps.length + ' 步</div>'
+    + '<div style="font-size:13.5px;line-height:1.8;color:#ece4d4;margin-bottom:12px">' + st.q + '</div>'
+    + '<div style="display:grid;grid-template-columns:1fr;gap:8px">';
+  st.opts.forEach(function(o){
+    h += '<button class="btn ghost djopt" data-v="' + o.replace(/"/g, '&quot;') + '" style="justify-content:flex-start;text-align:left;font-size:12.5px;line-height:1.7;padding:12px 14px">' + o + '</button>';
+  });
+  h += '</div></div>';
+  return h;
+}
+
+function djAnswer(v){
+  const st = DJ.steps[DJ.step];
+  if(v !== st.ans) DJ.wrong++;
+  DJ.step++;
+  if(DJ.step >= DJ.steps.length) DJ.done = true;
+}
+
 /* ---------- 排盘练习 ---------- */
 let PP_D = null;
 function ppNewDrill(){
@@ -2990,6 +3131,7 @@ function renderTool(){
      + '<p style="font-size:11px;color:#8d8676;margin:8px 0 0;line-height:1.7">打卡六项：阴阳 · 相生相克 · 五行方位身体颜色 · 十天干 · 五合沟通 · 自己的档案。</p></div>';
 
   h += ppDrillHtml();
+  h += djHtml();
   $('#toolBody').innerHTML = h;
   bindTool();
 }
@@ -3001,6 +3143,13 @@ function bindTool(){
     PP_ST = {y: v('ppY',1990), m: v('ppM',6), d: v('ppD',15), h: v('ppH',8), mi: v('ppMi',30)};
     SFX.tap(); renderTool();
   };
+  const djs = $('#djStart');
+  if(djs) djs.onclick = function(){ djStart(); SFX.tap(); renderTool(); };
+  const dja = $('#djAgain');
+  if(dja) dja.onclick = function(){ djStart(); SFX.tap(); renderTool(); };
+  document.querySelectorAll('.djopt').forEach(function(b){
+    b.onclick = function(){ djAnswer(b.dataset.v); SFX.tap(); renderTool(); };
+  });
   const nx = $('#ppNext');
   if(nx) nx.onclick = function(){ ppNewDrill(); SFX.tap(); renderTool(); };
   document.querySelectorAll('.ppopt').forEach(function(b){
