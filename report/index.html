@@ -7,37 +7,48 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#12110f;color:#e9e2d2;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  line-height:1.6;padding-bottom:40px;background-image:radial-gradient(120% 60% at 50% 0%,rgba(120,52,28,.35),transparent 60%),
-  radial-gradient(90% 50% at 10% 100%,rgba(30,74,62,.28),transparent 60%)}
-.wrap{max-width:600px;margin:0 auto;padding:0 16px}
-header{padding:32px 0 8px}
-h1{font:700 28px/1.3 "Songti SC",serif;letter-spacing:.06em;margin:0 0 8px;color:#f6efe0}
+  line-height:1.6;padding-bottom:44px;background-image:radial-gradient(120% 55% at 50% 0%,rgba(120,52,28,.32),transparent 60%),
+  radial-gradient(90% 45% at 8% 100%,rgba(30,74,62,.26),transparent 60%)}
+.wrap{max-width:620px;margin:0 auto;padding:0 15px}
+header{padding:30px 0 6px}
+h1{font:700 27px/1.3 "Songti SC",serif;letter-spacing:.06em;margin:0 0 7px;color:#f6efe0}
 .sub{font-size:12.5px;color:#9c9280}
-.big{display:flex;gap:8px;margin:18px 0 6px}
-.big div{flex:1;text-align:center;padding:14px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
-.big b{display:block;font:700 24px/1.2 "Songti SC",serif;color:#f2d99b}
+.big{display:flex;gap:8px;margin:16px 0 8px}
+.big div{flex:1;text-align:center;padding:13px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.big b{display:block;font:700 23px/1.2 "Songti SC",serif;color:#f2d99b}
 .big span{font-size:10.5px;color:#8d8676}
-.lec{margin:12px 0;padding:14px 15px;border-radius:16px;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07);
-  text-decoration:none;color:inherit;display:block}
-.lec .top{display:flex;align-items:center;gap:10px}
-.lec .no{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+.lec{margin:14px 0 0;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.lhead{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+.lno{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
   font:700 15px/1 "Songti SC",serif;color:#fff3e2;background:linear-gradient(160deg,#b4452e,#8d2f1f)}
-.lec .nm{font:700 15px/1.3 "Songti SC",serif;color:#f4ecd8}
-.lec .pc{margin-left:auto;font:700 17px/1 "Songti SC",serif;color:#f2d99b}
-.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin:10px 0 8px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#4f9d8a,#8fd5bf);transition:width .6s}
-.bar.low i{background:linear-gradient(90deg,#8d5a2f,#d8ab55)}
-.meta{display:flex;gap:12px;font-size:11px;color:#8d8676}
-.meta b{color:#a9a08d;font-weight:600}
-.empty{padding:30px 18px;text-align:center;border-radius:16px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);margin:20px 0}
-.empty b{display:block;font:700 16px/1.5 "Songti SC",serif;color:#e7dcc4;margin-bottom:8px}
-.empty p{font-size:12px;color:#8d8676;margin:0 0 14px}
-.btn{display:inline-block;padding:11px 18px;border-radius:11px;text-decoration:none;font-size:13px;
-  background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700}
-.tip{margin:18px 0 6px;padding:12px 14px;border-radius:13px;background:rgba(216,171,85,.09);border:1px solid rgba(216,171,85,.26);
+.lnm{font:700 15px/1.3 "Songti SC",serif;color:#f4ecd8}
+.lsub{font-size:10.5px;color:#7d7462;display:block;margin-top:1px}
+.lpc{margin-left:auto;font:700 16px/1 "Songti SC",serif;color:#f2d99b}
+.chev{color:#7d7462;font-size:11px;transition:transform .2s;margin-left:4px}
+.lec.open .chev{transform:rotate(90deg)}
+.lbar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin:0 14px 12px;overflow:hidden}
+.lbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#4f9d8a,#8fd5bf)}
+.lbody{display:none;padding:0 10px 10px}
+.lec.open .lbody{display:block}
+.lv{display:flex;align-items:center;gap:9px;padding:8px 8px;border-radius:10px;text-decoration:none;color:inherit}
+.lv:active{background:rgba(255,255,255,.05)}
+.lv .no{width:22px;flex:0 0 22px;text-align:center;font:700 12px/1 "Songti SC",serif;color:#b98d3f}
+.lv .nm{flex:1;min-width:0;font-size:13px;color:#ddd3c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv .bar{width:64px;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;flex:0 0 64px}
+.lv .bar i{display:block;height:100%;background:linear-gradient(90deg,#4f9d8a,#8fd5bf)}
+.lv .bar.low i{background:linear-gradient(90deg,#8d5a2f,#d8ab55)}
+.lv .pc{width:38px;text-align:right;font-size:11.5px;color:#a9a08d;font-variant-numeric:tabular-nums}
+.lv.done .pc{color:#8fd5bf}
+.weak{margin:20px 0 0;padding:13px 14px;border-radius:14px;background:rgba(216,171,85,.08);border:1px solid rgba(216,171,85,.24)}
+.weak h4{margin:0 0 9px;font:700 13px/1.4 "Songti SC",serif;color:#f2d99b;letter-spacing:.05em}
+.weakit{display:flex;justify-content:space-between;font-size:11.5px;line-height:2;color:#b3aa96}
+.weakit b{color:#e0c48a;font-weight:600}
+.tip{margin:18px 0 0;padding:13px 14px;border-radius:14px;background:rgba(216,171,85,.08);border:1px solid rgba(216,171,85,.24);
   font-size:12px;line-height:1.85;color:#ddd3c0}
 .tip b{color:#f2d99b}
-footer{margin:26px 0 0;text-align:center;font-size:11px;color:#6f6757}
+.btn{display:inline-block;padding:10px 16px;border-radius:11px;text-decoration:none;font-size:12.5px;margin-top:10px;
+  background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700}
+footer{margin:24px 0 0;text-align:center;font-size:11px;color:#6f6757}
 footer a{color:#c99b45;text-decoration:none}
 </style>
 </head>
@@ -45,74 +56,92 @@ footer a{color:#c99b45;text-decoration:none}
 <div class="wrap">
 <header>
   <h1>学习档案</h1>
-  <div class="sub" id="sub">读取本机存档 · 只存在你自己的手机上</div>
+  <div class="sub" id="sub">每一讲、每一关的掌握度 · 数据只存在本机</div>
+  <div class="big">
+    <div><b id="mAll">0%</b><span>总掌握度</span></div>
+    <div><b id="mTag">0</b><span>精通知识点</span></div>
+    <div><b id="mWrong">0</b><span>待复习错题</span></div>
+  </div>
 </header>
-<div class="big">
-  <div><b id="mAll">0%</b><span>总掌握度</span></div>
-  <div><b id="mTag">0</b><span>精通知识点</span></div>
-  <div><b id="mWrong">0</b><span>待复习错题</span></div>
-</div>
 <div id="list"></div>
 <div id="advice"></div>
 <footer><a href="../">← 回总目录</a>　·　<a href="../quanlan/">全部关卡</a></footer>
 </div>
 <script>
-const LECS = [{"num": "一", "name": "阴阳五行", "key": "sx_l1_v1", "url": "diyijiang", "lv": 9, "tg": 23}, {"num": "二", "name": "十二地支", "key": "sx_l2_v1", "url": "dierjiang", "lv": 9, "tg": 10}, {"num": "三", "name": "六合六冲", "key": "sx_l3_v1", "url": "disanjiang", "lv": 9, "tg": 9}, {"num": "四", "name": "六穿", "key": "sx_l4_v1", "url": "disijiang", "lv": 10, "tg": 10}, {"num": "五", "name": "三合三会", "key": "sx_l5_v1", "url": "diwujiang", "lv": 9, "tg": 9}, {"num": "六", "name": "十神六亲", "key": "sx_l6_v1", "url": "diliuke", "lv": 10, "tg": 41}];
-function read(key){
-  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
-}
-function stat(S, tg){
-  if(!S) return null;
-  const tags = S.tags || {};
-  let sum = 0, cnt = 0, mast = 0;
-  for(const k in tags){ const m = tags[k] && tags[k].m || 0; sum += m; cnt++; if(m >= 90) mast++; }
-  const lv = S.levels || {};
-  let stars = 0; for(const k in lv){ stars += (lv[k].stars || 0); }
-  return { pct: cnt ? Math.round(sum/cnt) : 0, mast: mast, tg: tg, stars: stars,
-           wrong: (S.wrong || []).length, played: !!cnt };
-}
-let totalPctSum = 0, totalTg = 0, totalMast = 0, totalWrong = 0, worst = null;
-let html = '';
-LECS.forEach(function(L){
-  const st = stat(read(L.key), L.tg);
-  const pct = st ? st.pct : 0;
-  totalPctSum += pct * L.tg; totalTg += L.tg;
-  if(st){ totalMast += st.mast; totalWrong += st.wrong; }
-  if(st && st.played){ started++; if(!worst || pct < worst.pct) worst = {name: L.name, pct: pct, url: L.url}; }
-  html += '<a class="lec" href="../' + L.url + '/">'
-    + '<div class="top"><div class="no">' + L.num + '</div><div class="nm">' + L.name + '</div>'
-    + '<div class="pc">' + pct + '%</div></div>'
-    + '<div class="bar' + (pct < 60 ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div>'
-    + '<div class="meta"><span>精通 <b>' + (st ? st.mast : 0) + '</b>/' + L.tg + '</span>'
-    + '<span>星 <b>' + (st ? st.stars : 0) + '</b>/' + ((L.lv + 1) * 3) + '</span>'
-    + '<span>错题 <b>' + (st ? st.wrong : 0) + '</b></span></div></a>';
+const DATA = [{"levels":[{"id":"C1","no":"壹","name":"识人·木火","tags":["gan.yy","gan.mu","gan.huo"]},{"id":"C2","no":"贰","name":"识人·土金水","tags":["gan.tu","gan.jin","gan.shui","gan.yy"]},{"id":"C3","no":"叁","name":"相处·五合","tags":["he.pairs","he.talk"]},{"id":"C4","no":"肆","name":"相处·四冲","tags":["chong.si","chong.xiu"]},{"id":"C5","no":"伍","name":"读局·时间局","tags":["ju.zhu","ju.gong","lun.bu"]},{"id":"C6","no":"陆","name":"用人·看公司派活","tags":["gan.mu","gan.jin","gan.shui","he.talk","gan.tu","wc.map","gan.huo"]},{"id":"C7","no":"柒","name":"修己·六型与阴阳","tags":["gz.bie","yy.gs","sk.sheng","sk.ke","yy.tong","lun.bu","yy.ding"]},{"id":"C8","no":"捌","name":"地基·阴阳五行（够用就行）","tags":["zg.xin","zg.dao","sk.sheng","sk.ke"]},{"id":"C9","no":"玖","name":"论局·做自己的档案","tags":["lun.bu"]}],"boss":{"id":"AB","no":"终","name":"总考·通关","tags":["zg.xin","zg.lai","zg.dao","yy.ding","yy.tong","yy.gs","sk.sheng","sk.ke","sk.yong","wc.map","gan.yy","gan.mu","gan.huo","gan.tu","gan.jin","gan.shui","ju.zhu","ju.gong","he.pairs","he.talk","chong.si","chong.xiu","lun.bu"]},"tags":{"zg.xin":{"g":"总纲","n":"心法·理法·技法"},"zg.lai":{"g":"总纲","n":"五行的来历"},"zg.dao":{"g":"总纲","n":"天人合一与导航仪"},"yy.ding":{"g":"阴阳","n":"阳从气·阴从势"},"yy.tong":{"g":"阴阳","n":"阴阳同在·阴阳转换"},"yy.gs":{"g":"阴阳","n":"万能公式：先阳后阴再阳"},"sk.sheng":{"g":"生克","n":"何为生：给予与时机"},"sk.ke":{"g":"生克","n":"何为克：管制与奇正"},"sk.yong":{"g":"生克","n":"相生相克的三处用法"},"wc.map":{"g":"五常","n":"五常·五季·五方·五商"},"gan.yy":{"g":"天干","n":"十天干的阴阳"},"gan.mu":{"g":"天干","n":"甲木与乙木"},"gan.huo":{"g":"天干","n":"丙火与丁火"},"gan.tu":{"g":"天干","n":"戊土与己土"},"gan.jin":{"g":"天干","n":"庚金与辛金"},"gan.shui":{"g":"天干","n":"壬水与癸水"},"ju.zhu":{"g":"时间局","n":"四柱·内外盘"},"ju.gong":{"g":"时间局","n":"宫位与六亲"},"he.pairs":{"g":"五合","n":"五合配对与名号"},"he.talk":{"g":"五合","n":"与各类人的沟通要点"},"chong.si":{"g":"四冲","n":"四冲是什么"},"chong.xiu":{"g":"四冲","n":"冲战怎么修"},"lun.bu":{"g":"论局","n":"论局六步·打卡"}},"num":"一","title":"阴阳五行","url":"diyijiang","key":"sx_l1_v1"},{"levels":[{"id":"D1","no":"壹","name":"识人·十干","tags":["gan.shi"]},{"id":"D2","no":"贰","name":"识人·十二支（春夏）","tags":["zhi.sc"]},{"id":"D3","no":"叁","name":"识人·十二支（秋冬）","tags":["zhi.qd"]},{"id":"D4","no":"肆","name":"识人·将星干部群众","tags":["zhi.xing","zhi.cls"]},{"id":"D5","no":"伍","name":"相处·我是什么型","tags":["gz.liu"]},{"id":"D6","no":"陆","name":"实战·认局台","tags":["gz.pan","zhi.sc","zhi.qd"]},{"id":"D7","no":"柒","name":"相处·四冲","tags":["chong.si"]},{"id":"D8","no":"捌","name":"用人·派活选人","tags":["zhi.sc","zhi.qd","zhi.xing"]},{"id":"D9","no":"玖","name":"地基·地支基础（够用就行）","tags":["zhi.def","gz.bie"]}],"boss":{"id":"BZ","no":"终","name":"总考·通关","tags":["gan.shi","zhi.def","zhi.sc","zhi.qd","zhi.xing","zhi.cls","chong.si","gz.liu","gz.pan","gz.bie"]},"tags":{"gan.shi":{"g":"十干","n":"十干性格诗与明星"},"zhi.def":{"g":"地支","n":"地支是什么·藏干比例"},"zhi.sc":{"g":"地支","n":"寅卯辰·巳午未"},"zhi.qd":{"g":"地支","n":"申酉戌·亥子丑"},"zhi.xing":{"g":"星与库","n":"将星·干部·群众四库"},"zhi.cls":{"g":"星与库","n":"地支分类：最快最懒口才"},"chong.si":{"g":"四冲","n":"天干四冲"},"gz.liu":{"g":"六型","n":"干支生克六型"},"gz.pan":{"g":"六型","n":"认局：一眼判型"},"gz.bie":{"g":"六型","n":"天干与地支的区别"}},"num":"二","title":"十二地支","url":"dierjiang","key":"sx_l2_v1"},{"levels":[{"id":"F1","no":"壹","name":"相处·谁能和谁合","tags":["he6.pair"]},{"id":"F2","no":"贰","name":"相处·六种合局怎么用","tags":["he6.use"]},{"id":"F3","no":"叁","name":"相处·谁和谁冲","tags":["chong6.pair"]},{"id":"F4","no":"肆","name":"相处·冲战怎么解","tags":["chong6.use"]},{"id":"F5","no":"伍","name":"识人·冲战画像","tags":["chong6.img"]},{"id":"F6","no":"陆","name":"用人·四库是什么样的人","tags":["si4.guan"]},{"id":"F7","no":"柒","name":"实战·认关系","tags":["rel6"]},{"id":"F8","no":"捌","name":"修己·有冲战的人怎么修","tags":["chong6.xiu"]},{"id":"F9","no":"玖","name":"地基·支与合冲（够用就行）","tags":["base6.zhi"]}],"boss":{"id":"FZ","no":"终","name":"总考·通关","tags":["he6.pair","he6.use","chong6.pair","chong6.use","chong6.img","chong6.xiu","si4.guan","rel6","base6.zhi"]},"tags":{"he6.pair":{"g":"六合","n":"六合六对与合化"},"he6.use":{"g":"六合","n":"六合怎么用（关系画像）"},"chong6.pair":{"g":"六冲","n":"六冲六对与分类"},"chong6.use":{"g":"六冲","n":"冲战怎么解"},"chong6.img":{"g":"六冲","n":"冲战画像：识人"},"chong6.xiu":{"g":"修己","n":"有冲战的人怎么修"},"si4.guan":{"g":"四库","n":"四库的管理风格"},"rel6":{"g":"实战","n":"认关系：合 / 冲 / 无关"},"base6.zhi":{"g":"地基","n":"地支与合冲是什么"}},"num":"三","title":"六合六冲","url":"disanjiang","key":"sx_l3_v1"},{"levels":[{"id":"G1","no":"壹","name":"断事·看不见的坑","tags":["chuan.what"]},{"id":"G2","no":"贰","name":"相处·六穿六对","tags":["chuan.pair"]},{"id":"G3","no":"叁","name":"断事·穿害怎么解","tags":["chuan.solve"]},{"id":"G4","no":"肆","name":"相处·三刑怎么处","tags":["xing.three"]},{"id":"G5","no":"伍","name":"修己·自刑怎么解","tags":["xing.self"]},{"id":"G6","no":"陆","name":"用人·同宫搭档","tags":["same.gong"]},{"id":"G7","no":"柒","name":"断事·暗合与破","tags":["anhe.use"]},{"id":"G8","no":"捌","name":"识人·禄星与阳刃","tags":["lu.ren"]},{"id":"G9","no":"玖","name":"实战·认关系（进阶）","tags":["rel4"]},{"id":"G10","no":"拾","name":"地基·刑穿合冲（够用就行）","tags":["base4.zh"]}],"boss":{"id":"GZ","no":"终","name":"总考·通关","tags":["chuan.what","chuan.pair","chuan.solve","xing.three","xing.self","same.gong","anhe.use","lu.ren","rel4","base4.zh"]},"tags":{"chuan.what":{"g":"六穿","n":"穿害是什么"},"chuan.pair":{"g":"六穿","n":"六穿六对与解法"},"chuan.solve":{"g":"六穿","n":"穿害怎么解"},"xing.three":{"g":"三刑","n":"三刑怎么处"},"xing.self":{"g":"自刑","n":"自刑怎么解"},"same.gong":{"g":"同宫","n":"同宫搭档"},"anhe.use":{"g":"暗合","n":"暗合与破"},"lu.ren":{"g":"禄刃","n":"禄星与阳刃"},"rel4":{"g":"实战","n":"认关系：合/冲/穿/同宫"},"base4.zh":{"g":"地基","n":"刑穿合冲是什么"}},"num":"四","title":"六穿","url":"disijiang","key":"sx_l4_v1"},{"levels":[{"id":"H1","no":"壹","name":"用人·三合局怎么搭班子","tags":["he3.what"]},{"id":"H2","no":"贰","name":"识人·四个三合局的人","tags":["he3.four"]},{"id":"H3","no":"叁","name":"用人·四类公司怎么打","tags":["he3.firm"]},{"id":"H4","no":"肆","name":"相处·三会局是什么","tags":["hui.what"]},{"id":"H5","no":"伍","name":"用人·四个三会局","tags":["hui.four"]},{"id":"H6","no":"陆","name":"实战·半合与拱合","tags":["ban.he"]},{"id":"H7","no":"柒","name":"实战·认局","tags":["rel5"]},{"id":"H8","no":"捌","name":"断事·旺衰怎么看","tags":["wang.shu"]},{"id":"H9","no":"玖","name":"地基·三合三会（够用就行）","tags":["base5.yj"]}],"boss":{"id":"HZ","no":"终","name":"总考·通关","tags":["he3.what","he3.four","he3.firm","hui.what","hui.four","ban.he","rel5","wang.shu","base5.yj"]},"tags":{"he3.what":{"g":"三合","n":"三合局是什么"},"he3.four":{"g":"三合","n":"四个三合局画像"},"he3.firm":{"g":"三合","n":"四类公司的打法"},"hui.what":{"g":"三会","n":"三会局是什么"},"hui.four":{"g":"三会","n":"四个三会局与行业"},"ban.he":{"g":"半合","n":"半合与拱合"},"rel5":{"g":"实战","n":"认局：三合/三会/半合"},"wang.shu":{"g":"旺衰","n":"旺衰怎么看"},"base5.yj":{"g":"地基","n":"三合三会是怎么回事"}},"num":"五","title":"三合三会","url":"diwujiang","key":"sx_l5_v1"},{"levels":[{"id":"E1","no":"壹","name":"认人·十神性格","tags":["yin.img","yin.r","shi.img","cai.img","guan.img","bi.img","bi.r","img.class"]},{"id":"E2","no":"贰","name":"相处·印（靠山与面子）","tags":["yin.f","yin.c","yin.fn","yin.img","yin.r","yin.xiu"]},{"id":"E3","no":"叁","name":"相处·食伤（表达与锋芒）","tags":["shi.f","shi.c","shi.fn","shi.img","shi.r","shi.xiu"]},{"id":"E4","no":"肆","name":"相处·财（目标与资源）","tags":["cai.f","cai.c","cai.fn","cai.img","cai.r","cai.xiu"]},{"id":"E5","no":"伍","name":"相处·官杀（压力与规矩）","tags":["guan.f","guan.c","guan.fn","guan.img","guan.r","guan.xiu"]},{"id":"E6","no":"陆","name":"相处·比劫（同行与竞争）","tags":["bi.f","bi.c","bi.fn","bi.img","bi.r","bi.xiu"]},{"id":"E7","no":"柒","name":"断事·六亲与宫位","tags":["lq.map","base.system","base.gong"]},{"id":"E8","no":"捌","name":"修己·十神怎么修","tags":["yin.xiu","guan.xiu","bi.xiu","shi.xiu","cai.xiu"]},{"id":"E9","no":"玖","name":"实战·推算记盘","tags":["calc.gan","calc.zhi","base.def","base.ten"]},{"id":"E10","no":"拾","name":"地基·十神怎么来的（够用就行）","tags":["wx.map","wx.sheng","wx.yy"]}],"boss":{"id":"L12","no":"终","name":"总考·通关","tags":["base.def","base.system","base.gong","base.ten","wx.sheng","wx.map","wx.yy","yin.f","yin.c","yin.fn","yin.img","yin.r","shi.f","shi.c","shi.fn","shi.img","shi.r","cai.f","cai.c","cai.fn","cai.img","cai.r","guan.f","guan.c","guan.fn","guan.img","guan.r","bi.f","bi.c","bi.fn","bi.img","bi.r","calc.gan","calc.zhi","lq.map","img.class","yin.xiu","shi.xiu","cai.xiu","guan.xiu","bi.xiu"]},"tags":{"base.def":{"g":"立基","n":"十神与六亲的定义"},"base.system":{"g":"立基","n":"客观系统 / 主观系统"},"base.gong":{"g":"立基","n":"宫位与星位"},"base.ten":{"g":"立基","n":"十神名录与别名"},"wx.sheng":{"g":"五行","n":"五行生克次序"},"wx.map":{"g":"五行","n":"生我/我生/我克/克我/同我"},"wx.yy":{"g":"五行","n":"阴阳同异定正偏"},"yin.f":{"g":"印星","n":"印的构成"},"yin.c":{"g":"印星","n":"正印与偏印"},"yin.fn":{"g":"印星","n":"印的三大功能"},"yin.img":{"g":"印星","n":"印的物像"},"yin.r":{"g":"印星","n":"印的六亲"},"shi.f":{"g":"食伤","n":"食伤的构成"},"shi.c":{"g":"食伤","n":"食神与伤官"},"shi.fn":{"g":"食伤","n":"食伤的三大功能"},"shi.img":{"g":"食伤","n":"食伤的物像"},"shi.r":{"g":"食伤","n":"食伤的六亲"},"cai.f":{"g":"财星","n":"财的构成"},"cai.c":{"g":"财星","n":"正财与偏财"},"cai.fn":{"g":"财星","n":"财的三大功能"},"cai.img":{"g":"财星","n":"财的物像"},"cai.r":{"g":"财星","n":"财的六亲"},"guan.f":{"g":"官杀","n":"官杀的构成"},"guan.c":{"g":"官杀","n":"正官与七杀"},"guan.fn":{"g":"官杀","n":"官杀的三大功能"},"guan.img":{"g":"官杀","n":"官杀的物像"},"guan.r":{"g":"官杀","n":"官杀的六亲"},"bi.f":{"g":"比劫","n":"比劫的构成"},"bi.c":{"g":"比劫","n":"比肩与劫财"},"bi.fn":{"g":"比劫","n":"比劫的四大功能"},"bi.img":{"g":"比劫","n":"比劫的物像"},"bi.r":{"g":"比劫","n":"比劫的六亲"},"calc.gan":{"g":"推算","n":"日元 × 天干 → 十神"},"calc.zhi":{"g":"推算","n":"日元 × 地支 → 十神"},"lq.map":{"g":"六亲","n":"男命 / 女命六亲谱"},"img.class":{"g":"物像","n":"物像归位"},"yin.xiu":{"g":"修养","n":"印怎么修（正印·偏印）"},"shi.xiu":{"g":"修养","n":"食伤怎么修（食神·伤官）"},"cai.xiu":{"g":"修养","n":"财怎么修（正财·偏财）"},"guan.xiu":{"g":"修养","n":"官杀怎么修（正官·七杀）"},"bi.xiu":{"g":"修养","n":"比劫怎么修（比肩·劫财）"}},"num":"六","title":"十神六亲","url":"diliuke","key":"sx_l6_v1"}];
+function read(key){ try{ const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function tm(S, tag){ return (S && S.tags && S.tags[tag] && S.tags[tag].m) || 0; }
+function mean(S, tags){ if(!tags.length) return 0; let s=0; for(const t of tags) s += tm(S,t); return Math.round(s/tags.length); }
+
+let sumW=0, wSum=0, mast=0, wrong=0, started=0, weakList=[], worstLec=null;
+let html='';
+DATA.forEach(function(L){
+  const S = read(L.key);
+  const tagKeys = Object.keys(L.tags);
+  const pct = mean(S, tagKeys);
+  const w = tagKeys.length;
+  sumW += pct*w; wSum += w;
+  if(S){
+    started++;
+    wrong += (S.wrong||[]).length;
+    tagKeys.forEach(function(t){ const m = tm(S,t); if(m >= 90) mast++; if(m > 0 && m < 80) weakList.push({t:t, m:m, lec:L.title, g:(L.tags[t]||{}).g||'', n:(L.tags[t]||{}).n||t}); });
+  }
+  if(pct > 0 && (!worstLec || pct < worstLec.pct)) worstLec = {title:L.title, pct:pct, url:L.url};
+
+  let rows = '';
+  L.levels.forEach(function(lv){
+    const p = mean(S, lv.tags);
+    rows += '<a class="lv' + (p>=90?' done':'') + '" href="../' + L.url + '/?l=' + lv.id + '">'
+      + '<span class="no">' + lv.no + '</span>'
+      + '<span class="nm">' + lv.name + '</span>'
+      + '<span class="bar' + (p<60?' low':'') + '"><i style="width:' + p + '%"></i></span>'
+      + '<span class="pc">' + p + '%</span></a>';
+  });
+  const boss = L.boss;
+  const bp = mean(S, boss.tags || []);
+  rows += '<a class="lv' + (bp>=90?' done':'') + '" href="../' + L.url + '/?l=' + boss.id + '">'
+    + '<span class="no">' + boss.no + '</span><span class="nm">' + boss.name + '</span>'
+    + '<span class="bar' + (bp<60?' low':'') + '"><i style="width:' + bp + '%"></i></span>'
+    + '<span class="pc">' + bp + '%</span></a>';
+
+  html += '<div class="lec' + (pct>0?' open':'') + '" data-lec="' + L.num + '">'
+    + '<div class="lhead"><div class="lno">' + L.num + '</div>'
+    + '<div><div class="lnm">' + L.title + '</div>'
+    + '<span class="lsub">' + L.levels.length + ' 关 · ' + w + ' 个知识点</span></div>'
+    + '<div class="lpc">' + pct + '%</div><div class="chev">▶</div></div>'
+    + '<div class="lbar"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="lbody">' + rows + '</div></div>';
 });
 document.getElementById('list').innerHTML = html;
-const allPct = totalTg ? Math.round(totalPctSum / totalTg) : 0;
+document.querySelectorAll('.lhead').forEach(function(h){
+  h.onclick = function(){ h.parentNode.classList.toggle('open'); };
+});
+
+const allPct = wSum ? Math.round(sumW/wSum) : 0;
 document.getElementById('mAll').textContent = allPct + '%';
-document.getElementById('mTag').textContent = totalMast;
-document.getElementById('mWrong').textContent = totalWrong;
+document.getElementById('mTag').textContent = mast;
+document.getElementById('mWrong').textContent = wrong;
+
 const adv = document.getElementById('advice');
-if(totalMast === 0){
-  adv.innerHTML = '<div class="empty"><b>还没有学习记录</b>'
-    + '<p>从任意一讲开始，做过的题会自动记在这里。</p>'
-    + '<a class="btn" href="../quanlan/">看看全部关卡 →</a></div>';
-}else if(started === 1){
-  adv.innerHTML = '<div class="tip">已经开始了 <b>' + worst.name + '</b>（' + worst.pct + '%）。'
-    + '把它推到 90% 以上就算这一讲拿下；也可以去别的讲换换脑子，知识点之间有呼应。'
-    + '<br><a class="btn" style="margin-top:10px" href="../' + worst.url + '/">继续 ' + worst.name + ' →</a></div>';
-}else if(!worst){
-  adv.innerHTML = '<div class="tip">还没有开始任何一讲的练习。'
-    + '从 <b>识人</b> 那种「看行为认人」的关卡入手最轻松——做错也没关系，错题会自动进错题本。'
-    + '<br><a class="btn" style="margin-top:10px" href="../quanlan/">挑一关开始 →</a></div>';
+if(started === 0){
+  adv.innerHTML = '<div class="tip">还没有学习记录。每做一道题，这一页就会自动更新——'
+    + '上面的进度条是<b>按关卡</b>算的，点任意一行可以直接进那一关。'
+    + '<br><a class="btn" href="../quanlan/">挑一关开始 →</a></div>';
 }else{
-  adv.innerHTML = '<div class="tip">'
-    + (allPct >= 90 ? '全站掌握度已达 <b>' + allPct + '%</b>，可以反复推演求稳，或挑战模式冲更高关数。'
-       : '全站掌握度 <b>' + allPct + '%</b>。最薄弱的是 <b>' + worst.name + '</b>（' + worst.pct + '%），'
-         + '建议先补这一讲。'
-         + '<br><a class="btn" style="margin-top:10px" href="../' + worst.url + '/">去补 ' + worst.name + ' →</a>')
-    + '</div>';
-  document.getElementById('sub').textContent = '数据来自本机存档 · 换手机不会同步';
+  weakList.sort(function(a,b){ return a.m - b.m; });
+  const top = weakList.slice(0,6);
+  let weakHtml = '';
+  if(top.length){
+    weakHtml = '<div class="weak"><h4>最需要补的几个知识点</h4>'
+      + top.map(function(x){
+          return '<div class="weakit"><span>' + x.g + ' · ' + x.n + '<span style="color:#6f6757">（' + x.lec + '）</span></span><b>' + Math.round(x.m) + '%</b></div>';
+        }).join('')
+      + '</div>';
+  }
+  adv.innerHTML = weakHtml
+    + '<div class="tip">全站掌握度 <b>' + allPct + '%</b>，精通 <b>' + mast + '</b> 个知识点。'
+    + (worstLec ? '进度最低的是 <b>' + worstLec.title + '</b>（' + worstLec.pct + '%）。' : '')
+    + '<br><a class="btn" href="../' + (worstLec ? worstLec.url : 'quanlan') + '/">去补 ' + (worstLec ? worstLec.title : '第一讲') + ' →</a></div>';
 }
 </script>
 </body>
