@@ -459,6 +459,15 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 .ppv{font:700 22px/1 "Songti SC",serif;color:#f2d99b;letter-spacing:.04em}
 .ppp{font-size:10px;color:#7d7462;margin-top:7px}
 .djopt{white-space:normal;word-break:break-word}
+
+.readbtn{margin:10px 0 2px;padding:7px 13px;border-radius:20px;border:1px solid rgba(216,171,85,.35);
+  background:rgba(216,171,85,.10);color:#e0c48a;font-size:12px;font-family:inherit;display:inline-block}
+.readbtn:active{transform:scale(.97)}
+#posterOv{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:flex;align-items:center;
+  justify-content:center;padding:16px;overflow:auto}
+#posterOv .pv{max-width:400px;width:100%;text-align:center;margin:auto}
+#posterOv img{width:100%;border-radius:16px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#posterOv p{font-size:12px;color:#b3aa96;margin:12px 0 10px}
 </style>
 </head>
 <body>
@@ -590,6 +599,7 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <button class="btn primary" id="resNext">进入下一关</button>
       </div>
       <button class="btn ghost block" style="margin-top:9px" id="resHome">返回闯关图</button>
+      <button class="btn gold block" style="margin-top:9px" id="resPoster" onclick="makePoster()">生成成绩海报</button>
     </div>
   </section>
 
@@ -2188,6 +2198,95 @@ function renderMode(){
   });
 }
 
+
+/* ---------- 语音朗读 ---------- */
+function speakText(t){
+  try{
+    if(!('speechSynthesis' in window)){ toast('这个浏览器不支持朗读'); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = 'zh-CN'; u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }catch(e){ toast('朗读失败'); }
+}
+function readQuestion(){
+  var q = curQ(); if(!q) return;
+  var t = q.q;
+  if(q.t === 'single' || q.t === 'multi'){
+    var opts = (QZ.view && QZ.view.opts) ? QZ.view.opts : q.opts;
+    t += '。选项：';
+    for(var i=0;i<opts.length;i++){ t += 'ABCDEFG'[i] + '，' + opts[i] + '。'; }
+  }else if(q.t === 'judge'){ t += '。这个说法，对还是错？'; }
+  speakText(t);
+}
+function injectReadBtn(){
+  if(document.getElementById('readQ')) return;
+  var card = document.querySelector('.qcard') || document.getElementById('judge');
+  if(!card) return;
+  var b = document.createElement('button');
+  b.id = 'readQ'; b.className = 'readbtn'; b.type = 'button';
+  b.innerHTML = '🔊 读一遍';
+  b.onclick = function(){ readQuestion(); };
+  var qt = card.querySelector('.qtext');
+  if(qt && qt.parentNode){ qt.parentNode.insertBefore(b, qt.nextSibling); }
+  else { card.appendChild(b); }
+}
+
+/* ---------- 成绩海报 ---------- */
+var POSTER_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwAQAAAAAWLtQ/AAAEYElEQVR42s2ZTa7bNhSFP1oG6I7oroACso1EcnfVgV6kVA9odxUpXUcBegf0KDRA63Rg+8lp0s4slRMbpmhd3Z9zzz0y4r/WhvW2yQANNmDiR69gBz7635VqAL/JD5dOt4+YQQuYlrwUG371GmiDDamWJNnJStlvKAHoHp7junZLONVsKeS+nD86U19Kxv1YXkpgNB0bdHWWZguHuEK8D9d7H2bvbAG4lPjd15/r8d1fTlz4g/NhMdPi3Zjww+3TpTwdTi/l5XDenLanfFzGa2a+ZLh/6eZUrKXYgE9QhFbgJEmTu6bimvU9GrPH25HKdVxKOx5f9q/H8+FkzHZdbNF1JZ+qu9c6CnGt45VNS3VsgxW4DGBiq+ytIq7z6yJyTa0MWMUGoI6tOi+5DH6T/6WZiM3zEbmO1/xPdWwFdqKIRaDW4LLf3KC3+2f1LBLQgfeu8xJ1xCckZRqvgfqWaw//sF22QksOczd47LvXnyc70fiEHSiU0UChjlQ5xfb5VTJB3F4Dh3kIXAQ02MF1SBpjKynV6mMRNGqieLZp5ZxMw72dzV6UpNgGq1RHfOdvUKzBTbTrYksyCdf5WwG3QWMsIh7cuHKzQJNVLJS8nWhD45OJ0JDqWLle6/Yxc9q4DhfORYQi7Cpa9XK/uT6uy5E3QHV6KRPxgzflp0PCmZIj2n8w+eH0bqY1camABiqXscdkYkMhSdllT4VR9ps7x9Iqk4UdwClQOQWw0p8xewDf3SeL/eOJYYae5wZ0+0DyvqXKtyrBKHsFDa4PraiVXSbVGhYiB3HGu2+3zwc4dacdwHsupf1supMNaM8pP9tr1/Zw6xKU9yPmDZFHZW+VTGxoZScndX4prw3fcKG3EWMASAB4GzS5DrCDy64PCXArE9Gre0hoAlolo0yDxohbe7L4gjlmdt78ogxHOG1dH84H6pURmVTZyWWPtwPQeI0R14d0h711u7+JRShkFXHZJ8B12DGaOHOm7ffot4SgknC9IFW89wp2olbykhQL3QWVR+g5zFT5yaaBiY3HJ6M+KKQ6FsoouB+Ax4zUYTlB5X5Tc+/zt/jdUjF5q1iEVhrVK5NqjXo2pboHp5zVucPDSY2porkiMr6/UoXG2+ltJnrq0PPotQBsHocepVrZS6mWlKGWdGPxK8/fb9OOvckXRn1ssGOsY6G1tZ6DM+XumLR/5fW4k8m8kirk86qIvD236adTPgpTcTG82K8bwBvAXd6tL0NlZ6XBfQrtZCc7gU9e3Tz07N+EXdhN16I6PD2gF2OM6cPJ7Ovjubwc+HLqHEfYm+NLOavv6QHtugXV9zZqoo5FaGUnm8FTa5zV93gnfzyg4kKIvEdX2PuO7VWY2MoGK3UARjcYMlpsyN39kL4DcDHJxy+8B6/PRrGQHYBLuWgf+55SYWIb8KkCn6GicZ1PRtPqRNRoAhI7ExtefTLqaAMVJhZhXbYH0ArA9aEImlwfC4FbQCH7z2X+vy8d/wbyOrrmYG+LiAAAAABJRU5ErkJggg==';
+function makePoster(){
+  var name = document.title.replace(' · 通关录','').replace(' · 五行通关录','');
+  var pct = Math.round(overallMastery());
+  var stars = 0, tot = 0;
+  ALL_LEVELS.forEach(function(L){ var s = S.levels[L.id]; stars += (s && s.stars) || 0; tot += 3; });
+  var c = document.createElement('canvas');
+  c.width = 900; c.height = 1200;
+  var x = c.getContext('2d');
+  var g = x.createLinearGradient(0,0,900,1200);
+  g.addColorStop(0,'#1a1512'); g.addColorStop(.55,'#241a14'); g.addColorStop(1,'#12201c');
+  x.fillStyle = g; x.fillRect(0,0,900,1200);
+  x.strokeStyle = 'rgba(216,171,85,.45)'; x.lineWidth = 3; x.strokeRect(36,36,828,1128);
+  x.fillStyle = '#f6efe0'; x.font = '700 76px "Songti SC", serif';
+  x.fillText('五行通关录', 90, 180);
+  x.fillStyle = '#c99b45'; x.font = '32px "PingFang SC", sans-serif';
+  x.fillText(name, 92, 232);
+  x.strokeStyle = 'rgba(126,100,54,.85)'; x.beginPath(); x.moveTo(92,268); x.lineTo(346,268); x.stroke();
+  x.fillStyle = '#9c9280'; x.font = '30px "PingFang SC", sans-serif';
+  x.fillText('掌握度', 92, 390);
+  x.fillStyle = '#f2d99b'; x.font = '700 158px "Songti SC", serif';
+  x.fillText(pct + '%', 86, 536);
+  x.fillStyle = '#8fd5bf'; x.font = '36px "PingFang SC", sans-serif';
+  x.fillText('★  ' + stars + ' / ' + tot, 92, 612);
+  var d = new Date();
+  var ds = d.getFullYear() + '.' + (d.getMonth()+1) + '.' + d.getDate();
+  x.fillStyle = '#7d7462'; x.font = '26px "PingFang SC", sans-serif';
+  x.fillText(ds, 92, 670);
+  x.fillStyle = '#b3aa96'; x.font = '26px "PingFang SC", sans-serif';
+  x.fillText('六讲 · 904 题 · 九成实战', 92, 716);
+  var doneN = 0; LEVELS.forEach(function(L){ if(S.levels[L.id] && S.levels[L.id].stars > 0) doneN++; });
+  x.fillStyle = '#e7dcc4'; x.font = '34px "PingFang SC", sans-serif';
+  x.fillText('本讲 ' + LEVELS.length + ' 关 · 已通关 ' + doneN + ' 关', 92, 792);
+  var img = new Image();
+  img.onload = function(){
+    x.fillStyle = '#f2ece0'; x.fillRect(578, 852, 244, 244);
+    x.drawImage(img, 588, 862, 224, 224);
+    x.fillStyle = '#9c9280'; x.font = '22px "PingFang SC", sans-serif';
+    x.fillText('扫码一起学', 636, 1136);
+    showPoster(c);
+  };
+  img.onerror = function(){ showPoster(c); };
+  img.src = POSTER_QR;
+}
+function showPoster(c){
+  var ov = document.createElement('div');
+  ov.id = 'posterOv';
+  ov.innerHTML = '<div class="pv"><img src="' + c.toDataURL('image/png') + '" alt="成绩海报">'
+    + '<p>长按图片保存 · 或截图发朋友圈</p>'
+    + '<button class="btn ghost block" onclick="closePoster()">关 闭</button></div>';
+  document.body.appendChild(ov);
+}
+function closePoster(){ var o = document.getElementById('posterOv'); if(o) o.parentNode.removeChild(o); }
+
 function renderQuestion(){
   const q = curQ();
   QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {}; QZ.view = null;
@@ -2244,6 +2343,7 @@ function renderQuestion(){
       + '<div class="mhint">点词条选中，再点下方分类；点已放入的词条可退回</div></div>';
   }
   $('#stage').innerHTML = body + '<div class="fb" id="fb"></div>';
+  injectReadBtn();
   $('#stage').scrollIntoView({block:'start',behavior:'smooth'});
 }
 
