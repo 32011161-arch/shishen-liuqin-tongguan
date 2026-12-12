@@ -428,6 +428,24 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 #btnRun{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700;
   box-shadow:0 10px 24px -10px rgba(216,171,85,.85),inset 0 1px 0 rgba(255,255,255,.45)}
 #btnRun:active{transform:scale(.985)}
+
+/* ===== 关卡要点卡 ===== */
+.precard{padding:26px 18px 22px;border-radius:22px;margin-top:8px;
+  background:linear-gradient(170deg,rgba(255,252,244,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(216,171,85,.22)}
+.pren span{font-size:11px;letter-spacing:.22em;color:#c99b45;border:1px solid rgba(216,171,85,.38);
+  padding:4px 11px;border-radius:20px}
+.precard h2{font:700 26px/1.35 "Songti SC",serif;color:#f4ece0;margin:14px 0 6px;letter-spacing:.04em}
+.presub{font-size:12.5px;color:#9c937f;line-height:1.75;margin-bottom:20px}
+.prelbl{font-size:11.5px;color:#c99b45;letter-spacing:.14em;margin-bottom:12px}
+.prelbl:before{content:'';display:inline-block;width:3px;height:11px;background:#d8ab55;border-radius:2px;
+  vertical-align:-1px;margin-right:7px}
+.prelist{list-style:none;padding:0;margin:0 0 22px}
+.prelist li{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;
+  border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.prelist li b{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(216,171,85,.18);
+  color:#f2d99b;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.prelist li span{font-size:13.5px;line-height:1.85;color:#ddd3c0}
 </style>
 </head>
 <body>
@@ -528,6 +546,21 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <button class="btn primary" id="runHome">返回首页</button>
       </div>
       <button class="btn ghost block" style="margin-top:9px" id="runModeBack">换个模式</button>
+    </div>
+  </section>
+
+  <!-- ============ 关卡要点卡 ============ -->
+  <section class="screen" id="scPre">
+    <div class="precard">
+      <div class="pren"><span id="preNo">第 一 关</span></div>
+      <h2 id="preTitle">——</h2>
+      <div class="presub" id="preSub"></div>
+      <div class="prelbl">开始前，先记住这三条</div>
+      <ul class="prelist" id="preList"></ul>
+      <div class="resacts">
+        <button class="btn ghost" id="preSkip">跳 过</button>
+        <button class="btn primary" id="preGo">开始答题 →</button>
+      </div>
     </div>
   </section>
 
@@ -1942,15 +1975,100 @@ function finishQuiz(timeUp){
   show('scResult');
 }
 
+
+/* ==================================================================
+   关卡要点卡（首次进入一关时，先看 30 秒）
+   ================================================================== */
+let PRE_LEVEL = null;
+function showPre(L, cb){
+  PRE_LEVEL = {L:L, cb:cb};
+  $('#preNo').textContent = '第 ' + L.no + ' 关';
+  $('#preTitle').textContent = L.name;
+  $('#preSub').textContent = L.sub || '';
+  $('#preList').innerHTML = (L.pre||[]).map(function(t,i){
+    return '<li><b>' + (i+1) + '</b><span>' + t + '</span></li>';
+  }).join('');
+  $('#preGo').onclick = function(){ SFX.tap(); runPre(); };
+  $('#preSkip').onclick = function(){ SFX.tap(); runPre(); };
+  show('scPre');
+  window.scrollTo(0,0);
+}
+function runPre(){
+  if(!PRE_LEVEL) return;
+  const job = PRE_LEVEL; PRE_LEVEL = null;
+  job.cb(job.L);
+}
+
+
+const PRE = {
+ "F1": [
+  "六合六对：子丑、寅亥、午未、巳申、辰酉、卯戌。",
+  "合化五行：土、木、土、水、金、火——记住「子丑午未是土」。",
+  "生合（寅亥·午未·辰酉）顺畅；克合（子丑·巳申·卯戌）费力但更黏。"
+ ],
+ "F2": [
+  "子丑＝抱团取暖；寅亥＝夫唱妇随；午未＝相敬如宾。",
+  "巳申＝欢喜冤家；辰酉＝凭实力说话；卯戌＝干柴烈火。",
+  "合局能做多大，看最薄弱的那一环（木桶短板）。"
+ ],
+ "F3": [
+  "六冲：子午、丑未、寅申、卯酉、辰戌、巳亥。",
+  "将星冲（子午/卯酉）冲价值观；干部冲（寅申/巳亥）冲做法；群众冲（辰戌/丑未）冲资源。",
+  "合可以两个都要；冲是两种对立的选择，只能要一个。"
+ ],
+ "F4": [
+  "阳面：效率高、看得到两面、能当面说开。",
+  "阴面：难认同别人、爱指责、爱否定、自我切换太快。",
+  "心法：逢冲论合——先想清楚要什么结果，再决定怎么冲。"
+ ],
+ "F5": [
+  "子向下抄底，午向上造梦；丑讲数据，未讲人情。",
+  "寅进攻抢机会，申防守按计划；卯以量取胜，酉以质取胜。",
+  "巳讲客观、需要铺垫；亥讲主观、单刀直入。"
+ ],
+ "F6": [
+  "辰＝学者相，能力至上；未＝劳模相，人性化管理。",
+  "戌＝权力中心的相，态度立场最重要；丑＝金库，系统化、严谨。",
+  "四库共性：慢、主管理、资源多。"
+ ],
+ "F7": [
+  "先看是不是六合六对之一，再看是不是六冲六对之一。",
+  "都不是，就查同宫（戌亥·寅丑·巳辰·未申）和暗合（申卯·午亥·寅丑）。",
+  "都没有，就是「没有直接关系」——看它与其他字的关系再定。"
+ ],
+ "F8": [
+  "先认知、先接受：这股劲压不住，越压越内耗。",
+  "学会选择：冲是「不可兼得」，什么都抓就是什么都抓不住。",
+  "逢冲论合：先定结果，再用冲的方式去谈。"
+ ],
+ "F9": [
+  "地支是本质与过程，天干是外在与结果——「成事在阴，显示在阳」。",
+  "六合是合作共赢、可以兼得；六冲是对立取舍、不可兼得。",
+  "四库：辰水库、未木库、戌火库、丑金库。"
+ ],
+ "FZ": [
+  "合看短板，冲看取舍，穿看信息，刑看侧面。",
+  "四库＝慢、主管理、资源多：辰学者、未劳模、戌权力、丑金库。",
+  "冲战阳面是效率，阴面是冲突；用得好看「合的结果」。"
+ ]
+};
+LEVELS.forEach(function(L){ if(PRE[L.id]) L.pre = PRE[L.id]; });
+if(PRE[BOSS.id]) BOSS.pre = PRE[BOSS.id];
+
 function startQuizForLevel(id){
   const L = ALL_LEVELS.find(x=>x.id===id);
   if(!L) return;
   if(!unlocked(id)){ toast('先通过前一关，才能进入这一关'); return; }
-  let qs = L.pool();
-  /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
-  const prev = S.levels[L.id];
-  if(!L.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
-  startQuiz({id:L.id, name:L.name, sub:L.sub, qs:qs, limitSec:L.limitSec||0});
+  const go = function(LL){
+    let qs = LL.pool();
+    /* 首刷保持教学顺序，重刷打乱题序，避免靠位置记忆 */
+    const prev = S.levels[LL.id];
+    if(!LL.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
+    startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+  };
+  /* 第一次进这一关：先看要点卡 */
+  if(L.pre && L.pre.length && !S.levels[L.id]){ showPre(L, go); return; }
+  go(L);
 }
 
 /* ==================================================================
