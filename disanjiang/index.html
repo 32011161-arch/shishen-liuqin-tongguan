@@ -1194,7 +1194,7 @@ const GAN_INFO = {
    ================================================================== */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
-const SAVE_KEY = 'sx_l2_v1';
+const SAVE_KEY = 'sx_l3_v1';
 const DAY = 86400000;
 
 function defaultState(){
@@ -1206,14 +1206,18 @@ function load(){
   try{
     let raw = localStorage.getItem(SAVE_KEY);
     if(!raw){
-      /* 老版本三讲共用一个存档键：若旧档里有本游戏的关卡，就认领过来 */
-      const legacy = localStorage.getItem('ssxs_tongguan_v1');
-      if(legacy){
+      /* 老版本存档键曾经共用：若旧档里有本游戏的关卡，就认领过来 */
+      const legacyKeys = ['ssxs_tongguan_v1', 'sx_l2_v1'];
+      const ids = {};
+      ALL_LEVELS.forEach(function(L){ ids[L.id] = 1; });
+      for(let i=0;i<legacyKeys.length;i++){
+        if(legacyKeys[i] === SAVE_KEY) continue;
+        const legacy = localStorage.getItem(legacyKeys[i]);
+        if(!legacy) continue;
         try{
-          const o = JSON.parse(legacy), ids = {};
-          ALL_LEVELS.forEach(function(L){ ids[L.id] = 1; });
+          const o = JSON.parse(legacy);
           const mine = o.levels && Object.keys(o.levels).some(function(k){ return ids[k]; });
-          if(mine){ raw = legacy; localStorage.setItem(SAVE_KEY, legacy); }
+          if(mine){ raw = legacy; localStorage.setItem(SAVE_KEY, legacy); break; }
         }catch(e){}
       }
     }
