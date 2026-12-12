@@ -3509,7 +3509,7 @@ function boot(){
   refreshTop();
   show('scHome');
   setTimeout(drawMapPath, 60);
-  if(!Object.keys(S.tags).length && !Object.keys(S.levels).length) setTimeout(welcome, 420);
+  if(!Object.keys(S.tags).length && !Object.keys(S.levels).length && !/[?&]l=/.test(location.search)) setTimeout(welcome, 420);
   addEventListener('resize', ()=>{ if(curScreen==='scHome') drawMapPath(); });
   /* 键盘快捷键：1-5 选项，空格下一题 */
   document.addEventListener('keydown', e=>{
@@ -3524,17 +3524,25 @@ function boot(){
   });
 }
 
-/* ---------- 深链：?l=关卡ID 直接进那关 ---------- */
+/* ---------- 深链：?l=关卡ID 直接进那关（目录直达，不受解锁限制） ---------- */
 (function(){
   var m = (location.search || '').match(/[?&]l=([A-Za-z0-9]+)/);
   if(!m) return;
   var L = null;
   for(var i=0;i<ALL_LEVELS.length;i++){ if(ALL_LEVELS[i].id === m[1]){ L = ALL_LEVELS[i]; break; } }
   if(!L) return;
+  var startDirect = function(LL){
+    var qs = LL.boss ? LL.pool() : shuffle(LL.pool());
+    startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+  };
   setTimeout(function(){
-    if(unlocked(L.id)){ startQuizForLevel(L.id); }
-    else { go('home'); toast('「' + L.name + '」还没解锁，先过前面的关'); }
-  }, 360);
+    try{ closeModal(); }catch(e){}
+    if(!S.levels[L.id] && L.pre && L.pre.length && typeof showPre === 'function'){
+      showPre(L, startDirect);
+    }else{
+      startDirect(L);
+    }
+  }, 420);
 })();
 
 boot();
