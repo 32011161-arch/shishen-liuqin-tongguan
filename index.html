@@ -73,38 +73,38 @@ footer b{color:#8fd5bf;font-weight:400}
     每答对一次，知识点就亮一点；<b>三次答对即为精通</b>。要点亮全部知识点、通过总考，才领得到书院的结业证书。
   </div>
 
-  <a class="alllink" href="quanlan/">
+  <a class="alllink" href="quanlan/" data-local="五行通关录-全部关卡.html">
     <span>全部关卡一览</span>
     <span class="al-sub">56 关 + 6 场总考 · 904 题 · 点哪关进哪关 →</span>
   </a>
 
   <div class="list" style="margin-top:10px">
-    <a class="card live" href="diyijiang/">
+    <a class="card live" href="diyijiang/" data-local="第一讲-阴阳五行-通关游戏.html">
       <span class="no">一</span>
       <span class="tx"><b>第一讲 · 阴阳五行</b><i>识人 · 相处 · 用人 · 读局 · 修己（85% 实战）</i></span>
       <span class="st on">可玩</span>
     </a>
-    <a class="card live" href="dierjiang/">
+    <a class="card live" href="dierjiang/" data-local="第二讲-十二地支-通关游戏.html">
       <span class="no">二</span>
       <span class="tx"><b>第二讲 · 十二地支</b><i>识人 · 认局 · 用人（89% 实战）</i></span>
       <span class="st on">可玩</span>
     </a>
-    <a class="card live" href="disanjiang/">
+    <a class="card live" href="disanjiang/" data-local="第三讲-六合六冲-通关游戏.html">
       <span class="no">三</span>
       <span class="tx"><b>第三讲 · 六合六冲</b><i>谁能合 · 谁相冲 · 冲战怎么解（90% 实战）</i></span>
       <span class="st on">可玩</span>
     </a>
-    <a class="card live" href="disijiang/">
+    <a class="card live" href="disijiang/" data-local="第四讲-六穿-通关游戏.html">
       <span class="no">四</span>
       <span class="tx"><b>第四讲 · 六穿</b><i>看不见的坑 · 三刑自刑 · 同宫暗合（92% 实战）</i></span>
       <span class="st on">可玩</span>
     </a>
-    <a class="card live" href="diwujiang/">
+    <a class="card live" href="diwujiang/" data-local="第五讲-三合三会-通关游戏.html">
       <span class="no">五</span>
       <span class="tx"><b>第五讲 · 三合三会</b><i>搭班子 · 三会 · 半合 · 旺衰（91% 实战）</i></span>
       <span class="st on">可玩</span>
     </a>
-    <a class="card live" href="diliuke/">
+    <a class="card live" href="diliuke/" data-local="十神六亲-通关游戏.html">
       <span class="no">六</span>
       <span class="tx"><b>第六课 · 十神六亲</b><i>认人 · 相处 · 断事 · 修己（94% 实战）</i></span>
       <span class="st on">可玩</span>
@@ -122,5 +122,14 @@ footer b{color:#8fd5bf;font-weight:400}
     进度存在本机，下次打开接着玩 · <b>右上角 ··· 可发送给朋友</b>
   </footer>
 </div>
+<script>
+/* 本地打开时（file:），把链接换成同目录的文件名 */
+(function(){
+  if(location.protocol !== 'file:') return;
+  document.querySelectorAll('[data-local]').forEach(function(a){
+    a.setAttribute('href', a.getAttribute('data-local'));
+  });
+})();
+</script>
 </body>
 </html>
