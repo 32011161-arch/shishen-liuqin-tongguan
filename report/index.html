@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>学习档案 · 五行通关录</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#12110f;color:#e9e2d2;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.6;padding-bottom:40px;background-image:radial-gradient(120% 60% at 50% 0%,rgba(120,52,28,.35),transparent 60%),
+  radial-gradient(90% 50% at 10% 100%,rgba(30,74,62,.28),transparent 60%)}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px}
+header{padding:32px 0 8px}
+h1{font:700 28px/1.3 "Songti SC",serif;letter-spacing:.06em;margin:0 0 8px;color:#f6efe0}
+.sub{font-size:12.5px;color:#9c9280}
+.big{display:flex;gap:8px;margin:18px 0 6px}
+.big div{flex:1;text-align:center;padding:14px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.big b{display:block;font:700 24px/1.2 "Songti SC",serif;color:#f2d99b}
+.big span{font-size:10.5px;color:#8d8676}
+.lec{margin:12px 0;padding:14px 15px;border-radius:16px;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07);
+  text-decoration:none;color:inherit;display:block}
+.lec .top{display:flex;align-items:center;gap:10px}
+.lec .no{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font:700 15px/1 "Songti SC",serif;color:#fff3e2;background:linear-gradient(160deg,#b4452e,#8d2f1f)}
+.lec .nm{font:700 15px/1.3 "Songti SC",serif;color:#f4ecd8}
+.lec .pc{margin-left:auto;font:700 17px/1 "Songti SC",serif;color:#f2d99b}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#4f9d8a,#8fd5bf);transition:width .6s}
+.bar.low i{background:linear-gradient(90deg,#8d5a2f,#d8ab55)}
+.meta{display:flex;gap:12px;font-size:11px;color:#8d8676}
+.meta b{color:#a9a08d;font-weight:600}
+.empty{padding:30px 18px;text-align:center;border-radius:16px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);margin:20px 0}
+.empty b{display:block;font:700 16px/1.5 "Songti SC",serif;color:#e7dcc4;margin-bottom:8px}
+.empty p{font-size:12px;color:#8d8676;margin:0 0 14px}
+.btn{display:inline-block;padding:11px 18px;border-radius:11px;text-decoration:none;font-size:13px;
+  background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;font-weight:700}
+.tip{margin:18px 0 6px;padding:12px 14px;border-radius:13px;background:rgba(216,171,85,.09);border:1px solid rgba(216,171,85,.26);
+  font-size:12px;line-height:1.85;color:#ddd3c0}
+.tip b{color:#f2d99b}
+footer{margin:26px 0 0;text-align:center;font-size:11px;color:#6f6757}
+footer a{color:#c99b45;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>学习档案</h1>
+  <div class="sub" id="sub">读取本机存档 · 只存在你自己的手机上</div>
+</header>
+<div class="big">
+  <div><b id="mAll">0%</b><span>总掌握度</span></div>
+  <div><b id="mTag">0</b><span>精通知识点</span></div>
+  <div><b id="mWrong">0</b><span>待复习错题</span></div>
+</div>
+<div id="list"></div>
+<div id="advice"></div>
+<footer><a href="../">← 回总目录</a>　·　<a href="../quanlan/">全部关卡</a></footer>
+</div>
+<script>
+const LECS = [{"num": "一", "name": "阴阳五行", "key": "sx_l1_v1", "url": "diyijiang", "lv": 9, "tg": 23}, {"num": "二", "name": "十二地支", "key": "sx_l2_v1", "url": "dierjiang", "lv": 9, "tg": 10}, {"num": "三", "name": "六合六冲", "key": "sx_l3_v1", "url": "disanjiang", "lv": 9, "tg": 9}, {"num": "四", "name": "六穿", "key": "sx_l4_v1", "url": "disijiang", "lv": 10, "tg": 10}, {"num": "五", "name": "三合三会", "key": "sx_l5_v1", "url": "diwujiang", "lv": 9, "tg": 9}, {"num": "六", "name": "十神六亲", "key": "sx_l6_v1", "url": "diliuke", "lv": 10, "tg": 41}];
+function read(key){
+  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+}
+function stat(S, tg){
+  if(!S) return null;
+  const tags = S.tags || {};
+  let sum = 0, cnt = 0, mast = 0;
+  for(const k in tags){ const m = tags[k] && tags[k].m || 0; sum += m; cnt++; if(m >= 90) mast++; }
+  const lv = S.levels || {};
+  let stars = 0; for(const k in lv){ stars += (lv[k].stars || 0); }
+  return { pct: cnt ? Math.round(sum/cnt) : 0, mast: mast, tg: tg, stars: stars,
+           wrong: (S.wrong || []).length, played: !!cnt };
+}
+let totalPctSum = 0, totalTg = 0, totalMast = 0, totalWrong = 0, worst = null;
+let html = '';
+LECS.forEach(function(L){
+  const st = stat(read(L.key), L.tg);
+  const pct = st ? st.pct : 0;
+  totalPctSum += pct * L.tg; totalTg += L.tg;
+  if(st){ totalMast += st.mast; totalWrong += st.wrong; }
+  if(st && st.played && (!worst || pct < worst.pct)) worst = {name: L.name, pct: pct, url: L.url};
+  html += '<a class="lec" href="../' + L.url + '/">'
+    + '<div class="top"><div class="no">' + L.num + '</div><div class="nm">' + L.name + '</div>'
+    + '<div class="pc">' + pct + '%</div></div>'
+    + '<div class="bar' + (pct < 60 ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="meta"><span>精通 <b>' + (st ? st.mast : 0) + '</b>/' + L.tg + '</span>'
+    + '<span>星 <b>' + (st ? st.stars : 0) + '</b>/' + ((L.lv + 1) * 3) + '</span>'
+    + '<span>错题 <b>' + (st ? st.wrong : 0) + '</b></span></div></a>';
+});
+document.getElementById('list').innerHTML = html;
+const allPct = totalTg ? Math.round(totalPctSum / totalTg) : 0;
+document.getElementById('mAll').textContent = allPct + '%';
+document.getElementById('mTag').textContent = totalMast;
+document.getElementById('mWrong').textContent = totalWrong;
+const adv = document.getElementById('advice');
+if(totalMast === 0){
+  adv.innerHTML = '<div class="empty"><b>还没有学习记录</b>'
+    + '<p>从任意一讲开始，做过的题会自动记在这里。</p>'
+    + '<a class="btn" href="../quanlan/">看看全部关卡 →</a></div>';
+}else if(!worst){
+  adv.innerHTML = '<div class="tip">还没有开始任何一讲的练习。'
+    + '从 <b>识人</b> 那种「看行为认人」的关卡入手最轻松——做错也没关系，错题会自动进错题本。'
+    + '<br><a class="btn" style="margin-top:10px" href="../quanlan/">挑一关开始 →</a></div>';
+}else{
+  adv.innerHTML = '<div class="tip">'
+    + (allPct >= 90 ? '全站掌握度已达 <b>' + allPct + '%</b>，可以反复推演求稳，或挑战模式冲更高关数。'
+       : '全站掌握度 <b>' + allPct + '%</b>。最薄弱的是 <b>' + worst.name + '</b>（' + worst.pct + '%），'
+         + '建议先补这一讲。'
+         + '<br><a class="btn" style="margin-top:10px" href="../' + worst.url + '/">去补 ' + worst.name + ' →</a>')
+    + '</div>';
+  document.getElementById('sub').textContent = '数据来自本机存档 · 换手机不会同步';
+}
+</script>
+</body>
+</html>
