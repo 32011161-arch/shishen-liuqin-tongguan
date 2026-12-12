@@ -3158,7 +3158,7 @@ function djHtml(){
   let h = '<div class="toolbox" id="djBox"><h4><s></s>读局向导 · 排盘 + 十神，一步步读</h4>';
   if(!DJ){
     h += '<p style="font-size:11.5px;color:#8d8676;line-height:1.8;margin:0 0 12px">'
-      + '五步：定本我 → 看十神 → 看夫妻宫 → 看结构 → 下结论。走完给出一份带十神的读局报告。</p>'
+      + '六步：定本我 → 看十神 → 看夫妻宫 → 看旺衰 → 看结构 → 下结论。走完给出一份带十神与旺衰的读局报告。</p>'
       + '<button class="btn primary block" id="djStart">开始读局 →</button></div>';
     return h;
   }
@@ -3169,7 +3169,7 @@ function djHtml(){
   if(DJ.done){
     h += '<div style="padding:14px;border-radius:14px;background:rgba(216,171,85,.09);border:1px solid rgba(216,171,85,.26);margin-bottom:12px">'
       + '<div style="font-size:12px;color:#c99b45;letter-spacing:.1em;margin-bottom:9px">读 局 报 告　'
-      + (DJ.wrong === 0 ? '<span style="color:#8fd5bf">五步全对</span>' : '<span style="color:#e8c88a">错了 ' + DJ.wrong + ' 步</span>')
+      + (DJ.wrong === 0 ? '<span style="color:#8fd5bf">六步全对</span>' : '<span style="color:#e8c88a">错了 ' + DJ.wrong + ' 步</span>')
       + '</div>'
       + djReport().map(function(t){ return '<div style="font-size:12px;line-height:1.95;color:#ddd3c0;margin-bottom:5px">· ' + t + '</div>'; }).join('')
       + '</div><button class="btn primary block" id="djAgain">再读一个局 →</button></div>';
