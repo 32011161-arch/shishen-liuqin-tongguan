@@ -63,6 +63,7 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
 .dvbar{height:7px;border-radius:4px;background:rgba(0,0,0,.3);margin:12px 0 8px;overflow:hidden}
 .dvbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8fb3e0,#cfe3ff)}
 .dvmeta{display:flex;justify-content:space-between;font-size:11px;color:#8d8676}
+.dvmotto{margin-top:5px;font-size:11.5px;color:#8d8676;letter-spacing:.06em}
 .dvpeak{margin-top:8px;font-size:10.5px;color:#6f6757}
 </style>
 </head>
@@ -81,10 +82,11 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
 </div>
 
 <div class="dv" id="dvBox">
-  <div class="dvtier"><span id="dvName">青桐</span><span class="dvstar" id="dvStar">III</span></div>
+  <div class="dvtier"><span id="dvName">听松</span><span class="dvstar" id="dvStar">III</span></div>
+  <div class="dvmotto" id="dvMotto">松下听风，始知其声</div>
   <div class="dvbar"><i id="dvBar" style="width:0%"></i></div>
   <div class="dvmeta"><span id="dvLp">0 LP</span><span id="dvNext">距白银 III 还差 100 LP</span></div>
-  <div class="dvpeak" id="dvPeak">历史最高：青桐 III</div>
+  <div class="dvpeak" id="dvPeak">历史最高：听松 III</div>
 </div>
 
 <div class="sec">
@@ -112,7 +114,7 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
 </div>
 
 <div class="tip">
-  <b>头衔怎么升</b>：积分 = 星数 × 8 + 精通知识点 × 12 + 挑战最高关 × 10，六讲合计。<br><b>段位（LP）</b>：答对 +4、答错 −3；PK 胜 +12、平 +2、负 −8；<b>7 天不玩扣 20 LP</b>（最多扣 60）。每 100 LP 升一段：青桐 → 白银 → 黄金 → 铂金 → 钻石 → 星耀 → 王者。
+  <b>头衔怎么升</b>：积分 = 星数 × 8 + 精通知识点 × 12 + 挑战最高关 × 10，六讲合计。<br><b>段位（LP）</b>：答对 +4、答错 −3；PK 胜 +12、平 +2、负 −8；<b>7 天不玩扣 20 LP</b>（最多扣 60）。每 100 LP 升一段：听松 → 观澜 → 揽月 → 乘云 → 御风 → 凌霄 → 太虚。<br><b>休眠</b>：连续 <b>60 天</b> 不练，扣 40 LP（最多扣 120）——回来练几题就补得回来。
   把每一讲的关卡打到三星、知识点刷到精通，头衔就会往上走。
 </div>
 
@@ -238,7 +240,8 @@ PKBOX.innerHTML = LECS.map(function(L){
 
 /* ---------- 段位（LP） ---------- */
 const RANK_KEY = 'sx_rank_v1';
-const RTIERS = ['青桐','白银','黄金','铂金','钻石','星耀','王者'];
+const RTIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
+const RMOTTOS = ['松下听风，始知其声','临水观澜，见其起伏','举目揽月，心有所属','云从足下，行止由心','御风而行，不假舟楫','凌霄之上，再无一物','太虚之境，无我无人'];
 function rState(){ try{ var r = localStorage.getItem(RANK_KEY); return r ? JSON.parse(r) : {lp:0,peak:0,last:0}; }catch(e){ return {lp:0,peak:0,last:0}; } }
 function rSave(R){ try{ localStorage.setItem(RANK_KEY, JSON.stringify(R)); }catch(e){} }
 function rOf(lp){
@@ -251,12 +254,14 @@ function rOf(lp){
   var drop = 0;
   if(R.last){
     var days = (Date.now() - R.last) / 86400000;
-    if(days >= 7){ drop = Math.min(60, Math.floor(days/7)*20); R.lp = Math.max(0, R.lp - drop); R.last = Date.now(); rSave(R); }
+    if(days >= 60){ drop = Math.min(120, Math.floor(days/60)*40); R.lp = Math.max(0, R.lp - drop); R.last = Date.now(); rSave(R); }
   }
   var cur = rOf(R.lp || 0);
   var peak = rOf(R.peak || 0);
   document.getElementById('dvName').textContent = cur.name;
-  document.getElementById('dvName').style.color = ['#a9a08d','#dfe3e6','#e8c88a','#9fd6d0','#9ec9f0','#c9a8f0','#f2d99b'][cur.t];
+  document.getElementById('dvName').style.color = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d9','#e0bfa0','#f2d99b'][cur.t];
+  var mo = document.getElementById('dvMotto');
+  if(mo) mo.textContent = RMOTTOS[cur.t];
   document.getElementById('dvStar').textContent = cur.star;
   document.getElementById('dvBar').style.width = Math.max(2, cur.inner) + '%';
   document.getElementById('dvLp').textContent = (R.lp||0) + ' LP';
