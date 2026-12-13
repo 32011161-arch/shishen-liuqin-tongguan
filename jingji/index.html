@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>竞技中心 · 五行通关录</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#12110f;color:#e9e2d2;line-height:1.6;padding-bottom:46px;
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background-image:radial-gradient(120% 55% at 50% 0%,rgba(120,52,28,.34),transparent 60%),
+  radial-gradient(90% 45% at 10% 100%,rgba(30,74,62,.26),transparent 60%)}
+.wrap{max-width:620px;margin:0 auto;padding:0 15px}
+.back{display:inline-block;margin:16px 0 0;font-size:12px;color:#b98d3f;text-decoration:none}
+header{padding:26px 0 4px}
+h1{font:700 30px/1.3 "Songti SC",serif;letter-spacing:.06em;margin:0 0 8px;color:#f6efe0}
+.sub{font-size:12.5px;color:#9c9280;line-height:1.8}
+.stats{display:flex;gap:8px;margin:18px 0 6px}
+.stats div{flex:1;text-align:center;padding:13px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.stats b{display:block;font:700 21px/1.2 "Songti SC",serif;color:#f2d99b}
+.stats span{font-size:10px;color:#8d8676}
+.mod{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0 0}
+.mcard{padding:16px 15px;border-radius:17px;text-decoration:none;color:inherit;display:block;
+  background:linear-gradient(160deg,rgba(79,157,138,.12),rgba(255,255,255,.02));border:1px solid rgba(79,157,138,.26)}
+.mcard.gold{background:linear-gradient(160deg,rgba(216,171,85,.13),rgba(255,255,255,.02));border-color:rgba(216,171,85,.3)}
+.mcard i{display:block;font-style:normal;font-size:11px;color:#8d8676;letter-spacing:.16em;margin-bottom:6px}
+.mcard b{display:block;font:700 17px/1.4 "Songti SC",serif;color:#f4ecd8;letter-spacing:.06em}
+.mcard em{display:block;font-style:normal;font-size:11px;color:#8d8676;margin-top:5px;line-height:1.7}
+.secttl{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}
+.secttl h3{font:700 15px/1.4 "Songti SC",serif;letter-spacing:.12em;color:#e7dcc4;margin:0;display:flex;align-items:center;gap:8px}
+.secttl h3:before{content:'';width:3px;height:13px;background:#d8ab55;border-radius:2px}
+.secttl span{font-size:11px;color:#7d7462}
+.card{display:flex;align-items:center;gap:12px;padding:14px 15px;margin-bottom:9px;border-radius:16px;
+  text-decoration:none;color:inherit;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07)}
+.card .no{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font:700 16px/1 "Songti SC",serif;color:#fff3e2;background:linear-gradient(160deg,#b4452e,#8d2f1f)}
+.card .tx{flex:1;min-width:0}
+.card .tx b{display:block;font:700 15px/1.4 "Songti SC",serif;color:#f4ecd8}
+.card .tx i{display:block;font-style:normal;font-size:11px;color:#8d8676;margin-top:2px}
+.card .pg{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.card .pg em{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#4f9d8a,#8fd5bf)}
+.card .pc{font:700 14px/1 "Songti SC",serif;color:#f2d99b;min-width:44px;text-align:right}
+.ent{display:block;padding:14px 15px;margin-bottom:9px;border-radius:15px;text-decoration:none;color:inherit;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.ent b{display:block;font:700 15px/1.4 "Songti SC",serif;color:#f4ecd8}
+.ent span{display:block;font-size:11.5px;color:#8d8676;margin-top:3px;line-height:1.7}
+footer{margin:28px 0 0;text-align:center;font-size:11px;color:#6f6757;line-height:2}
+footer a{color:#c99b45;text-decoration:none;margin:0 6px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{flex:1;min-width:90px;text-align:center;padding:10px 6px;border-radius:11px;text-decoration:none;
+  font-size:12px;color:#e7ddc9;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+
+.dv{margin:16px 0 0;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.dvtier{display:flex;align-items:baseline;gap:8px}
+.dvtier span:first-child{font:700 24px/1.2 "Songti SC",serif;letter-spacing:.12em}
+.dvstar{font:700 15px/1 "Songti SC",serif;letter-spacing:.1em}
+.dvmotto{margin-top:5px;font-size:11.5px;color:#8d8676;letter-spacing:.06em}
+.dvbar{height:7px;border-radius:4px;background:rgba(0,0,0,.3);margin:12px 0 8px;overflow:hidden}
+.dvbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8fb3e0,#cfe3ff)}
+.dvmeta{display:flex;justify-content:space-between;font-size:11px;color:#8d8676}
+.dvseason{margin-top:8px;font-size:10.5px;color:#c9a96e}
+
+.dv.t0{border-color:rgba(255,255,255,.09)}
+.dv.t1{border-color:rgba(143,179,168,.32);background:rgba(143,179,168,.05)}
+.dv.t2{border-color:rgba(159,196,216,.38);background:linear-gradient(160deg,rgba(159,196,216,.10),rgba(255,255,255,.02));box-shadow:0 10px 30px -18px rgba(159,196,216,.7)}
+.dv.t3{border-color:rgba(176,184,224,.45);background:linear-gradient(160deg,rgba(176,184,224,.14),rgba(255,255,255,.02));box-shadow:0 12px 34px -18px rgba(176,184,224,.8)}
+.dv.t4{border-color:rgba(201,168,217,.5);background:linear-gradient(160deg,rgba(201,168,217,.16),rgba(255,255,255,.02));box-shadow:0 14px 38px -18px rgba(201,168,217,.85)}
+.dv.t5{border:1px solid rgba(224,191,160,.6);background:linear-gradient(160deg,rgba(224,191,160,.18),rgba(255,255,255,.02));box-shadow:0 16px 42px -18px rgba(224,191,160,.9),inset 0 0 0 1px rgba(224,191,160,.18)}
+.dv.t6{border:1px solid rgba(242,217,155,.62);background:linear-gradient(150deg,#1c1721,#2b2233 45%,#1c1721);box-shadow:0 18px 46px -16px rgba(242,217,155,.55),inset 0 0 40px rgba(242,217,155,.07)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 回总目录</a>
+<header>
+  <h1>竞 技 中 心</h1>
+  <div class="sub">段位、排行榜、同门 PK</div>
+</header>
+
+<div class="dv" id="dvBox">
+  <div class="dvtier"><span id="dvName">听松</span><span class="dvstar" id="dvStar">III</span></div>
+  <div class="dvmotto" id="dvMotto">松下听风，始知其声</div>
+  <div class="dvbar"><i id="dvBar" style="width:0%"></i></div>
+  <div class="dvmeta"><span id="dvLp">0 LP</span><span id="dvNext"></span></div>
+  <div class="dvseason" id="dvSeason"></div>
+</div>
+
+<div class="secttl"><h3>下 沉 页</h3><span></span></div>
+<a class="ent" href="../arena/" data-local="五行通关录-竞技场.html"><b>竞技场 · 完整版</b>
+  <span>书院榜、好友榜、成绩码、段位卡与全部 PK 入口。</span></a>
+
+<div class="secttl"><h3>同 门 P K</h3><span>9 题抢答 · 每题 10 秒</span></div>
+<div id="pk"></div>
+
+<footer><a href="../">回总目录</a>·<a href="../xuexi/" data-local="学业中心.html">学业中心</a></footer>
+</div>
+<script>
+
+const LECS = [{"num": "一", "title": "阴阳五行", "key": "sx_l1_v1", "url": "diyijiang", "tags": 23, "lv": 9}, {"num": "二", "title": "十二地支", "key": "sx_l2_v1", "url": "dierjiang", "tags": 10, "lv": 9}, {"num": "三", "title": "六合六冲", "key": "sx_l3_v1", "url": "disanjiang", "tags": 9, "lv": 9}, {"num": "四", "title": "六穿", "key": "sx_l4_v1", "url": "disijiang", "tags": 10, "lv": 10}, {"num": "五", "title": "三合三会", "key": "sx_l5_v1", "url": "diwujiang", "tags": 9, "lv": 9}, {"num": "六", "title": "十神六亲", "key": "sx_l6_v1", "url": "diliuke", "tags": 41, "lv": 10}];
+const RANK_KEY = 'sx_rank_v1';
+const RTIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
+const RCOLORS = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d9','#e0bfa0','#f2d99b'];
+const TITLES = [
+  {n:'童生', s:0}, {n:'秀才', s:80}, {n:'举人', s:200}, {n:'贡士', s:400},
+  {n:'进士', s:700}, {n:'探花', s:1050}, {n:'榜眼', s:1450}, {n:'状元', s:1900}
+];
+function read(k){ try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function statsOf(S){
+  if(!S) return {stars:0, mast:0, best:0, total:0};
+  var stars = 0, mast = 0;
+  var lv = S.levels || {};
+  for(var k in lv) stars += (lv[k].stars || 0);
+  var tags = S.tags || {};
+  for(var t in tags) if((tags[t].m||0) >= 90) mast++;
+  var best = (S.runBest && Math.max(S.runBest.timed||0, S.runBest.lives||0, S.runBest.endless||0)) || 0;
+  return {stars:stars, mast:mast, best:best, total: stars*8 + mast*12 + best*10};
+}
+function rankInfo(){
+  var R = read(RANK_KEY) || {lp:0, peak:0, season:0};
+  var lp = R.lp || 0;
+  var t = Math.min(6, Math.floor(lp/100)), inner = lp - t*100;
+  var star = inner < 34 ? 'III' : inner < 67 ? 'II' : 'I';
+  var S = Math.floor((Date.now() - Date.UTC(2026,0,1)) / (60*86400000)) + 1;
+  var left = Math.ceil((Date.UTC(2026,0,1) + S*60*86400000 - Date.now())/86400000);
+  return {lp:lp, tier:t, name:RTIERS[t], star:star, color:RCOLORS[t], season:R.season||S, left:left, peak:R.peak||0};
+}
+function titleOf(score){ var t = TITLES[0]; for(var i=0;i<TITLES.length;i++) if(score >= TITLES[i].s) t = TITLES[i]; return t; }
+function lecPct(S, tg){ if(!S) return 0; var tags = S.tags||{}, sum = 0; for(var k in tags) sum += (tags[k].m||0); return Math.round(sum/tg); }
+
+(function(){
+  var R = rankInfo();
+  var motos = ['松下听风，始知其声','临水观澜，见其起伏','举目揽月，心有所属',
+               '云从足下，行止由心','御风而行，不假舟楫','凌霄之上，再无一物','太虚之境，无我无人'];
+  var box = document.getElementById('dvBox');
+  box.className = 'dv t' + R.tier;
+  document.getElementById('dvName').textContent = R.name;
+  document.getElementById('dvName').style.color = R.color;
+  document.getElementById('dvStar').textContent = R.star;
+  document.getElementById('dvStar').style.color = R.color;
+  document.getElementById('dvMotto').textContent = motos[R.tier];
+  document.getElementById('dvBar').style.width = Math.max(2, R.lp % 100) + '%';
+  document.getElementById('dvLp').textContent = R.lp + ' LP';
+  document.getElementById('dvNext').textContent = R.tier < 6
+    ? ('距 ' + RTIERS[R.tier+1] + ' III 还差 ' + (100 - (R.lp % 100)) + ' LP')
+    : '已至最高段位';
+  document.getElementById('dvSeason').textContent =
+    '第 ' + R.season + ' 赛季 · 还剩 ' + R.left + ' 天 · 赛季结束按本赛季最高段位的 30% 接力';
+
+  document.getElementById('pk').innerHTML = LECS.map(function(L){
+    return '<div class="ent" style="padding:13px 15px"><b>' + L.num + ' · ' + L.title + '</b>'
+      + '<div class="links" style="margin-top:9px">'
+      + '<a href="../' + L.url + '/?pk=easy" data-local="' + L.file + '?pk=easy">轻松</a>'
+      + '<a href="../' + L.url + '/?pk=normal" data-local="' + L.file + '?pk=normal">标准</a>'
+      + '<a href="../' + L.url + '/?pk=hard" data-local="' + L.file + '?pk=hard">挑战</a>'
+      + '</div></div>';
+  }).join('');
+})();
+</script>
+
+<script>
+(function(){
+  if(location.protocol !== 'file:') return;
+  var as = document.querySelectorAll('[data-local]');
+  for(var i=0;i<as.length;i++) as[i].setAttribute('href', as[i].getAttribute('data-local'));
+})();
+</script>
+</body>
+</html>
