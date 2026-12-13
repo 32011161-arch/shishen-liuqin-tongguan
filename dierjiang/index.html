@@ -2104,37 +2104,47 @@ function bindPreBtn(){
 let LAST_LEVEL = null;
 
 
-/* ---------- 段位（LP） ---------- */
-const RANK_KEY = 'sx_rank_v1';
-const RANK_TIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
-const RANK_COLORS = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d8','#e0bfa0','#f2d99b'];
+
+/* ---------- 段位（赛季制） ---------- */
 const LP_MAX = 699;
-function rankState(){
-  try{ var r = localStorage.getItem(RANK_KEY); return r ? JSON.parse(r) : {lp:0, peak:0, last:0}; }catch(e){ return {lp:0, peak:0, last:0}; }
+const RANK_KEY = 'sx_rank_v1';
+const SEASON_DAYS = 60;
+const SEASON_EPOCH = Date.UTC(2026, 0, 1);
+const RANK_TIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
+function seasonNow(){ return Math.floor((Date.now() - SEASON_EPOCH) / (SEASON_DAYS * 86400000)) + 1; }
+function seasonLeftDays(){
+  var s = seasonNow();
+  var end = SEASON_EPOCH + s * SEASON_DAYS * 86400000;
+  return Math.max(0, Math.ceil((end - Date.now()) / 86400000));
 }
 function rankSave(R){ try{ localStorage.setItem(RANK_KEY, JSON.stringify(R)); }catch(e){} }
-function rankDecay(R){
-  if(!R.last) return 0;
-  var days = (Date.now() - R.last) / 86400000;
-  if(days < 60) return 0;
-  var drop = Math.min(120, Math.floor(days/60) * 40);
-  R.lp = Math.max(0, (R.lp||0) - drop);
-  R.last = Date.now();
-  return drop;
+function rankState(){
+  var R = null;
+  try{ var raw = localStorage.getItem(RANK_KEY); R = raw ? JSON.parse(raw) : null; }catch(e){ R = null; }
+  var S = seasonNow();
+  if(!R){ R = {season:S, lp:0, peak:0, last:0, history:[]}; return R; }
+  if(R.season !== S){
+    var carry = Math.round((R.peak || 0) * 0.3);
+    if(!R.history) R.history = [];
+    R.history.push({season:R.season, peak:R.peak || 0, lp:R.lp || 0});
+    if(R.history.length > 12) R.history = R.history.slice(-12);
+    R.season = S; R.lp = carry; R.peak = carry; R.last = Date.now(); R.fresh = true;
+    rankSave(R);
+  }
+  return R;
 }
 function addLP(d){
   var R = rankState();
-  rankDecay(R);
-  R.lp = Math.max(0, Math.min(LP_MAX, (R.lp||0) + d));
-  if(R.lp > (R.peak||0)) R.peak = R.lp;
+  R.lp = Math.max(0, Math.min(LP_MAX, (R.lp || 0) + d));
+  if(R.lp > (R.peak || 0)) R.peak = R.lp;
   R.last = Date.now();
   rankSave(R);
   return R;
 }
 function rankOf(lp){
   var t = Math.min(6, Math.floor(lp / 100));
-  var inner = lp - t*100;
-  return {tier:t, name:RANK_TIERS[t], color:RANK_COLORS[t], star: Math.min(3, 1 + Math.floor(inner/34)), inner:inner};
+  var inner = lp - t * 100;
+  return {tier:t, name:RANK_TIERS[t], star: inner < 34 ? 'III' : inner < 67 ? 'II' : 'I', inner:inner};
 }
 
 function renderQuestion(){
