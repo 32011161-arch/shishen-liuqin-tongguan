@@ -469,6 +469,15 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 #posterOv .pv{max-width:400px;width:100%;text-align:center;margin:auto}
 #posterOv img{width:100%;border-radius:16px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #posterOv p{font-size:12px;color:#b3aa96;margin:12px 0 10px}
+
+.pkrow{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:8px}
+.pkrow b{font:700 16px/1 "Songti SC",serif}
+.pkrow .me{color:#8fd5bf}.pkrow .ai{color:#e0a08a}
+.pkrow .vs{color:#6f6757;font-size:11px}
+#pkGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+#pkGrid div{text-align:center;padding:12px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+#pkGrid b{display:block;font:700 20px/1.2 "Songti SC",serif;color:#f2d99b}
+#pkGrid span{font-size:10px;color:#8d8676}
 </style>
 </head>
 <body>
@@ -584,6 +593,21 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
         <button class="btn ghost" id="preSkip">跳 过</button>
         <button class="btn primary" id="preGo">开始答题 →</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ PK 结算 ============ -->
+  <section class="screen" id="scPKEnd">
+    <div class="res">
+      <div class="em" id="pkEmoji">⚔️</div>
+      <h2 id="pkResult">对 局 结 束</h2>
+      <div class="res-sub" id="pkSub"></div>
+      <div id="pkGrid"></div>
+      <div class="resacts">
+        <button class="btn ghost" id="pkAgain">再来一局</button>
+        <button class="btn primary" id="pkArena">去竞技场</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:9px" id="pkHome">返回闯关图</button>
     </div>
   </section>
 
@@ -2085,6 +2109,131 @@ function showPoster(c){
 }
 function closePoster(){ var o = document.getElementById('posterOv'); if(o) o.parentNode.removeChild(o); }
 
+
+/* ==================================================================
+   同门 PK：9 题抢答，每题 10 秒
+   ================================================================== */
+let PK = null;
+const PK_SEC = 10;
+const PK_DIFF = {
+  easy:   {n:'轻松', acc:0.55, base:7,  who:'守拙'},
+  normal: {n:'标准', acc:0.72, base:9,  who:'清和'},
+  hard:   {n:'挑战', acc:0.86, base:11, who:'子墨'}
+};
+function pkHud(){
+  if(!PK) return;
+  const cb = $('#combo');
+  if(cb) cb.innerHTML = '<span class="me">' + PK.me + '</span> : <span class="ai">' + PK.ai + '</span>';
+  const fl = $('#qFill');
+  if(fl) fl.style.width = Math.round(PK.idx / PK.total * 100) + '%';
+  const q = curQ();
+  const meta = (q && TAGS[q.tag]) ? (TAGS[q.tag].g + ' · ' + TAGS[q.tag].n) : '综合';
+  const md = $('#qmeta');
+  if(md) md.innerHTML = 'PK 第 <b>' + (PK.idx+1) + '</b> / ' + PK.total + ' 回合　·　对手：' + PK.D.who + '　·　' + meta;
+}
+function startPK(diff){
+  const D = PK_DIFF[diff] || PK_DIFF.normal;
+  let pool = [];
+  LEVELS.forEach(function(L){ try{ pool = pool.concat(L.pool()); }catch(e){} });
+  if(!pool.length){ toast('这一讲还没有题目'); return; }
+  const qs = shuffle(pool).slice(0, Math.min(9, pool.length));
+  if(RUN && RUN.timer){ clearInterval(RUN.timer); }
+  RUN = null;
+  stopTimer();
+  PK = {diff:diff, D:D, me:0, ai:0, idx:0, total:qs.length, streak:0, best:0,
+        t0:Date.now(), timer:null, ended:false, qs:qs};
+  QZ = {id:'PK', name:'同门 PK', sub:'', qs:[], idx:0, correct:0, combo:0, maxCombo:0,
+        answers:[], checked:false, limitSec:0, t0:Date.now(), left:0, timer:null,
+        backTo:'home', wrongList:[], pk:PK};
+  show('scQuiz');
+  pkNextQuestion();
+  PK.timer = setInterval(pkTick, 200);
+  pkTick();
+}
+function pkNextQuestion(){
+  if(!PK) return;
+  PK.t0 = Date.now();
+  QZ.qs = [PK.qs[PK.idx]];
+  QZ.idx = 0;
+  QZ.checked = false;
+  renderQuestion();
+  pkHud();
+}
+function pkTick(){
+  if(!PK || PK.ended) return;
+  const left = PK_SEC - (Date.now() - PK.t0)/1000;
+  const el = $('#timer');
+  if(el){
+    el.textContent = left > 0 ? Math.ceil(left) + 's' : '0s';
+    el.classList.toggle('warn', left <= 3);
+  }
+  if(left <= 0 && QZ && !QZ.checked){ pkTimeout(); }
+}
+function pkTimeout(){
+  if(!QZ || QZ.checked) return;
+  const q = curQ();
+  if(q.t === 'single'){ QZ.sel = ((q.ans + 1) % q.opts.length); }
+  else if(q.t === 'multi'){ const pick = []; for(let i=0;i<q.opts.length;i++){ if(q.ans.indexOf(i) < 0){ pick.push(i); break; } } QZ.sel = pick; }
+  else if(q.t === 'judge'){ QZ.sel = q.ans ? 0 : 1; }
+  else { QZ.sel = null; }
+  checkAnswer();
+}
+function pkAfterAnswer(ok){
+  if(!PK || PK.ended) return;
+  const left = Math.max(0, PK_SEC - (Date.now() - PK.t0)/1000);
+  let gain = 0;
+  if(ok){
+    gain = 10 + Math.floor(left);
+    PK.streak++;
+    if(PK.streak > PK.best) PK.best = PK.streak;
+    if(PK.streak >= 3) SFX.level();
+  }else{
+    PK.streak = 0;
+    SFX.lose();
+  }
+  PK.me += gain;
+  const hit = Math.random() < PK.D.acc;
+  const aiGain = hit ? (PK.D.base + Math.floor(Math.random()*5)) : 0;
+  PK.ai += aiGain;
+  pkHud();
+  const fb = $('#fb');
+  if(fb && fb.querySelector('p, div')){
+    fb.innerHTML += '<div class="pkrow"><span class="me">你 ' + (gain ? '+' + gain : '+0') + '</span>'
+      + '<span class="vs">·</span><span class="ai">' + PK.D.who + ' ' + (aiGain ? '+' + aiGain : '+0') + '</span></div>';
+  }
+  PK.idx++;
+  if(PK.idx >= PK.total){ pkFinish(); return; }
+  $('#qNext').disabled = false;
+  $('#qNext').textContent = '下一题 →';
+}
+function pkFinish(){
+  if(!PK || PK.ended) return;
+  PK.ended = true;
+  if(PK.timer){ clearInterval(PK.timer); PK.timer = null; }
+  const me = PK.me, ai = PK.ai;
+  const win = me > ai, tie = me === ai;
+  if(!S.arena) S.arena = {wins:0, losses:0, ties:0, streak:0, bestStreak:0, plays:0};
+  S.arena.plays++;
+  if(win){
+    S.arena.wins++;
+    S.arena.streak++;
+    if(S.arena.streak > S.arena.bestStreak) S.arena.bestStreak = S.arena.streak;
+  }else if(tie){ S.arena.ties++; }
+  else { S.arena.losses++; S.arena.streak = 0; }
+  save(); refreshTop();
+
+  $('#pkEmoji').textContent = win ? '🏆' : tie ? '🤝' : '💤';
+  $('#pkResult').textContent = win ? '你 赢 了' : tie ? '平 局' : '再 来 一 次';
+  $('#pkSub').innerHTML = '对手：' + PK.D.who + '（' + PK.D.n + '）　·　当前连胜 <b style="color:#f2d99b">' + S.arena.streak + '</b>';
+  $('#pkGrid').innerHTML = [
+    ['你', me], [PK.D.who, ai], ['最高连对', PK.best]
+  ].map(function(x){ return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
+  $('#pkAgain').onclick = function(){ startPK(PK.diff); };
+  $('#pkArena').onclick = function(){ location.href = '../arena/'; };
+  $('#pkHome').onclick = function(){ PK = null; go('home'); };
+  show('scPKEnd');
+}
+
 function renderQuestion(){
   const q = curQ();
   QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {}; QZ.view = null;
@@ -2243,7 +2392,9 @@ function checkAnswer(){
     });
   }
 
-  if(QZ.run){
+  if(QZ.pk){
+    pkAfterAnswer(ok);
+  }else if(QZ.run){
     runAfterAnswer(ok);
   }else{
     $('#qNext').disabled = false;
@@ -2263,6 +2414,10 @@ function answerTextOf(q){
 }
 
 function nextQ(){
+  if(QZ && QZ.pk){
+    if(PK && !PK.ended && PK.idx < PK.total){ pkNextQuestion(); }
+    return;
+  }
   if(QZ && QZ.run){
     if(RUN.ended){ finishRun(''); return; }
     RUN.idx++;
@@ -3405,7 +3560,7 @@ function boot(){
   refreshTop();
   show('scHome');
   setTimeout(drawMapPath, 60);
-  if(!Object.keys(S.tags).length && !Object.keys(S.levels).length && !/[?&]l=/.test(location.search)) setTimeout(welcome, 420);
+  if(!Object.keys(S.tags).length && !Object.keys(S.levels).length && !/[?&](l|pk)=/.test(location.search)) setTimeout(welcome, 420);
   addEventListener('resize', ()=>{ if(curScreen==='scHome') drawMapPath(); });
   /* 键盘快捷键：1-5 选项，空格下一题 */
   document.addEventListener('keydown', e=>{
@@ -3439,6 +3594,17 @@ function boot(){
       startDirect(L);
     }
   }, 420);
+})();
+
+
+/* ---------- 深链：?pk=easy|normal|hard ---------- */
+(function(){
+  var m = (location.search || '').match(/[?&]pk=([a-z]+)/);
+  if(!m) return;
+  setTimeout(function(){
+    try{ closeModal(); }catch(e){}
+    startPK(m[1]);
+  }, 430);
 })();
 
 boot();
