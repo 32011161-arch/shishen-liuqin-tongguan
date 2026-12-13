@@ -1984,8 +1984,8 @@ let LAST_LEVEL = null;
 
 /* ---------- 段位（LP） ---------- */
 const RANK_KEY = 'sx_rank_v1';
-const RANK_TIERS = ['青桐','白银','黄金','铂金','钻石','星耀','王者'];
-const RANK_COLORS = ['#8d8676','#c8ccd0','#e8c88a','#9fd6d0','#9ec9f0','#c9a8f0','#f2d99b'];
+const RANK_TIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
+const RANK_COLORS = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d8','#e0bfa0','#f2d99b'];
 const LP_MAX = 699;
 function rankState(){
   try{ var r = localStorage.getItem(RANK_KEY); return r ? JSON.parse(r) : {lp:0, peak:0, last:0}; }catch(e){ return {lp:0, peak:0, last:0}; }
@@ -1994,8 +1994,8 @@ function rankSave(R){ try{ localStorage.setItem(RANK_KEY, JSON.stringify(R)); }c
 function rankDecay(R){
   if(!R.last) return 0;
   var days = (Date.now() - R.last) / 86400000;
-  if(days < 7) return 0;
-  var drop = Math.min(60, Math.floor(days/7) * 20);
+  if(days < 60) return 0;
+  var drop = Math.min(120, Math.floor(days/60) * 40);
   R.lp = Math.max(0, (R.lp||0) - drop);
   R.last = Date.now();
   return drop;
