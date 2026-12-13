@@ -55,6 +55,15 @@ footer{margin:26px 0 0;text-align:center;font-size:11px;color:#6f6757}
 footer a{color:#c99b45;text-decoration:none}
 textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
   border-radius:11px;color:#f2ece0;padding:10px;font-size:12px;font-family:inherit;resize:vertical;margin-bottom:8px}
+
+.dv{margin:14px 0 0;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.dvtier{display:flex;align-items:baseline;gap:8px}
+.dvtier span:first-child{font:700 24px/1.2 "Songti SC",serif;letter-spacing:.12em;color:#f6efe0}
+.dvstar{font:700 15px/1 "Songti SC",serif;color:#c99b45;letter-spacing:.1em}
+.dvbar{height:7px;border-radius:4px;background:rgba(0,0,0,.3);margin:12px 0 8px;overflow:hidden}
+.dvbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8fb3e0,#cfe3ff)}
+.dvmeta{display:flex;justify-content:space-between;font-size:11px;color:#8d8676}
+.dvpeak{margin-top:8px;font-size:10.5px;color:#6f6757}
 </style>
 </head>
 <body>
@@ -69,6 +78,13 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
   <div class="tn" id="rankName">童生</div>
   <div class="bar"><i id="rankBar" style="width:0%"></i></div>
   <div class="sc" id="rankScore">0 分<s id="rankNext">距秀才还差 80</s></div>
+</div>
+
+<div class="dv" id="dvBox">
+  <div class="dvtier"><span id="dvName">青桐</span><span class="dvstar" id="dvStar">III</span></div>
+  <div class="dvbar"><i id="dvBar" style="width:0%"></i></div>
+  <div class="dvmeta"><span id="dvLp">0 LP</span><span id="dvNext">距白银 III 还差 100 LP</span></div>
+  <div class="dvpeak" id="dvPeak">历史最高：青桐 III</div>
 </div>
 
 <div class="sec">
@@ -96,7 +112,7 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
 </div>
 
 <div class="tip">
-  <b>头衔怎么升</b>：积分 = 星数 × 8 + 精通知识点 × 12 + 挑战最高关 × 10，六讲合计。
+  <b>头衔怎么升</b>：积分 = 星数 × 8 + 精通知识点 × 12 + 挑战最高关 × 10，六讲合计。<br><b>段位（LP）</b>：答对 +4、答错 −3；PK 胜 +12、平 +2、负 −8；<b>7 天不玩扣 20 LP</b>（最多扣 60）。每 100 LP 升一段：青桐 → 白银 → 黄金 → 铂金 → 钻石 → 星耀 → 王者。
   把每一讲的关卡打到三星、知识点刷到精通，头衔就会往上走。
 </div>
 
@@ -114,10 +130,10 @@ const TITLES = [
   {n:'榜眼', s:1450, seal:'眼'}, {n:'状元', s:1900,seal:'状'}
 ];
 const AI = [
-  {n:'子墨', k:1.08, t:'举人'}, {n:'清和', k:0.96, t:'秀才'},
-  {n:'明德', k:0.88, t:'秀才'}, {n:'守拙', k:0.78, t:'童生'},
-  {n:'问道', k:0.70, t:'童生'}, {n:'知微', k:0.62, t:'童生'},
-  {n:'怀瑾', k:0.52, t:'童生'}, {n:'若谷', k:0.42, t:'童生'}
+  {n:'子墨', k:1.08, o:46}, {n:'清和', k:0.96, o:38},
+  {n:'明德', k:0.88, o:31}, {n:'守拙', k:0.78, o:25},
+  {n:'问道', k:0.70, o:20}, {n:'知微', k:0.62, o:16},
+  {n:'怀瑾', k:0.52, o:11}, {n:'若谷', k:0.42, o:7}
 ];
 
 function read(k){ try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
@@ -153,7 +169,7 @@ document.getElementById('rankBar').style.width = Math.max(2, Math.min(100, barPc
 /* 排行榜：AI 同门 + 我 */
 function titleOf(score){ let t = TITLES[0]; for(const x of TITLES) if(score >= x.s) t = x; return t.n; }
 const meName = '我';
-const rows = AI.map(function(a){ return {n:a.n, s: Math.max(0, Math.round(total * a.k + 12)), ai:true}; });
+const rows = AI.map(function(a){ return {n:a.n, s: Math.max(0, Math.round(total * a.k) + a.o), ai:true}; });
 rows.push({n:meName, s:total, me:true});
 rows.sort(function(a,b){ return b.s - a.s; });
 document.getElementById('board').innerHTML = rows.map(function(r, i){
@@ -210,7 +226,7 @@ document.getElementById('impBtn').onclick = function(){
 
 /* PK 入口 */
 const PKBOX = document.getElementById('pkList');
-PKBOX.innerHTML = LECs.map(function(L){
+PKBOX.innerHTML = LECS.map(function(L){
   return '<div class="pkcard"><b>' + L.num + ' · ' + L.title + '</b>'
     + '<span>9 题抢答 · 每题 10 秒 · 赢在又快又准</span>'
     + '<div class="pkrow">'
@@ -219,6 +235,37 @@ PKBOX.innerHTML = LECs.map(function(L){
     + '<a class="btn go" href="../' + L.url + '/?pk=hard">挑战</a>'
     + '</div></div>';
 }).join('');
+
+/* ---------- 段位（LP） ---------- */
+const RANK_KEY = 'sx_rank_v1';
+const RTIERS = ['青桐','白银','黄金','铂金','钻石','星耀','王者'];
+function rState(){ try{ var r = localStorage.getItem(RANK_KEY); return r ? JSON.parse(r) : {lp:0,peak:0,last:0}; }catch(e){ return {lp:0,peak:0,last:0}; } }
+function rSave(R){ try{ localStorage.setItem(RANK_KEY, JSON.stringify(R)); }catch(e){} }
+function rOf(lp){
+  var t = Math.min(6, Math.floor(lp/100)), inner = lp - t*100;
+  var star = inner < 34 ? 'III' : inner < 67 ? 'II' : 'I';
+  return {t:t, name:RTIERS[t], star:star, inner:inner};
+}
+(function(){
+  var R = rState();
+  var drop = 0;
+  if(R.last){
+    var days = (Date.now() - R.last) / 86400000;
+    if(days >= 7){ drop = Math.min(60, Math.floor(days/7)*20); R.lp = Math.max(0, R.lp - drop); R.last = Date.now(); rSave(R); }
+  }
+  var cur = rOf(R.lp || 0);
+  var peak = rOf(R.peak || 0);
+  document.getElementById('dvName').textContent = cur.name;
+  document.getElementById('dvName').style.color = ['#a9a08d','#dfe3e6','#e8c88a','#9fd6d0','#9ec9f0','#c9a8f0','#f2d99b'][cur.t];
+  document.getElementById('dvStar').textContent = cur.star;
+  document.getElementById('dvBar').style.width = Math.max(2, cur.inner) + '%';
+  document.getElementById('dvLp').textContent = (R.lp||0) + ' LP';
+  var next = cur.t < 6 ? (RTIERS[cur.t+1] + ' III') : '已至王者';
+  document.getElementById('dvNext').textContent = cur.t < 6 ? ('距 ' + next + ' 还差 ' + (100 - cur.inner) + ' LP') : '已至最高段位';
+  document.getElementById('dvPeak').textContent = '历史最高：' + peak.name + ' ' + peak.star
+    + (drop ? ('　·　休眠 ' + Math.round(days) + ' 天，扣 ' + drop + ' LP') : '');
+})();
+
 </script>
 </body>
 </html>
