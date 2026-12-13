@@ -1,176 +1,167 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1014">
-<meta name="format-detection" content="telephone=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>旭宏五行 · 通关录</title>
-<meta name="description" content="旭宏国学文化书院《五行文化》系列闯关小游戏：第一讲阴阳五行、第二讲十二地支、第六课十神六亲。答对点亮，通关领证书。">
-<meta property="og:title" content="旭宏五行 · 通关录">
-<meta property="og:description" content="把整套五行课，做成能一关一关打下来的小游戏。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c0392b'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffeccd' font-family='serif'%3E行%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#0b1014;touch-action:manipulation;-webkit-text-size-adjust:100%}
-body{
-  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  color:#ece3cf;min-height:100vh;-webkit-font-smoothing:antialiased;
-  padding:0 18px calc(34px + env(safe-area-inset-bottom));
-  background:
-    radial-gradient(900px 520px at 12% -8%,rgba(192,57,43,.20),transparent 60%),
-    radial-gradient(760px 520px at 96% 4%,rgba(91,134,201,.14),transparent 62%),
-    radial-gradient(900px 700px at 50% 108%,rgba(79,157,138,.13),transparent 60%),
-    linear-gradient(180deg,#0b1014,#0d1319 40%,#0a0f13);
-  background-attachment:fixed;
-}
-.wrap{max-width:640px;margin:0 auto}
-header{padding:26px 2px 18px;display:flex;align-items:center;gap:12px}
-.seal{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;
-  background:linear-gradient(155deg,#d0453a,#8b2116);color:#ffeccd;font:700 24px/1 "Songti SC",serif;
-  box-shadow:inset 0 0 0 1px rgba(255,225,170,.42),0 8px 20px rgba(192,57,43,.42)}
-header h1{margin:0;font:700 21px/1.2 "Songti SC","STSong",serif;letter-spacing:.14em;color:#f8eddb}
-header p{margin:4px 0 0;font-size:11px;letter-spacing:.3em;color:#d8ab55;opacity:.9}
-.intro{margin:6px 2px 22px;font-size:12.5px;line-height:1.9;color:#a9a08d}
-.intro b{color:#f2d99b}
-.list{display:flex;flex-direction:column;gap:11px}
-.card{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:16px;text-decoration:none;
-  background:linear-gradient(150deg,rgba(255,255,255,.065),rgba(255,255,255,.012));
-  border:1px solid rgba(216,171,85,.22);transition:.18s}
-a.card:active{transform:scale(.985);background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03))}
-.card .no{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;
-  font:700 16px/1 "Songti SC",serif;background:rgba(255,255,255,.07);color:#d8cbb0;border:1px solid rgba(255,255,255,.09)}
+body{margin:0;background:#12110f;color:#e9e2d2;line-height:1.6;padding-bottom:46px;
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background-image:radial-gradient(120% 55% at 50% 0%,rgba(120,52,28,.34),transparent 60%),
+  radial-gradient(90% 45% at 10% 100%,rgba(30,74,62,.26),transparent 60%)}
+.wrap{max-width:620px;margin:0 auto;padding:0 15px}
+.back{display:inline-block;margin:16px 0 0;font-size:12px;color:#b98d3f;text-decoration:none}
+header{padding:26px 0 4px}
+h1{font:700 30px/1.3 "Songti SC",serif;letter-spacing:.06em;margin:0 0 8px;color:#f6efe0}
+.sub{font-size:12.5px;color:#9c9280;line-height:1.8}
+.stats{display:flex;gap:8px;margin:18px 0 6px}
+.stats div{flex:1;text-align:center;padding:13px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.stats b{display:block;font:700 21px/1.2 "Songti SC",serif;color:#f2d99b}
+.stats span{font-size:10px;color:#8d8676}
+.mod{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0 0}
+.mcard{padding:16px 15px;border-radius:17px;text-decoration:none;color:inherit;display:block;
+  background:linear-gradient(160deg,rgba(79,157,138,.12),rgba(255,255,255,.02));border:1px solid rgba(79,157,138,.26)}
+.mcard.gold{background:linear-gradient(160deg,rgba(216,171,85,.13),rgba(255,255,255,.02));border-color:rgba(216,171,85,.3)}
+.mcard i{display:block;font-style:normal;font-size:11px;color:#8d8676;letter-spacing:.16em;margin-bottom:6px}
+.mcard b{display:block;font:700 17px/1.4 "Songti SC",serif;color:#f4ecd8;letter-spacing:.06em}
+.mcard em{display:block;font-style:normal;font-size:11px;color:#8d8676;margin-top:5px;line-height:1.7}
+.secttl{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}
+.secttl h3{font:700 15px/1.4 "Songti SC",serif;letter-spacing:.12em;color:#e7dcc4;margin:0;display:flex;align-items:center;gap:8px}
+.secttl h3:before{content:'';width:3px;height:13px;background:#d8ab55;border-radius:2px}
+.secttl span{font-size:11px;color:#7d7462}
+.card{display:flex;align-items:center;gap:12px;padding:14px 15px;margin-bottom:9px;border-radius:16px;
+  text-decoration:none;color:inherit;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07)}
+.card .no{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font:700 16px/1 "Songti SC",serif;color:#fff3e2;background:linear-gradient(160deg,#b4452e,#8d2f1f)}
 .card .tx{flex:1;min-width:0}
-.card .tx b{display:block;font:600 15px/1.3 "Songti SC",serif;letter-spacing:.06em;color:#eee4cf}
-.card .tx i{display:block;font-style:normal;font-size:11.5px;color:#857d6c;margin-top:3px;line-height:1.5}
-.card .st{flex:none;font-size:10.5px;padding:4px 9px;border-radius:20px;letter-spacing:.1em}
-.card .st.on{background:rgba(79,157,138,.18);color:#8fd5bf;border:1px solid rgba(79,157,138,.4)}
-.card .st.soon{background:rgba(255,255,255,.05);color:#6f6a5d;border:1px solid rgba(255,255,255,.1)}
-.card.live .no{background:linear-gradient(155deg,#e3bb6a,#ad8130);color:#2a1c06;border-color:transparent}
-.card.soon{opacity:.62}
-.card.soon .tx b{color:#b6ad9b}
-footer{margin-top:22px;font-size:11px;line-height:1.9;color:#6f6a5d;text-align:center}
-footer b{color:#8fd5bf;font-weight:400}
-.alllink{display:flex;flex-direction:column;gap:3px;text-decoration:none;padding:13px 16px;margin:0 0 14px;
-  border-radius:14px;background:rgba(216,171,85,.10);border:1px solid rgba(216,171,85,.30)}
-.alllink span:first-child{font:700 15px/1.3 "Songti SC",serif;color:#f2d99b;letter-spacing:.06em}
-.alllink .al-sub{font-size:11px;color:#a89a80}
+.card .tx b{display:block;font:700 15px/1.4 "Songti SC",serif;color:#f4ecd8}
+.card .tx i{display:block;font-style:normal;font-size:11px;color:#8d8676;margin-top:2px}
+.card .pg{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.card .pg em{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#4f9d8a,#8fd5bf)}
+.card .pc{font:700 14px/1 "Songti SC",serif;color:#f2d99b;min-width:44px;text-align:right}
+.ent{display:block;padding:14px 15px;margin-bottom:9px;border-radius:15px;text-decoration:none;color:inherit;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.ent b{display:block;font:700 15px/1.4 "Songti SC",serif;color:#f4ecd8}
+.ent span{display:block;font-size:11.5px;color:#8d8676;margin-top:3px;line-height:1.7}
+footer{margin:28px 0 0;text-align:center;font-size:11px;color:#6f6757;line-height:2}
+footer a{color:#c99b45;text-decoration:none;margin:0 6px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{flex:1;min-width:90px;text-align:center;padding:10px 6px;border-radius:11px;text-decoration:none;
+  font-size:12px;color:#e7ddc9;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 
-.card .pg{margin-top:8px;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;display:block}
-.card .pg i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#4f9d8a,#8fd5bf)}
-.card .pg.low i{background:linear-gradient(90deg,#8d5a2f,#d8ab55)}
-.card .pgr{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#7d7462;margin-top:5px}
-.card .pgr b{color:#8fd5bf;font-size:11.5px;font-weight:600;line-height:1.3;font-family:inherit}
-.card .pgr b.warn{color:#e0c48a;font-size:11.5px;font-weight:600;font-family:inherit}
+.dv.t0{border-color:rgba(255,255,255,.09)}
+.dv.t1{border-color:rgba(143,179,168,.32);background:rgba(143,179,168,.05)}
+.dv.t2{border-color:rgba(159,196,216,.38);background:linear-gradient(160deg,rgba(159,196,216,.10),rgba(255,255,255,.02));box-shadow:0 10px 30px -18px rgba(159,196,216,.7)}
+.dv.t3{border-color:rgba(176,184,224,.45);background:linear-gradient(160deg,rgba(176,184,224,.14),rgba(255,255,255,.02));box-shadow:0 12px 34px -18px rgba(176,184,224,.8)}
+.dv.t4{border-color:rgba(201,168,217,.5);background:linear-gradient(160deg,rgba(201,168,217,.16),rgba(255,255,255,.02));box-shadow:0 14px 38px -18px rgba(201,168,217,.85)}
+.dv.t5{border:1px solid rgba(224,191,160,.6);background:linear-gradient(160deg,rgba(224,191,160,.18),rgba(255,255,255,.02));box-shadow:0 16px 42px -18px rgba(224,191,160,.9),inset 0 0 0 1px rgba(224,191,160,.18)}
+.dv.t6{border:1px solid rgba(242,217,155,.62);background:linear-gradient(150deg,#1c1721,#2b2233 45%,#1c1721);box-shadow:0 18px 46px -16px rgba(242,217,155,.55),inset 0 0 40px rgba(242,217,155,.07)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <span class="seal">行</span>
-    <div>
-      <h1>旭宏五行 · 通关录</h1>
-      <p>系 统 讲 · 六 讲</p>
-    </div>
-  </header>
-
-  <div class="intro">
-    把整套五行课，做成能<b>一关一关打下来</b>的小游戏。<br>
-    每答对一次，知识点就亮一点；<b>三次答对即为精通</b>。要点亮全部知识点、通过总考，才领得到书院的结业证书。
+<header>
+  <h1>旭宏五行 · 通关录</h1>
+  <div class="sub">六讲 · 56 关 · 6 场总考 · 904 题<br>一关一关打下来，知识点亮了才算学会。</div>
+  <div class="stats">
+    <div><b id="sCult">0</b><span>总修为</span></div>
+    <div><b id="sTitle">童生</b><span>头衔</span></div>
+    <div><b id="sRank">听松</b><span>段位</span></div>
   </div>
+</header>
 
-  <a class="alllink" href="arena/" data-local="五行通关录-竞技场.html" style="background:rgba(216,171,85,.14);border-color:rgba(216,171,85,.38)"><span>竞技场 · 头衔与 PK</span><span class="al-sub">书院榜 · 同门抢答 · 科举头衔 →</span></a><a class="alllink" href="report/" data-local="五行通关录-学习档案.html" style="margin-bottom:9px;background:rgba(79,157,138,.10);border-color:rgba(79,157,138,.30)"><span style="color:#8fd5bf">学习档案</span><span class="al-sub">六讲掌握度一页看全 · 最弱的一讲和下一步 →</span></a><a class="alllink" href="quanlan/" data-local="五行通关录-全部关卡.html">
-    <span>全部关卡一览</span>
-    <span class="al-sub">56 关 + 6 场总考 · 904 题 · 点哪关进哪关 →</span>
+<div class="mod">
+  <a class="mcard" href="xuexi/" data-local="学业中心.html">
+    <i>学 业</i>
+    <b>学业中心</b>
+    <em>进度 · 弱项 · 要点<br>每一关的掌握度</em>
   </a>
+  <a class="mcard gold" href="jingji/" data-local="竞技中心.html">
+    <i>竞 技</i>
+    <b>竞技中心</b>
+    <em>段位 · 排行榜<br>同门 PK</em>
+  </a>
+</div>
 
-  <div id="localbar" style="display:none;margin:12px 0 0;padding:11px 13px;border-radius:12px;
-  background:rgba(216,171,85,.12);border:1px solid rgba(216,171,85,.34);font-size:11.5px;line-height:1.7;color:#e6d3a6">
-  你在<b>本地</b>打开这个文件。如果某一讲点不开，说明各讲文件不在同一文件夹——
-  <a href="https://32011161-arch.github.io/shishen-liuqin-tongguan/" style="color:#f2d99b;font-weight:600">点这里打开线上版 →</a>
+<div class="secttl"><h3>六 讲 直 达</h3><span>点进去开打</span></div>
+<div id="list"></div>
+
+<div class="secttl"><h3>常 用 入 口</h3><span></span></div>
+<div class="links">
+  <a href="quanlan/" data-local="五行通关录-全部关卡.html">全部关卡</a>
+  <a href="report/" data-local="五行通关录-学习档案.html">学习档案</a>
+  <a href="arena/" data-local="五行通关录-竞技场.html">竞技场</a>
+</div>
+
+<footer>
+  旭宏国学文化书院 · 五行文化系统课<br>
+  <a href="quanlan/" data-local="五行通关录-全部关卡.html">全部关卡</a>·<a href="report/" data-local="五行通关录-学习档案.html">学习档案</a>·<a href="arena/" data-local="五行通关录-竞技场.html">竞技场</a>
+</footer>
 </div>
 <script>
+
+const LECS = [{"num": "一", "title": "阴阳五行", "key": "sx_l1_v1", "url": "diyijiang", "tags": 23, "lv": 9}, {"num": "二", "title": "十二地支", "key": "sx_l2_v1", "url": "dierjiang", "tags": 10, "lv": 9}, {"num": "三", "title": "六合六冲", "key": "sx_l3_v1", "url": "disanjiang", "tags": 9, "lv": 9}, {"num": "四", "title": "六穿", "key": "sx_l4_v1", "url": "disijiang", "tags": 10, "lv": 10}, {"num": "五", "title": "三合三会", "key": "sx_l5_v1", "url": "diwujiang", "tags": 9, "lv": 9}, {"num": "六", "title": "十神六亲", "key": "sx_l6_v1", "url": "diliuke", "tags": 41, "lv": 10}];
+const RANK_KEY = 'sx_rank_v1';
+const RTIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
+const RCOLORS = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d9','#e0bfa0','#f2d99b'];
+const TITLES = [
+  {n:'童生', s:0}, {n:'秀才', s:80}, {n:'举人', s:200}, {n:'贡士', s:400},
+  {n:'进士', s:700}, {n:'探花', s:1050}, {n:'榜眼', s:1450}, {n:'状元', s:1900}
+];
+function read(k){ try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function statsOf(S){
+  if(!S) return {stars:0, mast:0, best:0, total:0};
+  var stars = 0, mast = 0;
+  var lv = S.levels || {};
+  for(var k in lv) stars += (lv[k].stars || 0);
+  var tags = S.tags || {};
+  for(var t in tags) if((tags[t].m||0) >= 90) mast++;
+  var best = (S.runBest && Math.max(S.runBest.timed||0, S.runBest.lives||0, S.runBest.endless||0)) || 0;
+  return {stars:stars, mast:mast, best:best, total: stars*8 + mast*12 + best*10};
+}
+function rankInfo(){
+  var R = read(RANK_KEY) || {lp:0, peak:0, season:0};
+  var lp = R.lp || 0;
+  var t = Math.min(6, Math.floor(lp/100)), inner = lp - t*100;
+  var star = inner < 34 ? 'III' : inner < 67 ? 'II' : 'I';
+  var S = Math.floor((Date.now() - Date.UTC(2026,0,1)) / (60*86400000)) + 1;
+  var left = Math.ceil((Date.UTC(2026,0,1) + S*60*86400000 - Date.now())/86400000);
+  return {lp:lp, tier:t, name:RTIERS[t], star:star, color:RCOLORS[t], season:R.season||S, left:left, peak:R.peak||0};
+}
+function titleOf(score){ var t = TITLES[0]; for(var i=0;i<TITLES.length;i++) if(score >= TITLES[i].s) t = TITLES[i]; return t; }
+function lecPct(S, tg){ if(!S) return 0; var tags = S.tags||{}, sum = 0; for(var k in tags) sum += (tags[k].m||0); return Math.round(sum/tg); }
+
 (function(){
-  if(location.protocol === 'file:'){
-    var b = document.getElementById('localbar');
-    if(b) b.style.display = 'block';
-  }
+  var total = 0, pcts = [];
+  LECS.forEach(function(L){
+    var S = read(L.key);
+    var st = statsOf(S);
+    total += st.total;
+    pcts.push({L:L, pct: lecPct(S, L.tags), st:st});
+  });
+  var T = titleOf(total), R = rankInfo();
+  document.getElementById('sCult').textContent = total;
+  document.getElementById('sTitle').textContent = T.n;
+  document.getElementById('sRank').textContent = R.name + ' ' + R.star;
+  document.getElementById('sRank').style.color = R.color;
+  document.getElementById('list').innerHTML = pcts.map(function(x){
+    return '<a class="card" href="' + x.L.url + '/" data-local="' + x.L.file + '">'
+      + '<span class="no">' + x.L.num + '</span>'
+      + '<span class="tx"><b>第' + x.L.num + '讲 · ' + x.L.title + '</b>'
+      + '<i>' + (x.pct > 0 ? ('已掌握 ' + x.pct + '%') : '还没开始') + '</i>'
+      + '<span class="pg"><em style="width:' + x.pct + '%"></em></span></span>'
+      + '<span class="pc">' + x.pct + '%</span></a>';
+  }).join('');
 })();
 </script>
-<div class="list" style="margin-top:10px">
-    <a class="card live" href="diyijiang/" data-local="第一讲-阴阳五行-通关游戏.html">
-      <span class="no">一</span>
-      <span class="tx"><b>第一讲 · 阴阳五行</b><i>识人 · 相处 · 用人 · 读局 · 修己（85% 实战）</i><span class="pg" data-pg="sx_l1_v1"><i style="width:0%"></i></span><span class="pgr" data-pgr="sx_l1_v1"><span>掌握度</span><b>未开始</b></span></span>
-      <span class="st on">可玩</span>
-    </a>
-    <a class="card live" href="dierjiang/" data-local="第二讲-十二地支-通关游戏.html">
-      <span class="no">二</span>
-      <span class="tx"><b>第二讲 · 十二地支</b><i>识人 · 认局 · 用人（89% 实战）</i><span class="pg" data-pg="sx_l2_v1"><i style="width:0%"></i></span><span class="pgr" data-pgr="sx_l2_v1"><span>掌握度</span><b>未开始</b></span></span>
-      <span class="st on">可玩</span>
-    </a>
-    <a class="card live" href="disanjiang/" data-local="第三讲-六合六冲-通关游戏.html">
-      <span class="no">三</span>
-      <span class="tx"><b>第三讲 · 六合六冲</b><i>谁能合 · 谁相冲 · 冲战怎么解（90% 实战）</i><span class="pg" data-pg="sx_l3_v1"><i style="width:0%"></i></span><span class="pgr" data-pgr="sx_l3_v1"><span>掌握度</span><b>未开始</b></span></span>
-      <span class="st on">可玩</span>
-    </a>
-    <a class="card live" href="disijiang/" data-local="第四讲-六穿-通关游戏.html">
-      <span class="no">四</span>
-      <span class="tx"><b>第四讲 · 六穿</b><i>看不见的坑 · 三刑自刑 · 同宫暗合（92% 实战）</i><span class="pg" data-pg="sx_l4_v1"><i style="width:0%"></i></span><span class="pgr" data-pgr="sx_l4_v1"><span>掌握度</span><b>未开始</b></span></span>
-      <span class="st on">可玩</span>
-    </a>
-    <a class="card live" href="diwujiang/" data-local="第五讲-三合三会-通关游戏.html">
-      <span class="no">五</span>
-      <span class="tx"><b>第五讲 · 三合三会</b><i>搭班子 · 三会 · 半合 · 旺衰（91% 实战）</i><span class="pg" data-pg="sx_l5_v1"><i style="width:0%"></i></span><span class="pgr" data-pgr="sx_l5_v1"><span>掌握度</span><b>未开始</b></span></span>
-      <span class="st on">可玩</span>
-    </a>
-    <a class="card live" href="diliuke/" data-local="十神六亲-通关游戏.html">
-      <span class="no">六</span>
-      <span class="tx"><b>第六课 · 十神六亲</b><i>认人 · 相处 · 断事 · 修己（94% 实战）</i><span class="pg" data-pg="sx_l6_v1"><i style="width:0%"></i></span><span class="pgr" data-pgr="sx_l6_v1"><span>掌握度</span><b>未开始</b></span></span>
-      <span class="st on">可玩</span>
-    </a>
-  </div>
 
-  <footer>
-    <div style="margin-bottom:10px;padding:12px 14px;border-radius:13px;text-align:left;
-      background:rgba(216,171,85,.08);border:1px solid rgba(216,171,85,.22);font-size:11.5px;line-height:1.8;color:#a9a08d">
-      <b style="color:#f2d99b">每一讲都有「挑战模式」</b>——<span style="color:#cfe8dd">限时闯关</span>（3 分钟）、
-      <span style="color:#cfe8dd">生命模式</span>（3 条命）、<span style="color:#cfe8dd">无限模式</span>（一命通关，比最高关数）。
-      题照做，错题照样进错题本。
-    </div>
-    旭宏国学文化书院 · 五行文化系统课<br>
-    进度存在本机，下次打开接着玩 · <b>右上角 ··· 可发送给朋友</b>
-  </footer>
-</div>
 <script>
-/* 本地打开时（file:），把链接换成同目录的文件名 */
 (function(){
   if(location.protocol !== 'file:') return;
-  document.querySelectorAll('[data-local]').forEach(function(a){
-    a.setAttribute('href', a.getAttribute('data-local'));
-  });
+  var as = document.querySelectorAll('[data-local]');
+  for(var i=0;i<as.length;i++) as[i].setAttribute('href', as[i].getAttribute('data-local'));
 })();
 </script>
-<script>
-(function(){
-  var TK = {"sx_l1_v1": 23, "sx_l2_v1": 10, "sx_l3_v1": 9, "sx_l4_v1": 10, "sx_l5_v1": 9, "sx_l6_v1": 41};
-  function read(k){ try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
-  var all = 0, n = 0, started = 0;
-  Object.keys(TK).forEach(function(k){
-    var S = read(k), total = TK[k], sum = 0;
-    if(S && S.tags){ for(var t in S.tags){ sum += (S.tags[t] && S.tags[t].m) || 0; } }
-    var pct = total ? Math.round(sum / total) : 0;
-    all += pct; n++; if(pct > 0) started++;
-    var bar = document.querySelector('[data-pg="' + k + '"]');
-    var row = document.querySelector('[data-pgr="' + k + '"]');
-    if(bar){ bar.firstElementChild.style.width = pct + '%'; if(pct < 60) bar.classList.add('low'); }
-    if(row){ var b = row.querySelector('b'); if(pct > 0){ b.textContent = pct + '%'; if(pct < 60) b.classList.add('warn'); } }
-  });
-  if(started > 0){
-    var avg = Math.round(all / n);
-    var head = document.querySelector('header p');
-    if(head) head.textContent = '六 讲 · 总掌握度 ' + avg + '%';
-  }
-})();
-</script></body>
+</body>
 </html>
