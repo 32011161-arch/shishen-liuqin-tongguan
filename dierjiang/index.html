@@ -2060,6 +2060,7 @@ function pkFinish(){
   }else if(tie){ S.arena.ties++; }
   else { S.arena.losses++; S.arena.streak = 0; }
   save(); refreshTop();
+  try{ addLP(win ? 12 : (tie ? 2 : -8)); }catch(e){}
 
   $('#pkEmoji').textContent = win ? '🏆' : tie ? '🤝' : '💤';
   $('#pkResult').textContent = win ? '你 赢 了' : tie ? '平 局' : '再 来 一 次';
@@ -2101,6 +2102,40 @@ function bindPreBtn(){
   }
 }
 let LAST_LEVEL = null;
+
+
+/* ---------- 段位（LP） ---------- */
+const RANK_KEY = 'sx_rank_v1';
+const RANK_TIERS = ['青桐','白银','黄金','铂金','钻石','星耀','王者'];
+const RANK_COLORS = ['#8d8676','#c8ccd0','#e8c88a','#9fd6d0','#9ec9f0','#c9a8f0','#f2d99b'];
+const LP_MAX = 699;
+function rankState(){
+  try{ var r = localStorage.getItem(RANK_KEY); return r ? JSON.parse(r) : {lp:0, peak:0, last:0}; }catch(e){ return {lp:0, peak:0, last:0}; }
+}
+function rankSave(R){ try{ localStorage.setItem(RANK_KEY, JSON.stringify(R)); }catch(e){} }
+function rankDecay(R){
+  if(!R.last) return 0;
+  var days = (Date.now() - R.last) / 86400000;
+  if(days < 7) return 0;
+  var drop = Math.min(60, Math.floor(days/7) * 20);
+  R.lp = Math.max(0, (R.lp||0) - drop);
+  R.last = Date.now();
+  return drop;
+}
+function addLP(d){
+  var R = rankState();
+  rankDecay(R);
+  R.lp = Math.max(0, Math.min(LP_MAX, (R.lp||0) + d));
+  if(R.lp > (R.peak||0)) R.peak = R.lp;
+  R.last = Date.now();
+  rankSave(R);
+  return R;
+}
+function rankOf(lp){
+  var t = Math.min(6, Math.floor(lp / 100));
+  var inner = lp - t*100;
+  return {tier:t, name:RANK_TIERS[t], color:RANK_COLORS[t], star: Math.min(3, 1 + Math.floor(inner/34)), inner:inner};
+}
 
 function renderQuestion(){
   const q = curQ();
@@ -2261,6 +2296,7 @@ function checkAnswer(){
     });
   }
 
+  try{ addLP(ok ? 4 : -3); }catch(e){}
   if(QZ.pk){
     pkAfterAnswer(ok);
   }else if(QZ.run){
