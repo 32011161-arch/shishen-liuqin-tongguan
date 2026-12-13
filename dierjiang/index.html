@@ -464,6 +464,14 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
 #pkGrid div{text-align:center;padding:12px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 #pkGrid b{display:block;font:700 20px/1.2 "Songti SC",serif;color:#f2d99b}
 #pkGrid span{font-size:10px;color:#8d8676}
+
+#qPre{background:rgba(216,171,85,.14);border:1px solid rgba(216,171,85,.32);color:#e0c48a}
+#preOv{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:18px}
+#preOv .pv{max-width:420px;width:100%;background:#1b1713;border:1px solid rgba(216,171,85,.32);border-radius:18px;padding:20px 18px}
+#preOv h3{font:700 17px/1.4 "Songti SC",serif;color:#f4ecd8;margin:0 0 12px;letter-spacing:.04em}
+#preOv ul{list-style:none;padding:0;margin:0 0 16px}
+#preOv li{font-size:13px;line-height:1.85;color:#ddd3c0;padding:9px 12px;border-radius:11px;
+  background:rgba(255,255,255,.04);margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -527,7 +535,7 @@ input.txt:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,171,85,.1
   <!-- ============ 答题 ============ -->
   <section class="screen" id="scQuiz">
     <div class="qtop">
-      <button class="iconbtn" id="qBack">←</button>
+      <button class="iconbtn" id="qBack">←</button><button class="iconbtn" id="qPre" style="display:none;font-size:11px;width:auto;padding:0 8px">要点</button>
       <div class="qbar"><i id="qFill"></i></div>
       <div class="combo" id="combo">🔥0</div>
       <div class="timer" id="timer">--</div>
@@ -1521,6 +1529,7 @@ let curScreen = 'scHome';
 function show(id){
   if(id !== 'scQuiz' && QZ && QZ.timer){ clearInterval(QZ.timer); QZ.timer = null; }
   if(id !== 'scQuiz' && RUN && RUN.timer){ clearInterval(RUN.timer); RUN.timer = null; }
+  if(id !== 'scQuiz' && PK && PK.timer){ clearInterval(PK.timer); PK.timer = null; }
   $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
   curScreen = id;
   $$('#tabbar button').forEach(b=>{
@@ -2064,6 +2073,35 @@ function pkFinish(){
   show('scPKEnd');
 }
 
+
+/* ---------- 要点浮层（答题时随时重看） ---------- */
+function showPreOverlay(L){
+  if(!L || !L.pre) return;
+  closePreOverlay();
+  var ov = document.createElement('div');
+  ov.id = 'preOv';
+  ov.innerHTML = '<div class="pv"><h3>' + L.no + '　' + L.name + '</h3>'
+    + '<ul>' + L.pre.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>'
+    + '<button class="btn ghost block" onclick="closePreOverlay()">关 闭</button></div>';
+  document.body.appendChild(ov);
+  ov.onclick = function(e){ if(e.target === ov) closePreOverlay(); };
+}
+function closePreOverlay(){ var o = document.getElementById('preOv'); if(o) o.parentNode.removeChild(o); }
+function bindPreBtn(){
+  var b = document.getElementById('qPre');
+  if(!b) return;
+  var L = null;
+  var lid = (QZ && QZ.levelId) || LAST_LEVEL;
+  if(lid){ for(var i=0;i<ALL_LEVELS.length;i++){ if(ALL_LEVELS[i].id === lid){ L = ALL_LEVELS[i]; break; } } }
+  if(L && L.pre && L.pre.length){
+    b.style.display = '';
+    b.onclick = function(){ showPreOverlay(L); };
+  }else{
+    b.style.display = 'none';
+  }
+}
+let LAST_LEVEL = null;
+
 function renderQuestion(){
   const q = curQ();
   QZ.checked = false; QZ.sel = null; QZ.pairs = {}; QZ.place = {}; QZ.view = null;
@@ -2126,6 +2164,7 @@ function renderQuestion(){
   }
   $('#stage').innerHTML = body + '<div class="fb" id="fb"></div>';
   injectReadBtn();
+  bindPreBtn();
   $('#stage').scrollIntoView({block:'start',behavior:'smooth'});
 }
 
@@ -2440,6 +2479,8 @@ function startQuizForLevel(id){
     const prev = S.levels[LL.id];
     if(!LL.boss && prev && prev.plays > 0 && qs.length > 4) qs = shuffle(qs);
     startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+    QZ.levelId = LL.id;
+    bindPreBtn();
   };
   /* 第一次进这一关：先看要点卡 */
   if(L.pre && L.pre.length && !S.levels[L.id]){ showPre(L, go); return; }
@@ -3000,8 +3041,11 @@ function boot(){
   for(var i=0;i<ALL_LEVELS.length;i++){ if(ALL_LEVELS[i].id === m[1]){ L = ALL_LEVELS[i]; break; } }
   if(!L) return;
   var startDirect = function(LL){
+    LAST_LEVEL = LL.id;
     var qs = LL.boss ? LL.pool() : shuffle(LL.pool());
     startQuiz({id:LL.id, name:LL.name, sub:LL.sub, qs:qs, limitSec:LL.limitSec||0});
+    QZ.levelId = LL.id;
+    bindPreBtn();
   };
   setTimeout(function(){
     try{ closeModal(); }catch(e){}
