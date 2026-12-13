@@ -65,6 +65,21 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
 .dvmeta{display:flex;justify-content:space-between;font-size:11px;color:#8d8676}
 .dvmotto{margin-top:5px;font-size:11.5px;color:#8d8676;letter-spacing:.06em}
 .dvpeak{margin-top:8px;font-size:10.5px;color:#6f6757}
+
+.dv{position:relative;overflow:hidden;transition:.4s}
+.dv.t0{border-color:rgba(255,255,255,.09)}
+.dv.t1{border-color:rgba(143,179,168,.32);background:rgba(143,179,168,.05)}
+.dv.t2{border-color:rgba(159,196,216,.38);background:linear-gradient(160deg,rgba(159,196,216,.10),rgba(255,255,255,.02));box-shadow:0 10px 30px -18px rgba(159,196,216,.7)}
+.dv.t3{border-color:rgba(176,184,224,.45);background:linear-gradient(160deg,rgba(176,184,224,.14),rgba(255,255,255,.02));box-shadow:0 12px 34px -18px rgba(176,184,224,.8)}
+.dv.t4{border-color:rgba(201,168,217,.5);background:linear-gradient(160deg,rgba(201,168,217,.16),rgba(255,255,255,.02));box-shadow:0 14px 38px -18px rgba(201,168,217,.85)}
+.dv.t5{border:1px solid rgba(224,191,160,.6);background:linear-gradient(160deg,rgba(224,191,160,.18),rgba(255,255,255,.02));box-shadow:0 16px 42px -18px rgba(224,191,160,.9),inset 0 0 0 1px rgba(224,191,160,.18)}
+.dv.t6{border:1px solid rgba(242,217,155,.62);background:linear-gradient(150deg,#1c1721,#2b2233 45%,#1c1721);box-shadow:0 18px 46px -16px rgba(242,217,155,.55),inset 0 0 40px rgba(242,217,155,.07)}
+.dv.t6:after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(242,217,155,.16) 50%,transparent 58%);
+  animation:szh 5s linear infinite;pointer-events:none}
+@keyframes szh{0%{transform:translateX(-40%)}100%{transform:translateX(40%)}}
+.dv .dvtier span:first-child{text-shadow:0 0 18px currentColor}
+.dvseason{margin-top:6px;font-size:10.5px;color:#8d8676;letter-spacing:.05em}
+.dv.t4 .dvseason,.dv.t5 .dvseason,.dv.t6 .dvseason{color:#c9a96e}
 </style>
 </head>
 <body>
@@ -87,6 +102,7 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
   <div class="dvbar"><i id="dvBar" style="width:0%"></i></div>
   <div class="dvmeta"><span id="dvLp">0 LP</span><span id="dvNext">距白银 III 还差 100 LP</span></div>
   <div class="dvpeak" id="dvPeak">历史最高：听松 III</div>
+  <div class="dvseason" id="dvSeason"></div>
 </div>
 
 <div class="sec">
@@ -114,7 +130,7 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
 </div>
 
 <div class="tip">
-  <b>头衔怎么升</b>：积分 = 星数 × 8 + 精通知识点 × 12 + 挑战最高关 × 10，六讲合计。<br><b>段位（LP）</b>：答对 +4、答错 −3；PK 胜 +12、平 +2、负 −8；<b>7 天不玩扣 20 LP</b>（最多扣 60）。每 100 LP 升一段：听松 → 观澜 → 揽月 → 乘云 → 御风 → 凌霄 → 太虚。<br><b>休眠</b>：连续 <b>60 天</b> 不练，扣 40 LP（最多扣 120）——回来练几题就补得回来。
+  <b>头衔（功名）</b>：只升不降，看的是六讲合计的<b>总修为</b>——星数 × 8 + 精通知识点 × 12 + 挑战最高关 × 10。和段位无关：段位掉了，头衔不掉。<br><b>段位（赛季）</b>：答对 +4、答错 −3；PK 胜 +12、平 +2、负 −8。<b>60 天一个赛季</b>，赛季结束按<b>本赛季最高段位的 30%</b> 开新局——所以越高越要守得住。每 100 LP 升一段：听松 → 观澜 → 揽月 → 乘云 → 御风 → 凌霄 → 太虚。<br><b>休眠</b>：连续 <b>60 天</b> 不练，扣 40 LP（最多扣 120）——回来练几题就补得回来。
   把每一讲的关卡打到三星、知识点刷到精通，头衔就会往上走。
 </div>
 
@@ -163,7 +179,7 @@ for(let i=0;i<TITLES.length;i++) if(total >= TITLES[i].s) ti = i;
 const cur = TITLES[ti], nxt = TITLES[ti+1] || null;
 document.getElementById('rankSeal').textContent = cur.seal;
 document.getElementById('rankName').textContent = cur.n;
-document.getElementById('rankScore').innerHTML = total + ' 分' +
+document.getElementById('rankScore').innerHTML = '总修为 ' + total +
   (nxt ? '<s id="rankNext">距' + nxt.n + '还差 ' + (nxt.s - total) + '</s>' : '<s>已至最高</s>');
 const barPct = nxt ? Math.round((total - cur.s) / (nxt.s - cur.s) * 100) : 100;
 document.getElementById('rankBar').style.width = Math.max(2, Math.min(100, barPct)) + '%';
@@ -238,39 +254,63 @@ PKBOX.innerHTML = LECS.map(function(L){
     + '</div></div>';
 }).join('');
 
-/* ---------- 段位（LP） ---------- */
+/* ---------- 段位（赛季制） ---------- */
 const RANK_KEY = 'sx_rank_v1';
+const SEASON_DAYS = 60;
+const SEASON_EPOCH = Date.UTC(2026, 0, 1);
 const RTIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
-const RMOTTOS = ['松下听风，始知其声','临水观澜，见其起伏','举目揽月，心有所属','云从足下，行止由心','御风而行，不假舟楫','凌霄之上，再无一物','太虚之境，无我无人'];
-function rState(){ try{ var r = localStorage.getItem(RANK_KEY); return r ? JSON.parse(r) : {lp:0,peak:0,last:0}; }catch(e){ return {lp:0,peak:0,last:0}; } }
+const RMOTTOS = ['松下听风，始知其声','临水观澜，见其起伏','举目揽月，心有所属',
+                 '云从足下，行止由心','御风而行，不假舟楫','凌霄之上，再无一物','太虚之境，无我无人'];
+const RCOLORS = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d9','#e0bfa0','#f2d99b'];
+function seasonNow(){ return Math.floor((Date.now() - SEASON_EPOCH) / (SEASON_DAYS * 86400000)) + 1; }
+function seasonLeftDays(){
+  var n = seasonNow();
+  var end = SEASON_EPOCH + n * SEASON_DAYS * 86400000;
+  return Math.max(0, Math.ceil((end - Date.now()) / 86400000));
+}
 function rSave(R){ try{ localStorage.setItem(RANK_KEY, JSON.stringify(R)); }catch(e){} }
+function rState(){
+  var R = null;
+  try{ var raw = localStorage.getItem(RANK_KEY); R = raw ? JSON.parse(raw) : null; }catch(e){ R = null; }
+  var S = seasonNow();
+  if(!R){ R = {season:S, lp:0, peak:0, last:0, history:[]}; return R; }
+  if(R.season !== S){
+    var carry = Math.round((R.peak || 0) * 0.3);
+    if(!R.history) R.history = [];
+    R.history.push({season:R.season, peak:R.peak || 0, lp:R.lp || 0});
+    if(R.history.length > 12) R.history = R.history.slice(-12);
+    R.season = S; R.lp = carry; R.peak = carry; R.last = Date.now(); R.fresh = true;
+    rSave(R);
+  }
+  return R;
+}
 function rOf(lp){
-  var t = Math.min(6, Math.floor(lp/100)), inner = lp - t*100;
-  var star = inner < 34 ? 'III' : inner < 67 ? 'II' : 'I';
-  return {t:t, name:RTIERS[t], star:star, inner:inner};
+  var t = Math.min(6, Math.floor(lp / 100)), inner = lp - t * 100;
+  return {t:t, name:RTIERS[t], star: inner < 34 ? 'III' : inner < 67 ? 'II' : 'I', inner:inner};
 }
 (function(){
   var R = rState();
-  var drop = 0;
-  if(R.last){
-    var days = (Date.now() - R.last) / 86400000;
-    if(days >= 60){ drop = Math.min(120, Math.floor(days/60)*40); R.lp = Math.max(0, R.lp - drop); R.last = Date.now(); rSave(R); }
-  }
-  var cur = rOf(R.lp || 0);
-  var peak = rOf(R.peak || 0);
+  var cur = rOf(R.lp || 0), peak = rOf(R.peak || 0);
+  var box = document.getElementById('dvBox');
+  box.className = 'dv t' + cur.t;
   document.getElementById('dvName').textContent = cur.name;
-  document.getElementById('dvName').style.color = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d9','#e0bfa0','#f2d99b'][cur.t];
-  var mo = document.getElementById('dvMotto');
-  if(mo) mo.textContent = RMOTTOS[cur.t];
+  document.getElementById('dvName').style.color = RCOLORS[cur.t];
   document.getElementById('dvStar').textContent = cur.star;
+  document.getElementById('dvStar').style.color = RCOLORS[cur.t];
+  document.getElementById('dvMotto').textContent = RMOTTOS[cur.t];
   document.getElementById('dvBar').style.width = Math.max(2, cur.inner) + '%';
-  document.getElementById('dvLp').textContent = (R.lp||0) + ' LP';
-  var next = cur.t < 6 ? (RTIERS[cur.t+1] + ' III') : '已至王者';
-  document.getElementById('dvNext').textContent = cur.t < 6 ? ('距 ' + next + ' 还差 ' + (100 - cur.inner) + ' LP') : '已至最高段位';
-  document.getElementById('dvPeak').textContent = '历史最高：' + peak.name + ' ' + peak.star
-    + (drop ? ('　·　休眠 ' + Math.round(days) + ' 天，扣 ' + drop + ' LP') : '');
+  document.getElementById('dvLp').textContent = (R.lp || 0) + ' LP';
+  document.getElementById('dvNext').textContent = cur.t < 6
+    ? ('距 ' + RTIERS[cur.t+1] + ' III 还差 ' + (100 - cur.inner) + ' LP')
+    : '已至最高段位';
+  var last = (R.history && R.history.length) ? R.history[R.history.length-1] : null;
+  var peakTxt = '本赛季最高：' + peak.name + ' ' + peak.star;
+  if(last){ var pl = rOf(last.peak || 0); peakTxt += '　·　上赛季：' + pl.name + ' ' + pl.star + '（' + (last.peak||0) + ' LP）'; }
+  document.getElementById('dvPeak').textContent = peakTxt;
+  document.getElementById('dvSeason').textContent =
+    '第 ' + R.season + ' 赛季　·　还剩 ' + seasonLeftDays() + ' 天　·　赛季结束按最高段位的 30% 接着开'
+    + (R.fresh ? '　·　本赛季已重置' : '');
 })();
-
 </script>
 </body>
 </html>
