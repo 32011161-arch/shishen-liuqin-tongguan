@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>竞技场 · 五行通关录</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#12110f;color:#e9e2d2;line-height:1.6;padding-bottom:46px;
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background-image:radial-gradient(120% 55% at 50% 0%,rgba(120,52,28,.34),transparent 60%),
+  radial-gradient(90% 45% at 12% 100%,rgba(30,74,62,.26),transparent 60%)}
+.wrap{max-width:620px;margin:0 auto;padding:0 15px}
+header{padding:30px 0 4px}
+h1{font:700 27px/1.3 "Songti SC",serif;letter-spacing:.08em;margin:0 0 6px;color:#f6efe0}
+.sub{font-size:12px;color:#9c9280}
+.rank{margin:18px 0 0;padding:20px 18px;border-radius:20px;text-align:center;
+  background:linear-gradient(165deg,rgba(216,171,85,.16),rgba(255,255,255,.02));
+  border:1px solid rgba(216,171,85,.34)}
+.rank .seal{display:inline-flex;align-items:center;justify-content:center;width:74px;height:74px;border-radius:18px;
+  font:700 34px/1 "Songti SC",serif;color:#2a1c06;background:linear-gradient(160deg,#e8c88a,#b9882f);
+  box-shadow:0 12px 28px -12px rgba(216,171,85,.8)}
+.rank .tn{font:700 22px/1.4 "Songti SC",serif;color:#f6efe0;margin:12px 0 4px;letter-spacing:.1em}
+.rank .nx{font-size:11.5px;color:#a89a80}
+.rank .bar{height:6px;border-radius:4px;background:rgba(0,0,0,.28);margin:12px 0 6px;overflow:hidden}
+.rank .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#e3bb6a,#f6e2b0)}
+.rank .sc{font:700 15px/1 "Songti SC",serif;color:#f2d99b}
+.rank .sc s{font-size:10.5px;color:#8d8676;text-decoration:none;font-weight:400;margin-left:5px}
+.sec{margin:22px 0 0}
+.sec h3{font:700 14px/1.4 "Songti SC",serif;color:#e7dcc4;letter-spacing:.1em;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.sec h3:before{content:'';width:3px;height:13px;background:#d8ab55;border-radius:2px}
+.sec p{font-size:11px;color:#7d7462;margin:0 0 10px}
+.bd{border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.row{display:flex;align-items:center;gap:10px;padding:11px 13px;background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(255,255,255,.05)}
+.row:last-child{border-bottom:none}
+.row.me{background:rgba(216,171,85,.13)}
+.row .idx{width:24px;flex:0 0 24px;text-align:center;font:700 13px/1 "Songti SC",serif;color:#8d8676}
+.row .idx.top1{color:#e8c88a}.row .idx.top2{color:#cfd3d6}.row .idx.top3{color:#d8a06a}
+.row .nm{flex:1;min-width:0;font-size:13.5px;color:#ddd3c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tt{font-size:10px;color:#c99b45;border:1px solid rgba(216,171,85,.3);border-radius:20px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.row .sc{margin-left:auto;font:700 14px/1 "Songti SC",serif;color:#f2d99b;font-variant-numeric:tabular-nums}
+.row .sc s{font-size:10px;color:#7d7462;text-decoration:none;font-weight:400;margin-left:3px}
+.pk{margin:24px 0 0}
+.pkcard{padding:16px;border-radius:17px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.pkcard b{font:700 15px/1.5 "Songti SC",serif;color:#f4ecd8;display:block;margin-bottom:3px}
+.pkcard span{font-size:11.5px;color:#8d8676;display:block;margin-bottom:11px;line-height:1.7}
+.pkrow{display:flex;gap:8px}
+.btn{flex:1;text-align:center;padding:11px 8px;border-radius:11px;text-decoration:none;font-size:12.5px;font-weight:600;
+  background:rgba(255,255,255,.07);color:#e7ddc9;border:1px solid rgba(255,255,255,.12)}
+.btn.go{background:linear-gradient(155deg,#e3bb6a,#b9882f);color:#2a1c06;border:none}
+.tip{margin:18px 0 0;padding:12px 14px;border-radius:13px;background:rgba(216,171,85,.08);
+  border:1px solid rgba(216,171,85,.22);font-size:11.5px;line-height:1.85;color:#b3aa96}
+footer{margin:26px 0 0;text-align:center;font-size:11px;color:#6f6757}
+footer a{color:#c99b45;text-decoration:none}
+textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:11px;color:#f2ece0;padding:10px;font-size:12px;font-family:inherit;resize:vertical;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>竞 技 场</h1>
+  <div class="sub">头衔 · 排行榜 · 同门 PK</div>
+</header>
+
+<div class="rank" id="rankBox">
+  <div class="seal" id="rankSeal">童</div>
+  <div class="tn" id="rankName">童生</div>
+  <div class="bar"><i id="rankBar" style="width:0%"></i></div>
+  <div class="sc" id="rankScore">0 分<s id="rankNext">距秀才还差 80</s></div>
+</div>
+
+<div class="sec">
+  <h3>书 院 榜</h3>
+  <p id="boardNote">按总积分排。同门是 AI 陪练，成绩随你的水平浮动。</p>
+  <div class="bd" id="board"></div>
+</div>
+
+<div class="sec">
+  <h3>好 友 榜</h3>
+  <p>把成绩码发给朋友，他也能把你的成绩导进来。</p>
+  <div class="bd" id="friends"></div>
+  <div style="margin-top:10px">
+    <textarea id="codeIn" rows="2" placeholder="粘贴好友的成绩码…"></textarea>
+    <div class="pkrow">
+      <button class="btn go" id="impBtn">导入成绩码</button>
+      <button class="btn" id="copyBtn">复制我的成绩码</button>
+    </div>
+  </div>
+</div>
+
+<div class="pk">
+  <h3 style="font:700 14px/1.4 'Songti SC',serif;color:#e7dcc4;letter-spacing:.1em;margin:24px 0 10px" id="pkTitle">同 门 P K</h3>
+  <div id="pkList"></div>
+</div>
+
+<div class="tip">
+  <b>头衔怎么升</b>：积分 = 星数 × 8 + 精通知识点 × 12 + 挑战最高关 × 10，六讲合计。
+  把每一讲的关卡打到三星、知识点刷到精通，头衔就会往上走。
+</div>
+
+<footer>
+  <a href="../">← 回总目录</a>　·　<a href="../report/">学习档案</a>　·　<a href="../quanlan/">全部关卡</a>
+</footer>
+</div>
+
+<script>
+const LECS = [{"num": "一", "title": "阴阳五行", "key": "sx_l1_v1", "url": "diyijiang", "tags": 23, "lv": 9}, {"num": "二", "title": "十二地支", "key": "sx_l2_v1", "url": "dierjiang", "tags": 10, "lv": 9}, {"num": "三", "title": "六合六冲", "key": "sx_l3_v1", "url": "disanjiang", "tags": 9, "lv": 9}, {"num": "四", "title": "六穿", "key": "sx_l4_v1", "url": "disijiang", "tags": 10, "lv": 10}, {"num": "五", "title": "三合三会", "key": "sx_l5_v1", "url": "diwujiang", "tags": 9, "lv": 9}, {"num": "六", "title": "十神六亲", "key": "sx_l6_v1", "url": "diliuke", "tags": 41, "lv": 10}];
+const TITLES = [
+  {n:'童生', s:0,    seal:'童'}, {n:'秀才', s:80,  seal:'秀'},
+  {n:'举人', s:200,  seal:'举'}, {n:'贡士', s:400, seal:'贡'},
+  {n:'进士', s:700,  seal:'进'}, {n:'探花', s:1050,seal:'花'},
+  {n:'榜眼', s:1450, seal:'眼'}, {n:'状元', s:1900,seal:'状'}
+];
+const AI = [
+  {n:'子墨', k:1.08, t:'举人'}, {n:'清和', k:0.96, t:'秀才'},
+  {n:'明德', k:0.88, t:'秀才'}, {n:'守拙', k:0.78, t:'童生'},
+  {n:'问道', k:0.70, t:'童生'}, {n:'知微', k:0.62, t:'童生'},
+  {n:'怀瑾', k:0.52, t:'童生'}, {n:'若谷', k:0.42, t:'童生'}
+];
+
+function read(k){ try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function statsOf(S, lec){
+  if(!S) return {stars:0, mast:0, best:0};
+  let stars = 0, mast = 0;
+  const lv = S.levels || {};
+  for(const k in lv) stars += (lv[k].stars || 0);
+  const tags = S.tags || {};
+  for(const t in tags) if((tags[t].m||0) >= 90) mast++;
+  const best = (S.runBest && Math.max(S.runBest.timed||0, S.runBest.lives||0, S.runBest.endless||0)) || 0;
+  return {stars:stars, mast:mast, best:best};
+}
+let total = 0, per = [];
+LECS.forEach(function(L){
+  const st = statsOf(read(L.key), L);
+  const sc = st.stars*8 + st.mast*12 + st.best*10;
+  total += sc;
+  per.push({lec:L, st:st, sc:sc});
+});
+
+/* 头衔 */
+let ti = 0;
+for(let i=0;i<TITLES.length;i++) if(total >= TITLES[i].s) ti = i;
+const cur = TITLES[ti], nxt = TITLES[ti+1] || null;
+document.getElementById('rankSeal').textContent = cur.seal;
+document.getElementById('rankName').textContent = cur.n;
+document.getElementById('rankScore').innerHTML = total + ' 分' +
+  (nxt ? '<s id="rankNext">距' + nxt.n + '还差 ' + (nxt.s - total) + '</s>' : '<s>已至最高</s>');
+const barPct = nxt ? Math.round((total - cur.s) / (nxt.s - cur.s) * 100) : 100;
+document.getElementById('rankBar').style.width = Math.max(2, Math.min(100, barPct)) + '%';
+
+/* 排行榜：AI 同门 + 我 */
+function titleOf(score){ let t = TITLES[0]; for(const x of TITLES) if(score >= x.s) t = x; return t.n; }
+const meName = '我';
+const rows = AI.map(function(a){ return {n:a.n, s: Math.max(0, Math.round(total * a.k + 12)), ai:true}; });
+rows.push({n:meName, s:total, me:true});
+rows.sort(function(a,b){ return b.s - a.s; });
+document.getElementById('board').innerHTML = rows.map(function(r, i){
+  const cls = i===0?'top1':i===1?'top2':i===2?'top3':'';
+  return '<div class="row' + (r.me?' me':'') + '">'
+    + '<span class="idx ' + cls + '">' + (i+1) + '</span>'
+    + '<span class="nm">' + r.n + (r.me ? '' : '<span class="tt">AI</span>') + '</span>'
+    + '<span class="sc">' + r.s + '</span></div>';
+}).join('');
+
+/* 好友榜 */
+const FKEY = 'sx_friends_v1';
+function loadFriends(){ try{ return JSON.parse(localStorage.getItem(FKEY) || '[]'); }catch(e){ return []; } }
+function saveFriends(a){ try{ localStorage.setItem(FKEY, JSON.stringify(a)); }catch(e){} }
+function renderFriends(){
+  const fs = loadFriends().slice().sort(function(a,b){ return b.s - a.s; });
+  const box = document.getElementById('friends');
+  if(!fs.length){ box.innerHTML = '<div class="row"><span class="nm" style="color:#7d7462">还没有好友上榜</span></div>'; return; }
+  box.innerHTML = fs.map(function(f, i){
+    return '<div class="row"><span class="idx">' + (i+1) + '</span>'
+      + '<span class="nm">' + f.n + '<span class="tt">好友</span></span>'
+      + '<span class="sc">' + f.s + '</span></div>';
+  }).join('');
+}
+renderFriends();
+
+function myCode(){
+  const payload = {n:'同门', s:total, t:cur.n, d:new Date().toISOString().slice(0,10)};
+  const raw = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  let h = 0; for(let i=0;i<raw.length;i++) h = (h*31 + raw.charCodeAt(i)) % 9973;
+  return 'WX' + h.toString(36).toUpperCase() + '-' + raw;
+}
+document.getElementById('copyBtn').onclick = function(){
+  const c = myCode();
+  const ta = document.createElement('textarea'); ta.value = c; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  alert('成绩码已复制：\n\n' + c + '\n\n发给朋友，他粘贴到「导入成绩码」即可上榜。');
+};
+document.getElementById('impBtn').onclick = function(){
+  const v = (document.getElementById('codeIn').value || '').trim();
+  if(!v) return;
+  const m = v.match(/^WX[0-9A-Z]+-(.+)$/);
+  if(!m){ alert('成绩码格式不对'); return; }
+  let obj;
+  try{ obj = JSON.parse(decodeURIComponent(escape(atob(m[1])))); }catch(e){ alert('成绩码无法解析'); return; }
+  const fs = loadFriends();
+  if(fs.some(function(x){ return x.n === obj.n && x.s === obj.s && x.d === obj.d; })){ alert('这个成绩已经在榜上了'); return; }
+  fs.push({n:obj.n || '好友', s:Math.max(0, parseInt(obj.s,10) || 0), t:obj.t || '', d:obj.d || ''});
+  saveFriends(fs); renderFriends();
+  document.getElementById('codeIn').value = '';
+  alert('已上榜：' + (obj.n||'好友') + ' · ' + (obj.s||0) + ' 分');
+};
+
+/* PK 入口 */
+const PKBOX = document.getElementById('pkList');
+PKBOX.innerHTML = LECs.map(function(L){
+  return '<div class="pkcard"><b>' + L.num + ' · ' + L.title + '</b>'
+    + '<span>9 题抢答 · 每题 10 秒 · 赢在又快又准</span>'
+    + '<div class="pkrow">'
+    + '<a class="btn" href="../' + L.url + '/?pk=easy">轻松</a>'
+    + '<a class="btn" href="../' + L.url + '/?pk=normal">标准</a>'
+    + '<a class="btn go" href="../' + L.url + '/?pk=hard">挑战</a>'
+    + '</div></div>';
+}).join('');
+</script>
+</body>
+</html>
