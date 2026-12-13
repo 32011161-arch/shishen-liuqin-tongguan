@@ -80,9 +80,11 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);borde
 .dv .dvtier span:first-child{text-shadow:0 0 18px currentColor}
 .dvseason{margin-top:6px;font-size:10.5px;color:#8d8676;letter-spacing:.05em}
 .dv.t4 .dvseason,.dv.t5 .dvseason,.dv.t6 .dvseason{color:#c9a96e}
+.modback{display:inline-block;margin:12px 15px 0;font-size:12px;color:#b98d3f;text-decoration:none}
 </style>
 </head>
 <body>
+<a class="modback" href="../jingji/" data-local="竞技中心.html">← 竞技中心</a>
 <div class="wrap">
 <header>
   <h1>竞 技 场</h1>
@@ -311,6 +313,10 @@ function rOf(lp){
     '第 ' + R.season + ' 赛季　·　还剩 ' + seasonLeftDays() + ' 天　·　赛季结束按最高段位的 30% 接着开'
     + (R.fresh ? '　·　本赛季已重置' : '');
 })();
+</script>
+<script>
+(function(){ if(location.protocol!=='file:') return;
+  var a=document.querySelector('.modback'); if(a) a.setAttribute('href', a.getAttribute('data-local')); })();
 </script>
 </body>
 </html>
