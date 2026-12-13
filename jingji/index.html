@@ -97,6 +97,10 @@ footer a{color:#c99b45;text-decoration:none;margin:0 6px}
 <script>
 
 const LECS = [{"num": "一", "title": "阴阳五行", "key": "sx_l1_v1", "url": "diyijiang", "tags": 23, "lv": 9}, {"num": "二", "title": "十二地支", "key": "sx_l2_v1", "url": "dierjiang", "tags": 10, "lv": 9}, {"num": "三", "title": "六合六冲", "key": "sx_l3_v1", "url": "disanjiang", "tags": 9, "lv": 9}, {"num": "四", "title": "六穿", "key": "sx_l4_v1", "url": "disijiang", "tags": 10, "lv": 10}, {"num": "五", "title": "三合三会", "key": "sx_l5_v1", "url": "diwujiang", "tags": 9, "lv": 9}, {"num": "六", "title": "十神六亲", "key": "sx_l6_v1", "url": "diliuke", "tags": 41, "lv": 10}];
+const GAMEFILE = {"diyijiang": "第一讲-阴阳五行-通关游戏.html", "dierjiang": "第二讲-十二地支-通关游戏.html", "disanjiang": "第三讲-六合六冲-通关游戏.html", "disijiang": "第四讲-六穿-通关游戏.html", "diwujiang": "第五讲-三合三会-通关游戏.html", "diliuke": "十神六亲-通关游戏.html"};
+const SUBFILE = {"diyijiang": "学业-第一讲-阴阳五行.html", "dierjiang": "学业-第二讲-十二地支.html", "disanjiang": "学业-第三讲-六合六冲.html", "disijiang": "学业-第四讲-六穿.html", "diwujiang": "学业-第五讲-三合三会.html", "diliuke": "学业-第六讲-十神六亲.html"};
+LECS.forEach(function(L){ L.file = GAMEFILE[L.url]; L.sf = SUBFILE[L.url]; });
+
 const RANK_KEY = 'sx_rank_v1';
 const RTIERS = ['听松','观澜','揽月','乘云','御风','凌霄','太虚'];
 const RCOLORS = ['#a8b3a0','#8fb3a8','#9fc4d8','#b0b8e0','#c9a8d9','#e0bfa0','#f2d99b'];

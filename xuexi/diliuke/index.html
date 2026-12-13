@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>第六讲 十神六亲 · 学业中心</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#12110f;color:#e9e2d2;line-height:1.6;padding-bottom:46px;
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background-image:radial-gradient(120% 55% at 50% 0%,rgba(120,52,28,.34),transparent 60%),
+  radial-gradient(90% 45% at 10% 100%,rgba(30,74,62,.26),transparent 60%)}
+.wrap{max-width:620px;margin:0 auto;padding:0 15px}
+.back{display:inline-block;margin:16px 0 0;font-size:12px;color:#b98d3f;text-decoration:none}
+header{padding:22px 0 4px}
+h1{font:700 27px/1.3 "Songti SC",serif;letter-spacing:.06em;margin:0 0 6px;color:#f6efe0}
+.sub{font-size:12px;color:#9c9280}
+.stats{display:flex;gap:8px;margin:16px 0 4px}
+.stats div{flex:1;text-align:center;padding:12px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.stats b{display:block;font:700 19px/1.2 "Songti SC",serif;color:#f2d99b}
+.stats span{font-size:10px;color:#8d8676}
+.secttl{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 10px}
+.secttl h3{font:700 15px/1.4 "Songti SC",serif;letter-spacing:.12em;color:#e7dcc4;margin:0;display:flex;align-items:center;gap:8px}
+.secttl h3:before{content:'';width:3px;height:13px;background:#d8ab55;border-radius:2px}
+.secttl span{font-size:11px;color:#7d7462}
+.lv{border-radius:15px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);margin-bottom:9px;overflow:hidden}
+.lvh{display:flex;align-items:center;gap:10px;padding:13px 14px;text-decoration:none;color:inherit}
+.lvh .no{width:30px;flex:0 0 30px;text-align:center;font:700 12px/1 "Songti SC",serif;color:#c9a96e}
+.lvh .tx{flex:1;min-width:0}
+.lvh .tx b{display:block;font:700 14.5px/1.4 "Songti SC",serif;color:#f4ecd8}
+.lvh .tx i{display:block;font-style:normal;font-size:10.5px;color:#8d8676;margin-top:2px}
+.lvh .pg{height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:7px}
+.lvh .pg em{display:block;height:100%;background:linear-gradient(90deg,#4f9d8a,#8fd5bf)}
+.lvh .pc{font:700 13px/1 "Songti SC",serif;color:#f2d99b;min-width:40px;text-align:right}
+.lvh .st{font-size:10px;color:#c9a96e;min-width:34px;text-align:right}
+.boss{background:rgba(216,171,85,.09);border-color:rgba(216,171,85,.28)}
+details{border-top:1px dashed rgba(255,255,255,.08)}
+summary{padding:9px 14px;font-size:11px;color:#8d8676;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'要点 ▸ '}
+details[open] summary:before{content:'要点 ▾ '}
+details ul{list-style:none;margin:0;padding:0 14px 12px}
+details li{font-size:12px;line-height:1.8;color:#c9c1b0;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.035);margin-bottom:6px}
+.wk{display:flex;justify-content:space-between;padding:9px 13px;font-size:12px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:6px}
+.wk b{color:#e0c48a;font-weight:600}
+.cta{display:block;text-align:center;margin:20px 0 0;padding:15px;border-radius:15px;text-decoration:none;
+  font:700 15px/1 "Songti SC",serif;letter-spacing:.1em;color:#2a1c06;background:linear-gradient(155deg,#e3bb6a,#b9882f)}
+footer{margin:24px 0 0;text-align:center;font-size:11px;color:#6f6757}
+footer a{color:#c99b45;text-decoration:none;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../xuexi/" data-local="学业中心.html">← 回学业中心</a>
+<header>
+  <h1>第六讲 · 十神六亲</h1>
+  <div class="sub">性格 · 关系 · 相处 · 用人</div>
+  <div class="stats">
+    <div><b id="sPct">0%</b><span>本讲掌握</span></div>
+    <div><b id="sStars">0/30</b><span>星数</span></div>
+    <div><b id="sMast">0/41</b><span>精通知识点</span></div>
+  </div>
+</header>
+
+<div class="secttl"><h3>关 卡</h3><span id="lvCount"></span></div>
+<div id="levels"></div>
+
+<div class="secttl"><h3>本 讲 弱 项</h3><span>优先补这些</span></div>
+<div id="weak"></div>
+
+<a class="cta" href="../../diliuke/" data-local="十神六亲-通关游戏.html">进入闯关 →</a>
+
+<footer><a href="../../xuexi/" data-local="学业中心.html">学业中心</a>·<a href="../../report/" data-local="五行通关录-学习档案.html">学习档案</a>·<a href="../../" data-local="五行通关录-首页.html">总目录</a></footer>
+</div>
+<script>
+const KEY = 'sx_l6_v1';
+const GAME = '十神六亲-通关游戏.html';
+const SLUG = 'diliuke';
+const LV = [{"id": "E1", "no": "壹", "name": "认人·十神性格", "sub": "看一个人做事的样子，认出他是哪颗星", "boss": false, "qn": 23, "pre": ["印＝安全感与面子；食伤＝表达与锋利。", "财＝目标与结果；官杀＝规矩与压力；比劫＝同行与竞争。", "看一个人做事的样子，比听他说什么准。"], "tags": ["yin.img", "yin.r", "shi.img", "cai.img", "guan.img", "bi.img", "bi.r", "img.class"]}, {"id": "E2", "no": "贰", "name": "相处·印（靠山与面子）", "sub": "印旺的人怎么处 · 怎么修", "boss": false, "qn": 16, "pre": ["印旺的人：在意评价、怕丢面子、容易自我束缚。", "对他先给安全感与体面，再谈事——讲道理没用。", "修法：从「记录我做成了什么」开始，学会认可自己。"], "tags": ["yin.f", "yin.c", "yin.fn", "yin.img", "yin.r", "yin.xiu"]}, {"id": "E3", "no": "叁", "name": "相处·食伤（表达与锋芒）", "sub": "点子多的人怎么带 · 锋利的嘴怎么接", "boss": false, "qn": 16, "pre": ["食伤＝表达与输出；伤官＝用力过猛、锋利。", "带食伤型下属：给舞台、给作品、给节点，别管太细。", "对伤官型同事：请他直接改一版，用作品对话，别跟他辩。"], "tags": ["shi.f", "shi.c", "shi.fn", "shi.img", "shi.r", "shi.xiu"]}, {"id": "E4", "no": "肆", "name": "相处·财（目标与资源）", "sub": "只认结果的人怎么谈 · 怎么修", "boss": false, "qn": 17, "pre": ["财＝结果、目标、欲望；正财求稳，偏财敢搏。", "对财旺的人：先给结论和数字，再讲过程。", "对财旺的伴侣：把「陪家人」变成看得见的目标与时间表。"], "tags": ["cai.f", "cai.c", "cai.fn", "cai.img", "cai.r", "cai.xiu"]}, {"id": "E5", "no": "伍", "name": "相处·官杀（压力与规矩）", "sub": "守规矩的上司怎么共事 · 难活派给谁", "boss": false, "qn": 18, "pre": ["官＝规矩与名分；杀＝压力与挑战，越压越强。", "对官杀型上司：守规矩、给确定性、别越权。", "攻坚任务派给七杀型，是物尽其用。"], "tags": ["guan.f", "guan.c", "guan.fn", "guan.img", "guan.r", "guan.xiu"]}, {"id": "E6", "no": "陆", "name": "相处·比劫（同行与竞争）", "sub": "哥们多的团队怎么管 · 怎么不内耗", "boss": false, "qn": 15, "pre": ["比肩＝并肩、可借力；劫财＝比较、竞争。", "比劫多的团队：先把分工和分账讲清楚，再谈感情。", "遇到比自己强的比肩：合作，别硬比。"], "tags": ["bi.f", "bi.c", "bi.fn", "bi.img", "bi.r", "bi.xiu"]}, {"id": "E7", "no": "柒", "name": "断事·六亲与宫位", "sub": "这个人是谁、这件事落在谁身上", "boss": false, "qn": 20, "pre": ["年柱祖辈、月柱父母、日柱本我＋夫妻、时柱孩子。", "男命：正印＝母亲、偏财＝父亲；女命看六亲图另有一套。", "断事先问「这件事落在谁身上」，再看十神。"], "tags": ["lq.map", "base.system", "base.gong"]}, {"id": "E8", "no": "捌", "name": "修己·十神怎么修", "sub": "十颗星各有一颗的修法", "boss": false, "qn": 8, "pre": ["十颗星各有一颗的修法：印学接受、食伤学落地、财学知足。", "官学变通、杀学松手、比劫学合作。", "修不是「去掉」，是「用对地方」。"], "tags": ["yin.xiu", "guan.xiu", "bi.xiu", "shi.xiu", "cai.xiu"]}, {"id": "E9", "no": "玖", "name": "实战·推算记盘", "sub": "日元 × 干支 → 十神，随手就能算", "boss": false, "qn": 30, "pre": ["日元 × 天干 → 十神：看生克与阴阳定正偏。", "生我者印、我生者食伤、我克者财、克我者官杀、同我者比劫。", "阴阳相同为偏，阴阳不同为正（同性为偏、异性为正）。"], "tags": ["calc.gan", "calc.zhi", "base.def", "base.ten"]}, {"id": "E10", "no": "拾", "name": "地基·十神怎么来的（够用就行）", "sub": "生我我生 · 我克克我 · 阴阳定正偏", "boss": false, "qn": 16, "pre": ["十神＝五行与日主的关系，不是十种人，是十种「作用」。", "同性为偏、异性为正；正偏没有好坏，只是方式不同。", "宫位定「落在谁身上」，十神定「是什么关系」。"], "tags": ["wx.map", "wx.sheng", "wx.yy"]}];
+const TAGS = {"base.def": {"g": "立基", "n": "十神与六亲的定义"}, "base.system": {"g": "立基", "n": "客观系统 / 主观系统"}, "base.gong": {"g": "立基", "n": "宫位与星位"}, "base.ten": {"g": "立基", "n": "十神名录与别名"}, "wx.sheng": {"g": "五行", "n": "五行生克次序"}, "wx.map": {"g": "五行", "n": "生我/我生/我克/克我/同我"}, "wx.yy": {"g": "五行", "n": "阴阳同异定正偏"}, "yin.f": {"g": "印星", "n": "印的构成"}, "yin.c": {"g": "印星", "n": "正印与偏印"}, "yin.fn": {"g": "印星", "n": "印的三大功能"}, "yin.img": {"g": "印星", "n": "印的物像"}, "yin.r": {"g": "印星", "n": "印的六亲"}, "shi.f": {"g": "食伤", "n": "食伤的构成"}, "shi.c": {"g": "食伤", "n": "食神与伤官"}, "shi.fn": {"g": "食伤", "n": "食伤的三大功能"}, "shi.img": {"g": "食伤", "n": "食伤的物像"}, "shi.r": {"g": "食伤", "n": "食伤的六亲"}, "cai.f": {"g": "财星", "n": "财的构成"}, "cai.c": {"g": "财星", "n": "正财与偏财"}, "cai.fn": {"g": "财星", "n": "财的三大功能"}, "cai.img": {"g": "财星", "n": "财的物像"}, "cai.r": {"g": "财星", "n": "财的六亲"}, "guan.f": {"g": "官杀", "n": "官杀的构成"}, "guan.c": {"g": "官杀", "n": "正官与七杀"}, "guan.fn": {"g": "官杀", "n": "官杀的三大功能"}, "guan.img": {"g": "官杀", "n": "官杀的物像"}, "guan.r": {"g": "官杀", "n": "官杀的六亲"}, "bi.f": {"g": "比劫", "n": "比劫的构成"}, "bi.c": {"g": "比劫", "n": "比肩与劫财"}, "bi.fn": {"g": "比劫", "n": "比劫的四大功能"}, "bi.img": {"g": "比劫", "n": "比劫的物像"}, "bi.r": {"g": "比劫", "n": "比劫的六亲"}, "calc.gan": {"g": "推算", "n": "日元 × 天干 → 十神"}, "calc.zhi": {"g": "推算", "n": "日元 × 地支 → 十神"}, "lq.map": {"g": "六亲", "n": "男命 / 女命六亲谱"}, "img.class": {"g": "物像", "n": "物像归位"}, "yin.xiu": {"g": "修养", "n": "印怎么修（正印·偏印）"}, "shi.xiu": {"g": "修养", "n": "食伤怎么修（食神·伤官）"}, "cai.xiu": {"g": "修养", "n": "财怎么修（正财·偏财）"}, "guan.xiu": {"g": "修养", "n": "官杀怎么修（正官·七杀）"}, "bi.xiu": {"g": "修养", "n": "比劫怎么修（比肩·劫财）"}};
+function read(k){ try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function tm(S, t){ return (S && S.tags && S.tags[t] && S.tags[t].m) || 0; }
+function mean(S, list){ if(!list || !list.length) return 0; var s = 0; for(var i=0;i<list.length;i++) s += tm(S, list[i]); return Math.round(s/list.length); }
+(function(){
+  var S = read(KEY);
+  var keys = Object.keys(TAGS);
+  var total = 0, stars = 0, mast = 0, starMax = 0;
+  if(S){
+    var lv = S.levels || {};
+    LV.forEach(function(L){ stars += ((lv[L.id]||{}).stars || 0); });
+  }
+  LV.forEach(function(L){ starMax += 3; });
+  keys.forEach(function(k){ if(tm(S,k) >= 90) mast++; });
+  var sum = 0; keys.forEach(function(k){ sum += tm(S,k); });
+  var pct = keys.length ? Math.round(sum/keys.length) : 0;
+  document.getElementById('sPct').textContent = pct + '%';
+  document.getElementById('sStars').textContent = stars + '/' + LV.length*3;
+  document.getElementById('sMast').textContent = mast + '/' + keys.length;
+  document.getElementById('lvCount').textContent = LV.length + ' 关 · 共 ' + LV.reduce(function(a,b){return a+b.qn;},0) + ' 题';
+
+  document.getElementById('levels').innerHTML = LV.map(function(L){
+    var p = mean(S, L.tags);
+    var st = S && S.levels && S.levels[L.id] ? (S.levels[L.id].stars||0) : 0;
+    var starTxt = st ? ('★'.repeat(st)) : '未打';
+    return '<div class="lv' + (L.boss?' boss':'') + '">'
+      + '<a class="lvh" href="../../' + SLUG + '/?l=' + L.id + '" data-local="' + GAME + '?l=' + L.id + '">'
+      + '<span class="no">' + L.no + '</span>'
+      + '<span class="tx"><b>' + L.name + '</b><i>' + (L.boss ? '总考 · ' + L.qn + ' 题' : (L.sub||'') + ' · ' + L.qn + ' 题') + '</i>'
+      + '<span class="pg"><em style="width:' + p + '%"></em></span></span>'
+      + '<span class="pc">' + p + '%</span>'
+      + '<span class="st">' + starTxt + '</span></a>'
+      + (L.pre && L.pre.length ? '<details><summary></summary><ul>' + L.pre.map(function(x){ return '<li>'+x+'</li>'; }).join('') + '</ul></details>' : '')
+      + '</div>';
+  }).join('');
+
+  var weak = keys.map(function(k){ return {k:k, m:tm(S,k)}; })
+    .filter(function(x){ return x.m < 80; })
+    .sort(function(a,b){ return a.m - b.m; })
+    .slice(0, 6);
+  document.getElementById('weak').innerHTML = weak.length
+    ? weak.map(function(x){
+        var T = TAGS[x.k] || {g:'', n:x.k};
+        return '<div class="wk"><span>' + (T.g? T.g+' · ':'') + T.n + '</span><b>' + x.m + '%</b></div>';
+      }).join('')
+    : '<div class="wk"><span>本讲暂无明显弱项</span><b>—</b></div>';
+})();
+</script>
+<script>
+(function(){ if(location.protocol!=='file:') return;
+  var as=document.querySelectorAll('[data-local]');
+  for(var i=0;i<as.length;i++) as[i].setAttribute('href', as[i].getAttribute('data-local')); })();
+</script>
+</body>
+</html>
